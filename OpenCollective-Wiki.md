@@ -1,5 +1,3 @@
-Welcome to the OpenCollective wiki!
-
 We will update this wiki with the latest documentation about how to use Opencollective.
 
 ## Howto
