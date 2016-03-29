@@ -1,0 +1,1 @@
+The goal of this page is to document how to use OpenCollective whether you are a host, a collective or a member.
