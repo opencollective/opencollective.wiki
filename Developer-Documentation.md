@@ -1,0 +1,1 @@
+The goal of this page is to document how we are developing OpenCollective. What are the good practices, design decisions, architecture, etc.
