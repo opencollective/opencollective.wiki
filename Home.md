@@ -9,4 +9,5 @@ We will update this wiki with the latest documentation about how to use Opencoll
 
 # Developer wiki
 
-- [Developer guiding principles](dev-principles)
+- [Developer guiding principles](../Developer-Documentation)
+- [Software testing](../Software-testing)
