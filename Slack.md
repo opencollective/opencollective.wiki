@@ -10,8 +10,8 @@ To receive OpenCollective notifications in your Slack channel:
 
 Note to admins: webhook can be added in the database `Notifications` table:
 - `GroupId`: the collective's ID
-- `webhookUrl` the full webhook URL
+- `webhookUrl`: the full webhook URL
 - `channel = 'slack'`
-- `type =`:
+- `type`:
   - either `'all'` (see https://github.com/OpenCollective/api/blob/master/app/lib/notifications.js#L5) 
   - or some constant from https://github.com/OpenCollective/api/blob/master/app/constants/activities.js to only send notifications for a specific activity
