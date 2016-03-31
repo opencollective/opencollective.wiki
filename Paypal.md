@@ -4,4 +4,4 @@ When you are done with the process, you need to create api keys that we will sec
 
 ![guide](https://cloud.githubusercontent.com/assets/1458008/14116970/52d5c79e-f5da-11e5-8228-c44445757974.png)
 
-Then send us an email with your PayPal account email address, clientId and secret.
+Then send us an email with your PayPal account email address, clientId and secret for both the Sandbox and Live environment (see the toggle button top right on the last screen to switch between the two environments).
