@@ -4,8 +4,12 @@ We will update this wiki with the latest documentation about how to use Opencoll
 
 ## Howto
 
-- [How to integrate with your Slack channel](slack)
-- [How to add your PayPal account as a host](paypal)
+### Collectives
+
+- [How to receive new backers/sponsors notifications in your Slack channel](Slack)
+
+### Host organizations
+- [How to add your PayPal account to receive money](Paypal)
 
 # Developer wiki
 
