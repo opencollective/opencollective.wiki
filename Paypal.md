@@ -3,3 +3,5 @@ First you need to setup a business account in your country. For the US, go to ht
 When you are done with the process, you need to create api keys that we will securely store in our database.
 
 ![guide](https://cloud.githubusercontent.com/assets/1458008/14116970/52d5c79e-f5da-11e5-8228-c44445757974.png)
+
+Then send us an email with your PayPal account email address, clientId and secret.
