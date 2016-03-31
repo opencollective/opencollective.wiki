@@ -1,8 +1,15 @@
 The goal of this page is to document how we are developing OpenCollective. What are the good practices, design decisions, architecture, etc.
 
+
 # Developer Guiding Principles
 
 We care about developer experience. Any repo should be able to be installed locally with just a `npm install` command as much as possible.
+
+## Continuous Integration and Testing
+
+- See [Software testing](Software-testing)
+
+## Coding Principles
 
 - All scripts should be referenced in `package.json` so that they can be run with `npm run $script`
 - The `README.md` should be kept up to date and should describe the deployment to the different environments
