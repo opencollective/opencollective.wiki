@@ -1,3 +1,5 @@
+Tests are intended to be run either on development machines (`NODE_ENV=development`) or on a test server such as circleci (`NODE_ENV=test`). This documentation concentrates on the development testing experience.
+
 # Setup
 
 ## Database
