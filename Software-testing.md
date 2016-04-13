@@ -1,15 +1,32 @@
-# Local end-to-end testing
+# Setup
 
-A locally running database plus three processes are required to run either `website` or `app` e2e tests fully locally. First make sure that an `opencollective_test` database has been created. Each test will reset its schema as required.
+## Database
 
-- in a terminal in `api` directory, run API against the test database: `npm run testserver`
+Create an `opencollective_e2e` database accessible to user `opencollective`; each e2e test will reset its schema as required.
 
-## Website testing
+## Code
 
-- in a new terminal in `website` directory, run website against the API: `npm run dev` or `npm start`
-- in a new terminal in `website` directory, run e2e tests against website: `npm run nightwatch`. Alternately, the entire website tests can be run with `npm test`.
+Check out `api`, `website` and `app` Git repositories, preserving their original directory names.
 
-## App testing
+## Environment
 
-- in a new terminal in `app` directory, run app against the API: `npm run dev` or `npm start`
-- in a new terminal in `app` directory, run e2e tests against app: `npm run nightwatch`. Alternately, the entire app tests can be run with `npm test`.
+Create `.env` files in your `api`, `website` and `app` checkouts:
+
+### api env file
+```
+NODE_ENV=development
+WEBSITE_DIR=/path/to/your/opencollective/website
+APP_DIR=/path/to/your/opencollective/app
+```
+
+### website and app env files
+```
+NODE_ENV=development
+API_DIR=/path/to/your/opencollective/api
+```
+
+# Test
+
+All tests can be run on `api`, `website` and `app` using `npm test`. This will execute unit- and e2e-tests for the repo.
+
+For finer control (e.g. running a single unit- or e2e-test, or easily launching some components), have a look at `package.json` `test` target.
