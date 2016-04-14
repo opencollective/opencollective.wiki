@@ -31,4 +31,4 @@ API_DIR=/path/to/your/opencollective/api
 
 All tests can be run on `api`, `website` and `app` using `npm test`. This will execute unit- and e2e-tests for the repo.
 
-For finer control (e.g. running a single unit- or e2e-test, or easily launching some components), have a look at `package.json` `test` target.
+For finer control (e.g. running a single unit- or e2e-test, or easily launching some components), have a look at `package.json` `pretest`, `test` and `posttest` targets.
