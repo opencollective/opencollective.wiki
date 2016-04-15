@@ -1,0 +1,20 @@
+This is the query to get all the fees by group by month for all donations. Note: it doesn't include expenses (yet).
+
+```
+select 
+	t."GroupId",
+	g."name",
+	t."txnCurrency",
+	sum(t."amount") as "origAmount",
+	date_trunc('month', t."createdAt") as "givenMonth",
+	cast(sum(t."platformFeeInTxnCurrency") as FLOAT)/100 as "platformFee",
+	cast(sum(t."hostFeeInTxnCurrency") AS FLOAT)/100 as "hostFee",
+	cast(sum(t."paymentProcessorFeeInTxnCurrency") AS FLOAT)/100 as "stripeFee",
+	cast(sum(t."amountInTxnCurrency") as FLOAT)/100 as "totalDonationsInTxnCurrency",
+	count(t."id") as "numDonations"
+from "Transactions" t
+LEFT JOIN "Groups" g on t."GroupId" = g."id"
+where "type" = 'DONATION' and "txnCurrency" IS NOT NULL and "PaymentMethodId" is NOT NULL
+GROUP By t."GroupId", g."name", t."txnCurrency", "givenMonth"
+ORDER BY t."GroupId"
+```
