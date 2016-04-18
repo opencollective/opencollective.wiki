@@ -1,4 +1,4 @@
-Tests are intended to be run either on development machines (`NODE_ENV=development`) or on a test server such as circleci (`NODE_ENV=test`). This documentation concentrates on the development testing experience.
+Tests are intended to be run either on development machines (`NODE_ENV=development`) or on a test server such as circleci (`NODE_ENV=circleci`). This documentation concentrates on the development testing experience.
 
 # Setup
 
@@ -16,9 +16,9 @@ Download the chrome driver from http://chromedriver.storage.googleapis.com/, unz
 
 ## Database
 
-Create an `opencollective_e2e` database accessible to user `opencollective`; each e2e test will reset its schema as required.
+Create an `opencollective_test` database accessible to user `opencollective`; each e2e test will reset its schema as required.
 
-    $> createdb opencollective_e2e
+    $> createdb opencollective_test
 
 ## Code
 
@@ -27,8 +27,6 @@ Check out `api`, `website` and `app` Git repositories, preserving their original
     $> git clone https://github.com/OpenCollective/api.git
     $> git clone https://github.com/OpenCollective/website.git
     $> git clone https://github.com/OpenCollective/app.git
-
-(if you only want to test `api`, you don't need to checkout the other repos. But if you want to test `website` or `app`, you will have to also checkout the `api`).
 
 ## Environment
 
