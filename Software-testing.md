@@ -19,6 +19,7 @@ Download the chrome driver from http://chromedriver.storage.googleapis.com/, unz
 Create an `opencollective_test` database accessible to user `opencollective`; each e2e test will reset its schema as required.
 
     $> createdb opencollective_test
+    $> psql opencollective_test -c "GRANT ALL PRIVILEGES ON DATABASE opencollective_test to opencollective"
 
 ## Code
 
