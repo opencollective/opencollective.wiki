@@ -2,7 +2,7 @@ Tests are intended to be run either on development machines (`NODE_ENV=developme
 
 # Setup
 
-We use [nightwatch](http://nightwatchjs.org) for our end-to-end (e2e) testing. To run it on your machine you will have to first install Selenium and the Google Chrome Driver manually.
+We use [Mocha](https://mochajs.org/) for unit-testing and [Nightwatch](http://nightwatchjs.org) for end-to-end (e2e) testing. To run end-to-end tests on your machine you will have to first install Selenium and the Google Chrome Driver manually.
 
 ## Install Selenium
 
@@ -48,6 +48,8 @@ API_DIR=/path/to/your/opencollective/api
 
 # Test
 
-All tests can be run on `api`, `website` and `app` using `npm test`. This will execute unit- and e2e-tests for the repo.
-
-For finer control (e.g. running a single unit- or e2e-test, or easily launching some components), have a look at `package.json` `pretest`, `test` and `posttest` targets.
+- run unit- and e2e-tests: `npm test`
+- run unit-tests: `npm run test:unit`
+- run e2e-tests: `npm run test:e2e`
+- run single unit-test: instrument test `describe` or `it` with `.only` flag
+- run single e2e-test file: `npm run test:e2e path/to/e2e/test.js`
