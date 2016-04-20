@@ -52,4 +52,4 @@ API_DIR=/path/to/your/opencollective/api
 - run unit-tests: `npm run test:unit`
 - run e2e-tests: `npm run test:e2e`
 - run single unit-test: instrument test `describe` or `it` with `.only` flag
-- run single e2e-test file: `npm run test:e2e path/to/e2e/test.js`
+- run single e2e-test file: `npm run test:e2e path/to/e2e/test.js`, e.g from API directory: `npm run test:e2e ../website/test/e2e/public_donation_page.js`. The script will detect whether it is a `website` or `api` test file and launch the client and its nightwatch test accordingly.
