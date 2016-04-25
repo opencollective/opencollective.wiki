@@ -1,4 +1,6 @@
-To receive OpenCollective notifications in your Slack channel:
+To receive OpenCollective notifications in your Slack or Gitter channel, set up a webhook and [send it to us](mailto:ops@opencollective.com?subject=slack%20integration), we'll add the hook to our platform.
+
+## Slack webhook
 - in Slack, select menu Apps & Integrations
 - Click Build Your Own > (Something Just For My Team) Make a Custom Integration > Incoming WebHooks
 
@@ -6,9 +8,14 @@ To receive OpenCollective notifications in your Slack channel:
 
 - Choose a channel name or create a new channel
 - click Add Incoming WebHooks integration
-- Note the Webhook URL and [send it to us](mailto:ops@opencollective.com?subject=slack%20integration), we'll add the hook to our platform.
 
-Note to admins: webhook can be added in the database `Notifications` table:
+## Gitter webhook
+- Go to your room's integrations and click Open Collective
+- copy the provided webhook URL and click Done
+
+## Note to admins
+
+The webhook can be added in the database `Notifications` table:
 ```
 INSERT INTO "Notifications" (
   "GroupId",
@@ -17,7 +24,7 @@ INSERT INTO "Notifications" (
   active,
   "webhookUrl")
 VALUES ((SELECT id from "Groups" where slug = '<group slug>'),
-        'slack',
+        '<channel: either slack or gitter',
         '<type: see note below>',
         true,
         '<webhook URL>');
