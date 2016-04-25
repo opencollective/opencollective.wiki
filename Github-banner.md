@@ -8,8 +8,8 @@ With the Github banner, you can automatically add backers and sponsors to the RE
 :
 
 ```markdown
-[![OpenCollective/backers](https://opencollective.com/:yourcollective/backers/badge.svg)](#backers)
-[![OpenCollective/sponsors](https://opencollective.com/:yourcollective/sponsors/badge.svg)](#sponsors)
+[![OpenCollective](https://opencollective.com/yourcollective/backers/badge.svg)](#backers) 
+[![OpenCollective](https://opencollective.com/yourcollective/sponsors/badge.svg)](#sponsors)
 ```
 
 ## How it works?
