@@ -31,5 +31,7 @@ VALUES ((SELECT id from "Groups" where slug = '<group slug>'),
 ```
 
 `type` can be:
-  - either `'all'` (see https://github.com/OpenCollective/api/blob/master/app/lib/notifications.js#L5) 
+  - either `'all'` (*) to send notifications for all types of activities (user created, subscription confirmed, etc)
   - or some constant from https://github.com/OpenCollective/api/blob/master/app/constants/activities.js to only send notifications for a specific activity
+
+(*) see https://github.com/OpenCollective/api/blob/master/app/lib/notifications.js#L5
