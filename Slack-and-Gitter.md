@@ -25,13 +25,15 @@ INSERT INTO "Notifications" (
   "webhookUrl")
 VALUES ((SELECT id from "Groups" where slug = '<group slug>'),
         '<channel: either slack or gitter',
-        '<type: see note below>',
+        '<activity: see note below>',
         true,
         '<webhook URL>');
 ```
 
-`type` can be:
-  - either `'all'` (*) to send notifications for all types of activities (user created, subscription confirmed, etc)
+`activity` can be:
+  - either `'all'` (*) to send notifications for all activities (group transaction created, payment received from Stripe, etc)
   - or some constant from https://github.com/OpenCollective/api/blob/master/app/constants/activities.js to only send notifications for a specific activity
+
+Note that some activities are not linked to any group and will therefore be ignored.
 
 (*) see https://github.com/OpenCollective/api/blob/master/app/lib/notifications.js#L5
