@@ -18,3 +18,19 @@ where "type" = 'DONATION' and "txnCurrency" IS NOT NULL and "PaymentMethodId" is
 GROUP By t."GroupId", g."name", t."txnCurrency", "givenMonth"
 ORDER BY t."GroupId"
 ```
+
+This is the query to get members and hosts per group 
+```
+SELECT 
+        ug."UserId" as id,
+        u.name as name,
+        u.email as email,
+        ug.role as role,
+        g.slug as groupSlug,
+        g.name as groupName,
+        g.id as groupId
+      FROM "UserGroups" ug
+      LEFT JOIN "Users" u ON u.id = ug."UserId"
+      LEFT JOIN "Groups" g on g.id = ug."GroupId"
+      where ug."role" != 'BACKER';
+```
