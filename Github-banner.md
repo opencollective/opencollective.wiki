@@ -12,6 +12,6 @@ With the Github banner, you can automatically add backers and sponsors to the RE
 [![OpenCollective](https://opencollective.com/yourcollective/sponsors/badge.svg)](#sponsors)
 ```
 
-## How it works?
+## How does it work?
 
 Our server returns 1px transparent images for all spots that are still empty. Whenever there is a new backer or a new sponsor, we return the avatar or logo in the right position. There is just a few minutes of delay because Github caches the images.
