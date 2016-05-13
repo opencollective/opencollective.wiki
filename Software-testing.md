@@ -44,6 +44,8 @@ APP_DIR=/path/to/your/opencollective/app
 ```
 NODE_ENV=development
 API_DIR=/path/to/your/opencollective/api
+GITHUB_CLIENT_ID=xxxx [replace with your Github app id]
+GITHUB_CLIENT_SECRET=xxx [replace with your Github app client secret]
 ```
 
 # Test
