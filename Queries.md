@@ -34,3 +34,14 @@ SELECT
       LEFT JOIN "Groups" g on g.id = ug."GroupId"
       where ug."role" != 'BACKER';
 ```
+
+This is the query to get monthly gross revenue
+```
+select 
+	"currency",
+	sum("amount") as "origAmount",
+	date_trunc('month', "createdAt") as "givenMonth"
+ from "Transactions"
+ where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
+ GROUP BY "currency", "givenMonth"
+```
