@@ -45,3 +45,18 @@ select
  where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
  GROUP BY "currency", "givenMonth"
 ```
+
+This is the query to get monthly gross revenue split by recurring
+```
+select 
+    "currency",
+    sum("amount") as "origAmount",
+    date_trunc('month', "createdAt") as "givenMonth",
+    case 
+    	when "SubscriptionId" is Null THEN false
+    	else true
+    end as "recurring"
+ from "Transactions"
+ where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
+ GROUP BY "currency", "givenMonth", "recurring"
+```
