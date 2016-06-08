@@ -60,3 +60,23 @@ select
  where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
  GROUP BY "currency", "givenMonth", "recurring"
 ```
+
+This is the query to find out which WWCode collectives were active in a month and how much they paid in fees. update the month start and end dates to run it for a particular month
+```
+select 
+    t."GroupId",
+    g."name",
+    sum(t."amount") as "origAmount",
+    cast(sum(t."platformFeeInTxnCurrency") as FLOAT)/100 as "platformFee",
+    cast(sum(t."hostFeeInTxnCurrency") AS FLOAT)/100 as "hostFee",
+    cast(sum(t."paymentProcessorFeeInTxnCurrency") AS FLOAT)/100 as "stripeFee",
+    cast(sum(t."amountInTxnCurrency") as FLOAT)/100 as "totalDonationsInTxnCurrency",
+    count(t."id") as "numDonations"
+from "Transactions" t
+LEFT JOIN "Groups" g on t."GroupId" = g."id"
+where 
+g."slug" like 'wwcode%' and 
+t."createdAt" between '2016/05/01' and '2016/05/31'
+GROUP By t."GroupId", g."name"
+ORDER BY t."GroupId"
+```
