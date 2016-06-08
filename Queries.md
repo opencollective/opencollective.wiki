@@ -61,7 +61,7 @@ select
  GROUP BY "currency", "givenMonth", "recurring"
 ```
 
-This is the query to find out which WWCode collectives were active in a month and how much they paid in fees. update the month start and end dates to run it for a particular month
+This is the query to find out which collectives were active in a month and how much they paid in fees. update the month start and end dates to run it for a particular month and update %name for different organizatons. 
 ```
 select 
     t."GroupId",
