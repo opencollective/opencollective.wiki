@@ -2,7 +2,7 @@ The goal of this page is to document how to use OpenCollective whether you are a
 
 ## Collectives
 
-- [How to receive new backers/sponsors notifications in your Slack channel](Slack)
+- [How to receive new backers/sponsors notifications in your Slack channel](https://github.com/OpenCollective/OpenCollective/wiki/Slack-and-Gitter)
 - [How to automatically add backers and sponsors to your Github repo](Github-banner)
 
 ## Host organizations
