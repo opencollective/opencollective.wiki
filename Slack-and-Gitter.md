@@ -32,8 +32,8 @@ VALUES ((SELECT id from "Groups" where slug = '<group slug>'),
 
 `type` (would actually be more properly named `activity`) can be:
   - either `'all'` (*) to send notifications for all activities (group transaction created, payment received from Stripe, etc)
-  - or some constant from https://github.com/OpenCollective/api/blob/master/app/constants/activities.js to only send notifications for a specific activity
+  - or some constant from https://github.com/OpenCollective/opencollective-api/blob/master/server/constants/activities.js to only send notifications for a specific activity
 
 Note that some activities are not linked to any group and will therefore be ignored.
 
-(*) see https://github.com/OpenCollective/api/blob/master/app/lib/notifications.js#L5
+(*) see https://github.com/OpenCollective/opencollective-api/blob/master/server/constants/activities.js#L6
