@@ -1,6 +1,8 @@
 ## Revenue calcs
 
 ### Revenue by month with all currencies converted to USD
+
+Note: the exchange rates are from March 11, 2016
 ```
 select 
     sum("amount") as "origAmount",
