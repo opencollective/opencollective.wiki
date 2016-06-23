@@ -19,6 +19,7 @@ ELSE 0 END AS "amountInUSD"
 from "Transactions"
  where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
  GROUP BY "givenMonth"
+ ORDER BY "givenMonth"
 ```
 
 ### Monthly gross revenue, split by currency
