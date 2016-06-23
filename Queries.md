@@ -5,7 +5,6 @@
 Note: the exchange rates are from March 11, 2016
 ```
 select 
-    sum("amount") as "origAmount",
     date_trunc('month', "createdAt") as "givenMonth",
 CASE 
 	WHEN MAX(currency) = 'USD' THEN SUM(amount) / 1 
