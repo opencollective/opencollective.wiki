@@ -18,7 +18,7 @@ CASE
 ELSE 0 END AS "amountInUSD"
 from "Transactions"
 where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL)
-select "givenMonth", cast(sum("amountInUSD") as DECIMAL(10,0)) from totals 
+select "givenMonth", cast(sum("amountInUSD") as DECIMAL(10,0)) as "totalInUSD" from totals 
 GROUP BY "givenMonth"
 ORDER BY "givenMonth"
 ```
