@@ -4,22 +4,23 @@
 
 Note: the exchange rates are from March 11, 2016
 ```
-select 
+with totals as (select
     date_trunc('month', "createdAt") as "givenMonth",
 CASE 
-	WHEN MAX(currency) = 'USD' THEN SUM(amount) / 1 
-	WHEN MAX(currency) = 'EUR' THEN SUM(amount) / 0.9 
-	WHEN MAX(currency) = 'GBP' THEN SUM(amount) / 0.71 
-	WHEN MAX(currency) = 'MXN' THEN SUM(amount) / 17.7 
-	WHEN MAX(currency) = 'SEK' THEN SUM(amount) / 8.34 
-	WHEN MAX(currency) = 'AUD' THEN SUM(amount) / 1.32 
-	WHEN MAX(currency) = 'INR' THEN SUM(amount) / 66.97 
-	WHEN MAX(currency) = 'CAD' THEN SUM(amount) / 1.3
-ELSE 0 END AS "amountInUSD" 
+	WHEN currency = 'USD' THEN amount / 1
+	WHEN currency = 'EUR' THEN amount / 0.9
+	WHEN currency = 'MXN' THEN amount / 17.7
+	WHEN currency = 'AUD' THEN amount / 1.32
+	WHEN currency = 'CAD' THEN amount / 1.3
+	WHEN currency = 'INR' THEN amount / 66.97 
+	WHEN currency = 'SEK' THEN amount / 8.34
+	WHEN currency = 'GBP' THEN amount / 0.71 
+ELSE 0 END AS "amountInUSD"
 from "Transactions"
- where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
- GROUP BY "givenMonth"
- ORDER BY "givenMonth"
+where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL)
+select "givenMonth", cast(sum("amountInUSD") as DECIMAL(10,0)) from totals 
+GROUP BY "givenMonth"
+ORDER BY "givenMonth"
 ```
 
 ### Monthly gross revenue, split by currency
