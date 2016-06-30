@@ -4,7 +4,7 @@
 
 Note: the exchange rates are from March 11, 2016
 ```
-with totals as (select
+with conversions as (select
     date_trunc('month', "createdAt") as "givenMonth",
 CASE 
 	WHEN currency = 'USD' THEN amount / 1
@@ -17,8 +17,8 @@ CASE
 	WHEN currency = 'GBP' THEN amount / 0.71 
 ELSE 0 END AS "amountInUSD"
 from "Transactions"
-where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL)
-select "givenMonth", cast(sum("amountInUSD") as DECIMAL(10,0)) as "totalInUSD" from totals 
+where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL and "deletedAt" is null)
+select "givenMonth", cast(sum("amountInUSD") as DECIMAL(10,0)) as "totalInUSD" from conversions 
 GROUP BY "givenMonth"
 ORDER BY "givenMonth"
 ```
