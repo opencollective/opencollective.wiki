@@ -12,7 +12,7 @@ On MacOSX Yosemite, you might also need to install Java (yes, I know... don't lo
 
 ## Install the Chrome Driver
 
-Download the chrome driver from http://chromedriver.storage.googleapis.com/, unzip it and move it to `test/lib/chromedriver`
+Download the chrome driver from https://sites.google.com/a/chromium.org/chromedriver/downloads, unzip it and move it to `test/lib/chromedriver`
 
 ## Database
 
