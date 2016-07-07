@@ -115,6 +115,13 @@ SELECT
       where ug."role" != 'BACKER';
 ```
 
+### Get Backers (names & emails) of a group
+
+```
+SELECT u.id, u.name, u.email, ug."GroupId" from "UserGroups" ug
+LEFT JOIN "Users" u on u.id = ug."UserId"
+where "GroupId" = 57 and role like 'BACKER'
+```
 
 
 
