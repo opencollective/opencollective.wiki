@@ -123,5 +123,21 @@ LEFT JOIN "Users" u on u.id = ug."UserId"
 where "GroupId" = 57 and role like 'BACKER'
 ```
 
+### Amount we are holding for collectives at any given moment
+
+Change UserId to other hosts to find out for anyone else.
+
+```
+select  
+	cast(COALESCE(sum(t."netAmountInGroupCurrency"), 0) as float)/100 as "hostBalance"
+from "UserGroups" ug
+left join "Transactions" t on t."GroupId" = ug."GroupId"
+
+where (ug."UserId" = 40 or ug."UserId" = 772)
+	and ug.role like 'HOST' 
+	and ug."GroupId" not in (1, 7, 34) /* remove opencollective, tipbox and ispcwa (because it's negative) */
+	and t."deletedAt" is null
+```
+
 
 
