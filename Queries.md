@@ -115,12 +115,36 @@ SELECT
       where ug."role" != 'BACKER';
 ```
 
-### Get Backers (names & emails) of a group
+### Get Backers (name, email, totalDonations) of a collective
 
 ```
-SELECT u.id, u.name, u.email, ug."GroupId" from "UserGroups" ug
-LEFT JOIN "Users" u on u.id = ug."UserId"
-where "GroupId" = 57 and role like 'BACKER'
+    WITH constants AS (
+      SELECT id FROM "Groups" WHERE slug='impacttech'
+    ), total_donations AS (
+      SELECT
+        max("UserId") as "UserId",
+        SUM(amount/100) as amount
+      FROM "Donations" d
+      WHERE d."GroupId" IN (SELECT id FROM constants) AND d.amount >= 0
+      GROUP BY "UserId"
+    )
+      
+    SELECT
+      ug."UserId" as id,
+      ug."createdAt" as "createdAt",
+      u.name as name,
+      u.email as email,
+      ug.role as role,
+      u.avatar as avatar,
+      u.website as website,
+      u."twitterHandle" as "twitterHandle",
+      td.amount as "totalDonations"
+    FROM "UserGroups" ug
+    LEFT JOIN "Users" u ON u.id = ug."UserId"
+    LEFT JOIN total_donations td ON td."UserId" = ug."UserId"
+    WHERE ug."GroupId" IN (SELECT id FROM constants)
+    AND ug."deletedAt" IS NULL
+    ORDER BY "totalDonations" DESC, ug."createdAt" ASC
 ```
 
 ### Amount we are holding for collectives at any given moment
@@ -138,6 +162,5 @@ where (ug."UserId" = 40 or ug."UserId" = 772)
 	and ug."GroupId" not in (1, 7, 34) /* remove opencollective, tipbox and ispcwa (because it's negative) */
 	and t."deletedAt" is null
 ```
-
 
 
