@@ -5,24 +5,21 @@ With the merge of [this PR](https://github.com/OpenCollective/opencollective-api
 To enable for a collective:
 
 1. connect the collective's Twitter account through https://opencollective.com/:slug/connect/twitter (change `:slug` accordingly
-2. Add an entry to `opencollective-api` `Notifications` table (*)
-3. if the default Twitter templates need to be changed, add them to the `Group`'s `settings` JSON object in database. The monthly tweet takes two versions, singular and plural. E.g `twitterTemplates: {"group.monthly":{"singular":"#2 thanks for backing us!", "plural":"We have #1 awesome backers! #2"},"group.transaction.created":"#1 thanks for donating!"}`.
+2. after connecting Twitter, you will be redirected to https://opencollective.com/:slug/edit-twitter. Check the tweet types which should be enabled, edit the templates as needed, and submit.
 
-(*)
+## Manual config
+
+Instead of step 2 above, info can be set up manually in `Group.settings` JSON object in database:
+
 ```
-INSERT INTO "Notifications" (
-  "GroupId",
-  channel,
-  type,
-  active)
-VALUES ((SELECT id from "Groups" where slug = '<group slug>'),
-        'twitter',
-        '<type: see note below>',
-        true);
+{
+  // thank you message immediately when receiving donation
+  thankDonationEnabled: true,
+  thankDonation: '$backer thanks for backing us!',
+
+  // thank you message to all backers on 1st day of the month
+  monthlyThankDonationsEnabled: true,
+  monthlyThankDonationsSingular: 'Thank you $backer for supporting our collective',
+  monthlyThankDonationsPlural: 'Thanks to our $backerCount backers and sponsors $backerList for supporting our collective'
+}
 ```
-
-`type` (would actually be more properly named `activity`) can be:
-
-- `group.monthly` ([see code](https://github.com/OpenCollective/opencollective-api/blob/master/server/constants/activities.js#L22))
-- `group.transaction.created` ([see code](https://github.com/OpenCollective/opencollective-api/blob/master/server/constants/activities.js#L15))
-- or 'all' ([see code](https://github.com/OpenCollective/opencollective-api/blob/master/server/constants/activities.js#L6)) to send for both of the above
