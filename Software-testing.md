@@ -55,3 +55,21 @@ GITHUB_CLIENT_SECRET=xxx [replace with your Github app client secret]
 - run e2e-tests: `npm run test:e2e`
 - run single unit-test: instrument test `describe` or `it` with `.only` flag
 - run single e2e-test file: `npm run test:e2e path/to/e2e/test.js`, e.g from API directory: `npm run test:e2e ../website/test/e2e/public_donation_page.js`. The script will detect whether it is a `website` or `api` test file and launch the client and its nightwatch test accordingly.
+
+## How to debug an e2e test that failed?
+
+- Run the API:
+
+    `$opencollective-api> PG_DATABASE=opencollective_test npm run dev`
+
+- Reset the database:
+
+    `$> curl http://localhost:3060/database/reset`
+
+- Run the website
+
+    `$opencollective-website> npm run dev`
+
+- Open your browser at the URL of the test that is failing, e.g.
+
+    `open http://localhost:3000/testcollective`
