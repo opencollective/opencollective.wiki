@@ -10,8 +10,13 @@ For managing the database, we recommend [Postico](https://eggerapps.at/postico/)
 
 Ask on #engineering slack channel for scrubbed data dump. (Once we get a few more eyes on it, we'll share it here directly.)
 
-Import file in postgres:
-`psql opencollective_prod_snapshot_scrubbed < opencollective_prod_snapshot_scrubbed-[DATE].dmp` (Replace `[DATE]` with real date of the dump)
+Import file in postgres (replace `[DATE]` with real date of the dump):
+```
+psql opencollective_prod_snapshot_scrubbed < opencollective_prod_snapshot_scrubbed-[DATE].dmp
+``` 
+
 
 To use the database, run following in your `opencollective-api` directory:
-`PG_DATABASE=opencollective_prod_snapshot_scrubbed npm run dev`
+```
+PG_DATABASE=opencollective_prod_snapshot_scrubbed npm run dev
+```
