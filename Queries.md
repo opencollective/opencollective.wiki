@@ -1,3 +1,10 @@
+## Activity
+
+```
+SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) from "Transactions"
+GROUP BY "month" ORDER BY "month"
+```
+
 ## Revenue calcs
 
 ### Revenue by month with all currencies converted to USD
@@ -162,5 +169,4 @@ where (ug."UserId" = 40 or ug."UserId" = 772)
 	and ug."GroupId" not in (1, 7, 34) /* remove opencollective, tipbox and ispcwa (because it's negative) */
 	and t."deletedAt" is null
 ```
-
 
