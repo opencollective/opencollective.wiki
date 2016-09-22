@@ -1,5 +1,7 @@
 ## Activity
 
+### Active collectives per month
+
 ```
 SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) from "Transactions"
 GROUP BY "month" ORDER BY "month"
