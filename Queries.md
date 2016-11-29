@@ -172,3 +172,36 @@ where (ug."UserId" = 40 or ug."UserId" = 772)
 	and t."deletedAt" is null
 ```
 
+### Estimate how many subscriptions are marked active but haven't had a transaction in last 30 days
+
+```
+with recentdonations as (
+	SELECT distinct("DonationId")
+	
+	FROM "Transactions" 
+
+	WHERE "createdAt" between '2016/10/29' and '2016/11/30'
+		and "DonationId" is not null and "deletedAt" is null
+)
+
+select 
+	d.id as "DonationId",
+	d."UserId" as "UserId",
+	d."GroupId" as "GroupId",
+	d.amount as "Amount",
+	d."createdAt" as "DonationCreatedAt",
+	d.currency as currency
+from "Donations" d
+
+left join "Subscriptions" s on d."SubscriptionId" = s.id
+
+where 
+	d.id not in (select "DonationId" from recentdonations)
+and d."deletedAt" is null
+and s."deletedAt" is null
+and s."isActive" = true 
+and d."isProcessed" = true
+
+order by currency;
+```
+
