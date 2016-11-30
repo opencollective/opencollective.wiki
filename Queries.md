@@ -14,20 +14,43 @@ GROUP BY "month" ORDER BY "month"
 Note: the exchange rates are from March 11, 2016
 ```
 with conversions as (select
-    date_trunc('month', "createdAt") as "givenMonth",
+    date_trunc('month', t."createdAt") as "givenMonth",
 CASE 
-	WHEN currency = 'USD' THEN amount / 1
-	WHEN currency = 'EUR' THEN amount / 0.9
-	WHEN currency = 'MXN' THEN amount / 17.7
-	WHEN currency = 'AUD' THEN amount / 1.32
-	WHEN currency = 'CAD' THEN amount / 1.3
-	WHEN currency = 'INR' THEN amount / 66.97 
-	WHEN currency = 'SEK' THEN amount / 8.34
-	WHEN currency = 'GBP' THEN amount / 0.71 
-ELSE 0 END AS "amountInUSD"
-from "Transactions"
-where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL and "deletedAt" is null)
-select "givenMonth", cast(sum("amountInUSD") as DECIMAL(10,0)) as "totalInUSD" from conversions 
+    WHEN (t.currency = 'USD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 1
+    WHEN (t.currency = 'EUR' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 0.9
+    WHEN (t.currency = 'MXN' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 17.7
+    WHEN (t.currency = 'AUD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 1.32
+    WHEN (t.currency = 'CAD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 1.3
+    WHEN (t.currency = 'INR' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 66.97 
+    WHEN (t.currency = 'SEK' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 8.34
+    WHEN (t.currency = 'GBP' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 0.71 
+	ELSE 0 
+END AS "amountInUSD",
+CASE 
+	WHEN d."SubscriptionId" IS NOT NULL THEN 1
+	ELSE 0
+END AS recurring,
+CASE 
+	WHEN t.type = 'DONATION' THEN 'donation'
+	WHEN t.type IS NULL THEN 'addfund'
+	WHEN t.type = 'EXPENSE' THEN 'expense'
+	WHEN t.type = 'payment' THEN 'donation'
+	else 'unknown'
+END AS type
+FROM "Transactions" t
+LEFT JOIN "Donations" d on t."DonationId" = d.id
+WHERE t."deletedAt" IS NULL and t."createdAt" BETWEEN '2016/01/01' and '2019/01/01')
+
+SELECT 
+	"givenMonth", 
+	CAST(SUM("amountInUSD") AS DECIMAL(10,0)) AS "totalDonationsInUSD", 
+	count(*) AS "numTransactions",
+	sum(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
+	sum(recurring) as "numRecurringDonations",
+	sum(CASE type WHEN 'addfund' THEN 1 ELSE 0 END) as "numAddedFunds",
+	sum(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpenses"
+
+FROM conversions 
 GROUP BY "givenMonth"
 ORDER BY "givenMonth"
 ```
