@@ -198,33 +198,47 @@ where (ug."UserId" = 40 or ug."UserId" = 772)
 ### Estimate how many subscriptions are marked active but haven't had a transaction in last 30 days
 
 ```
-with recentdonations as (
-	SELECT distinct("DonationId")
+with conversions as (select
+    date_trunc('month', t."createdAt") as "givenMonth",
+CASE 
+    WHEN (t.currency = 'USD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 1
+    WHEN (t.currency = 'EUR' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 0.9
+    WHEN (t.currency = 'MXN' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 17.7
+    WHEN (t.currency = 'AUD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 1.32
+    WHEN (t.currency = 'CAD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 1.3
+    WHEN (t.currency = 'INR' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 66.97 
+    WHEN (t.currency = 'SEK' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 8.34
+    WHEN (t.currency = 'GBP' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) THEN t.amount / 0.71 
+	ELSE 0 
+END AS "amountInUSD",
+CASE 
+	WHEN d."SubscriptionId" IS NOT NULL THEN 1
+	ELSE 0
+END AS recurring,
+CASE 
+	WHEN t.type = 'DONATION' THEN 'donation'
+	WHEN t.type IS NULL THEN 'addfund'
+	WHEN t.type = 'EXPENSE' THEN 'expense'
+	WHEN t.type = 'payment' THEN 'donation'
+	else 'unknown'
+END AS type
+FROM "Transactions" t
+LEFT JOIN "Donations" d on t."DonationId" = d.id
+WHERE t."deletedAt" IS NULL and t."createdAt" BETWEEN '2016/01/01' and '2019/01/01')
+
+SELECT 
+	"givenMonth", 
+	CAST(SUM("amountInUSD") AS DECIMAL(10,0)) AS "totalDonationsInUSD", 
+	CAST(SUM("amountInUSD" * recurring) as DECIMAL(10,0)) AS "recurringDonationsInUSD",
+	COUNT(*) AS "numTransactions",
+	SUM(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
+	SUM(recurring) as "numRecurringDonations",
+	SUM(CASE type WHEN 'addfund' THEN 1 ELSE 0 END) as "numAddedFunds",
+	SUM(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpenses"
 	
-	FROM "Transactions" 
 
-	WHERE "createdAt" between '2016/10/29' and '2016/11/30'
-		and "DonationId" is not null and "deletedAt" is null
-)
-
-select 
-	d.id as "DonationId",
-	d."UserId" as "UserId",
-	d."GroupId" as "GroupId",
-	d.amount as "Amount",
-	d."createdAt" as "DonationCreatedAt",
-	d.currency as currency
-from "Donations" d
-
-left join "Subscriptions" s on d."SubscriptionId" = s.id
-
-where 
-	d.id not in (select "DonationId" from recentdonations)
-and d."deletedAt" is null
-and s."deletedAt" is null
-and s."isActive" = true 
-and d."isProcessed" = true
-
-order by currency;
+FROM conversions 
+GROUP BY "givenMonth"
+ORDER BY "givenMonth"
 ```
 
