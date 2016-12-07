@@ -271,3 +271,15 @@ GROUP BY "givenMonth"
 ORDER BY "givenMonth"
 ```
 
+### Manually paying an expense
+*WARNING: Don't run in production, unless you know what you are doing*
+
+This query takes an expense that's approved with `paymentMethod` = 'manual' and approves it by adding a row in `Transactions` table. You'll still need to mark the status of expense as `PAID`
+```
+INSERT INTO "Transactions" (type, description, amount, currency, status, "createdAt", "updatedAt", "GroupId", "UserId", "netAmountInGroupCurrency", "ExpenseId")
+Select 'EXPENSE', e.title, e.amount/-100, e.currency, 'REIMBURSED', '2016-12-07 00:00:00.86-05', '2016-12-07 00:00:00.86-05', e."GroupId", e."UserId", e.amount*-1, e.id from "Expenses" e
+where e.id = [expense_ID]
+and e.status = 'APPROVED'
+and e.paymentMethod = 'manual'
+```
+
