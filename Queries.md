@@ -280,6 +280,6 @@ INSERT INTO "Transactions" (type, description, amount, currency, status, "create
 Select 'EXPENSE', e.title, e.amount/-100, e.currency, 'REIMBURSED', '2016-12-07 00:00:00.86-05', '2016-12-07 00:00:00.86-05', e."GroupId", e."UserId", e.amount*-1, e.id from "Expenses" e
 where e.id = [expense_ID]
 and e.status = 'APPROVED'
-and e.paymentMethod = 'manual'
+and e."payoutMethod" = 'manual'
 ```
 
