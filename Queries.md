@@ -9,7 +9,7 @@ GROUP BY "month" ORDER BY "month"
 
 ## Revenue calcs
 
-### Revenue by month with all currencies converted to USD
+### Revenue and transaction splits by month with all currencies converted to USD
 
 Note: the exchange rates are from March 11, 2016
 ```
@@ -17,67 +17,74 @@ with conversions as (select
     date_trunc('month', t."createdAt") as "givenMonth",
 CASE 
     WHEN (t.currency = 'USD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 1
+        THEN t.amount / 1
     WHEN (t.currency = 'EUR' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 0.9
+        THEN t.amount / 0.9
     WHEN (t.currency = 'MXN' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 17.7
+        THEN t.amount / 17.7
     WHEN (t.currency = 'AUD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 1.32
+        THEN t.amount / 1.32
     WHEN (t.currency = 'CAD' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 1.3
+        THEN t.amount / 1.3
     WHEN (t.currency = 'INR' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 66.97 
+        THEN t.amount / 66.97 
     WHEN (t.currency = 'SEK' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 8.34
+        THEN t.amount / 8.34
     WHEN (t.currency = 'GBP' AND t.amount > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t.amount / 0.71 
-	ELSE 0 
+        THEN t.amount / 0.71 
+    ELSE 0 
 END AS "amountInUSD",
 CASE 
     WHEN (t.currency = 'USD' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 1
+        THEN t."platformFeeInTxnCurrency" / 1
     WHEN (t.currency = 'EUR' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 0.9
+        THEN t."platformFeeInTxnCurrency" / 0.9
     WHEN (t.currency = 'MXN' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 17.7
+        THEN t."platformFeeInTxnCurrency" / 17.7
     WHEN (t.currency = 'AUD' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 1.32
+        THEN t."platformFeeInTxnCurrency" / 1.32
     WHEN (t.currency = 'CAD' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 1.3
+        THEN t."platformFeeInTxnCurrency" / 1.3
     WHEN (t.currency = 'INR' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 66.97 
+        THEN t."platformFeeInTxnCurrency" / 66.97 
     WHEN (t.currency = 'SEK' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 8.34
+        THEN t."platformFeeInTxnCurrency" / 8.34
     WHEN (t.currency = 'GBP' AND t."platformFeeInTxnCurrency" > 0 AND t."PaymentMethodId" IS NOT NULL) 
-    	THEN t."platformFeeInTxnCurrency" / 0.71 
-	ELSE 0 
+        THEN t."platformFeeInTxnCurrency" / 0.71 
+    ELSE 0 
 END AS "platformFeeInUSD",
 CASE 
-	WHEN d."SubscriptionId" IS NOT NULL THEN 1
-	ELSE 0
-END AS recurring,
+    WHEN d."SubscriptionId" IS NOT NULL And s."interval" like 'month%' THEN 1
+    ELSE 0
+END AS recurringMonthly,
 CASE 
-	WHEN t.type = 'DONATION' THEN 'donation'
-	WHEN t.type IS NULL THEN 'addfund'
-	WHEN t.type = 'EXPENSE' THEN 'expense'
-	WHEN t.type = 'payment' THEN 'donation'
-	else 'unknown'
+	WHEN d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' THEN 1
+	ELSE 0
+END AS recurringAnnually,
+CASE 
+    WHEN t.type = 'DONATION' THEN 'donation'
+    WHEN t.type IS NULL THEN 'addfund'
+    WHEN t.type = 'EXPENSE' THEN 'expense'
+    WHEN t.type = 'payment' THEN 'donation'
+    else 'unknown'
 END AS type
 FROM "Transactions" t
 LEFT JOIN "Donations" d on t."DonationId" = d.id
+LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
 WHERE t."deletedAt" IS NULL and t."createdAt" BETWEEN '2016/01/01' and '2019/01/01')
 
 SELECT 
-	"givenMonth", 
-	CAST(SUM("amountInUSD") AS DECIMAL(10,0)) AS "totalDonationsInUSD", 
-	CAST(SUM("platformFeeInUSD")/100 AS DECIMAL(10,0)) AS "OCFeeInUSD", 
-	CAST(SUM("amountInUSD" * recurring) as DECIMAL(10,0)) AS "recurringDonationsInUSD",
-	COUNT(*) AS "numTransactions",
-	SUM(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
-	SUM(recurring) as "numRecurringDonations",
-	SUM(CASE type WHEN 'addfund' THEN 1 ELSE 0 END) as "numAddedFunds",
-	SUM(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpenses"
+    "givenMonth", 
+    CAST(SUM("amountInUSD") AS DECIMAL(10,0)) AS "totalDonationsInUSD", 
+    CAST(SUM("platformFeeInUSD")/100 AS DECIMAL(10,0)) AS "OCFeeInUSD", 
+    CAST(SUM("amountInUSD" * recurringMonthly) as DECIMAL(10,0)) AS "recurringMonthlyDonationsInUSD",
+    CAST(SUM("amountInUSD" * recurringAnnually) as DECIMAL(10,0)) AS "recurringAnnualDonationsInUSD",
+    COUNT(*) AS "numTransactions",
+    SUM(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
+    SUM(recurringMonthly) as "numRecurringMonthlyDonations",
+    SUM(recurringAnnually) as "numRecurringAnnualDonations",
+    SUM(CASE type WHEN 'addfund' THEN 1 ELSE 0 END) as "numAddedFunds",
+    SUM(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpenses"
 
 FROM conversions 
 GROUP BY "givenMonth"
