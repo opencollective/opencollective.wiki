@@ -75,10 +75,10 @@ WHERE t."deletedAt" IS NULL and t."createdAt" BETWEEN '2016/01/01' and '2019/01/
 
 SELECT 
     "givenMonth", 
-    CAST(SUM("amountInUSD") AS DECIMAL(10,0)) AS "totalDonationsInUSD", 
-    CAST(SUM("platformFeeInUSD")/100 AS DECIMAL(10,0)) AS "OCFeeInUSD", 
-    CAST(SUM("amountInUSD" * recurringMonthly) as DECIMAL(10,0)) AS "recurringMonthlyDonationsInUSD",
-    CAST(SUM("amountInUSD" * recurringAnnually) as DECIMAL(10,0)) AS "recurringAnnualDonationsInUSD",
+    SUM("amountInUSD")::DECIMAL(10,0)::money AS "totalDonationsInUSD", 
+    (SUM("platformFeeInUSD")/100)::DECIMAL(10,0)::money AS "OCFeeInUSD", 
+    SUM("amountInUSD" * recurringMonthly)::DECIMAL(10,0)::money AS "recurringMonthlyDonationsInUSD",
+    SUM("amountInUSD" * recurringAnnually)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
     COUNT(*) AS "numTransactions",
     SUM(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
     SUM(recurringMonthly) as "numRecurringMonthlyDonations",
@@ -89,6 +89,7 @@ SELECT
 FROM conversions 
 GROUP BY "givenMonth"
 ORDER BY "givenMonth"
+
 ```
 
 ### Monthly gross revenue, split by currency
