@@ -2,7 +2,7 @@
 
 ### Active collectives per month
 
-```
+```sql
 SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) from "Transactions"
 GROUP BY "month" ORDER BY "month"
 ```
@@ -12,7 +12,7 @@ GROUP BY "month" ORDER BY "month"
 ### Revenue and transaction splits by month with all currencies converted to USD
 
 Note: the exchange rates are from March 11, 2016
-```
+```sql
 with conversions as (select
     date_trunc('month', t."createdAt") as "givenMonth",
 CASE 
@@ -93,7 +93,7 @@ ORDER BY "givenMonth"
 ```
 
 ### Monthly gross revenue, split by currency
-```
+```sql
 select 
 	"currency",
 	sum("amount") as "origAmount",
@@ -104,7 +104,7 @@ select
 ```
 
 ### Monthly gross revenue, split by recurring vs one-time
-```
+```sql
 select 
     "currency",
     sum("amount") as "origAmount",
@@ -124,7 +124,7 @@ select
 
 Note: it doesn't include expenses (yet).
 
-```
+```sql
 select 
 	t."GroupId",
 	g."name",
@@ -146,7 +146,7 @@ ORDER BY t."GroupId"
 ### Active collectives in a month and how much they paid in fees. 
 
 You'll need to update the month start and end dates to run it for a particular month and update %name for different organizatons. 
-```
+```sql
 select 
     t."GroupId",
     g."name",
@@ -169,7 +169,7 @@ ORDER BY t."GroupId"
 
 ### Get members and hosts of a group
 This is the query to get members and hosts per group 
-```
+```sql
 SELECT 
         ug."UserId" as id,
         u.name as name,
@@ -186,7 +186,7 @@ SELECT
 
 ### Get Backers (name, email, totalDonations) of a collective
 
-```
+```sql
     WITH constants AS (
       SELECT id FROM "Groups" WHERE slug='impacttech'
     ), total_donations AS (
@@ -220,7 +220,7 @@ SELECT
 
 Change UserId to other hosts to find out for anyone else.
 
-```
+```sql
 select  
 	cast(COALESCE(sum(t."netAmountInGroupCurrency"), 0) as float)/100 as "hostBalance"
 from "UserGroups" ug
@@ -234,7 +234,7 @@ where (ug."UserId" = 40 or ug."UserId" = 772)
 
 ### Estimate how many subscriptions are marked active but haven't had a transaction in last 30 days
 
-```
+```sql
 with conversions as (select
     date_trunc('month', t."createdAt") as "givenMonth",
 CASE 
@@ -283,11 +283,10 @@ ORDER BY "givenMonth"
 *WARNING: Don't run in production, unless you know what you are doing*
 
 This query takes an expense that's approved with `paymentMethod` = 'manual' and approves it by adding a row in `Transactions` table. You'll still need to mark the status of expense as `PAID`
-```
+```sql
 INSERT INTO "Transactions" (type, description, amount, currency, status, "createdAt", "updatedAt", "GroupId", "UserId", "netAmountInGroupCurrency", "ExpenseId")
 Select 'EXPENSE', e.title, e.amount/-100, e.currency, 'REIMBURSED', '2016-12-07 00:00:00.86-05', '2016-12-07 00:00:00.86-05', e."GroupId", e."UserId", e.amount*-1, e.id from "Expenses" e
 where e.id = [expense_ID]
 and e.status = 'APPROVED'
 and e."payoutMethod" = 'manual'
 ```
-
