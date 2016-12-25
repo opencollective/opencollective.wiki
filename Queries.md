@@ -172,7 +172,8 @@ This is the query to get members and hosts per group
 ```sql
 SELECT 
         ug."UserId" as id,
-        u.name as name,
+        u."firstName" as "firstName",
+        u."lastName" as "lastName",
         u.email as email,
         ug.role as role,
         g.slug as groupSlug,
@@ -201,7 +202,8 @@ SELECT
     SELECT
       ug."UserId" as id,
       ug."createdAt" as "createdAt",
-      u.name as name,
+      u."firstName" as "firstName",
+      u."lastName" as "lastName",
       u.email as email,
       ug.role as role,
       u.avatar as avatar,
