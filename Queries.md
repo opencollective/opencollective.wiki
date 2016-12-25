@@ -185,23 +185,25 @@ SELECT
       where ug."role" != 'BACKER';
 ```
 
-### Get Backers (name, email, totalDonations) of a collective
+### Get Backers (name, email, totalDonations, lastDonation) of a collective
 
 ```sql
     WITH constants AS (
-      SELECT id FROM "Groups" WHERE slug='impacttech'
+      SELECT id FROM "Groups" WHERE slug='chsf'
     ), total_donations AS (
       SELECT
         max("UserId") as "UserId",
-        SUM(amount/100) as amount
-      FROM "Donations" d
-      WHERE d."GroupId" IN (SELECT id FROM constants) AND d.amount >= 0
+        SUM(amount) as amount,
+        max("createdAt") as "lastDonationAt"
+      FROM "Transactions" t
+      WHERE t."GroupId" IN (SELECT id FROM constants) AND t.amount >= 0
       GROUP BY "UserId"
     )
-      
+
     SELECT
       ug."UserId" as id,
       ug."createdAt" as "createdAt",
+      td."lastDonationAt" as "lastDonation",
       u."firstName" as "firstName",
       u."lastName" as "lastName",
       u.email as email,
