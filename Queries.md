@@ -54,13 +54,25 @@ CASE
     ELSE 0 
 END AS "platformFeeInUSD",
 CASE 
-    WHEN d."SubscriptionId" IS NOT NULL And s."interval" like 'month%' THEN 1
+    WHEN d."SubscriptionId" IS NOT NULL AND s."interval" like 'month%' THEN 1
     ELSE 0
 END AS recurringMonthly,
 CASE 
 	WHEN d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' THEN 1
 	ELSE 0
 END AS recurringAnnually,
+CASE 
+	WHEN d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt") THEN 1
+	ELSE 0
+END AS recurringMonthlyNew,
+CASE 
+	WHEN d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt") THEN 1
+	ELSE 0
+END AS recurringMonthlyOld,
+CASE 
+	WHEN d."SubscriptionId" is NULL THEN 1
+	ELSE 0
+END AS oneTimeDonations,
 CASE 
     WHEN t.type = 'DONATION' THEN 'donation'
     WHEN t.type IS NULL THEN 'addfund'
@@ -71,17 +83,26 @@ END AS type
 FROM "Transactions" t
 LEFT JOIN "Donations" d on t."DonationId" = d.id
 LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
-WHERE t."deletedAt" IS NULL and t."createdAt" BETWEEN '2016/01/01' and '2019/01/01')
+WHERE 
+	t."deletedAt" IS NULL AND 
+	t."createdAt" BETWEEN '2016/01/01' AND '2019/01/01' AND 
+	d."deletedAt" IS NULL AND
+	s."deletedAt" IS NULL)
 
 SELECT 
-    "givenMonth", 
+    to_char("givenMonth", 'YYYY-mm') as "month", 
     SUM("amountInUSD")::DECIMAL(10,0)::money AS "totalDonationsInUSD", 
     (SUM("platformFeeInUSD")/100)::DECIMAL(10,0)::money AS "OCFeeInUSD", 
-    SUM("amountInUSD" * recurringMonthly)::DECIMAL(10,0)::money AS "recurringMonthlyDonationsInUSD",
+    SUM("amountInUSD" * recurringMonthly)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsInUSD",
+    SUM("amountInUSD" * recurringMonthlyOld)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsInUSD",
+    SUM("amountInUSD" * recurringMonthlyNew)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsInUSD",
     SUM("amountInUSD" * recurringAnnually)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
+    SUM("amountInUSD" * oneTimeDonations)::DECIMAL(10,0)::money AS "oneTimeDonationsInUSD",
     COUNT(*) AS "numTransactions",
     SUM(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
     SUM(recurringMonthly) as "numRecurringMonthlyDonations",
+    SUM(recurringMonthlyOld) as "numRecurringMonthlyOldDonations",
+    SUM(recurringMonthlyNew) as "numRecurringMonthlyNewDonations",
     SUM(recurringAnnually) as "numRecurringAnnualDonations",
     SUM(CASE type WHEN 'addfund' THEN 1 ELSE 0 END) as "numAddedFunds",
     SUM(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpenses"
