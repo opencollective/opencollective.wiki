@@ -12,7 +12,7 @@ GROUP BY "month" ORDER BY "month"
 ### Revenue and transaction splits by month with all currencies converted to USD
 
 Note: the exchange rates are from March 11, 2016
-```sql
+```
 with conversions as (select
     date_trunc('month', t."createdAt") as "givenMonth",
 CASE 
@@ -105,11 +105,12 @@ SELECT
     SUM(recurringMonthlyNew) as "numRecurringMonthlyNewDonations",
     SUM(recurringAnnually) as "numRecurringAnnualDonations",
     SUM(CASE type WHEN 'addfund' THEN 1 ELSE 0 END) as "numAddedFunds",
-    SUM(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpenses"
+    SUM(CASE type WHEN 'expense' THEN 1 ELSE 0 END) as "numExpensesApproved"
 
 FROM conversions 
 GROUP BY "givenMonth"
 ORDER BY "givenMonth"
+
 
 ```
 
