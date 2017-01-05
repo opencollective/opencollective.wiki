@@ -9,3 +9,18 @@ WHERE g.slug LIKE '%wwcode%'
 AND t."deletedAt" IS NULL
 AND t."createdAt" >= '2016-01-01'AND t."createdAt" <= '2017-01-01'
 ```
+
+Get all donors per collective in 2016 (for wwcode)
+
+```sql
+SELECT g.slug as collective, min(t."createdAt") "firstDonationAt", max(t."createdAt") "lastDonationAt", sum(t."amount") as "totalDonations", max(t."currency") as currency, max(u."firstName") as "firstName", max(u."lastName") as "lastName", max(u.email) as email 
+FROM "Groups" g 
+LEFT JOIN "Transactions" t ON t."GroupId" = g.id
+LEFT JOIN "Users" u ON t."UserId" = u.id
+WHERE g.slug LIKE '%wwcode%' 
+AND t.amount > 0
+AND (t.tags @> '{Donation}' OR t.tags IS NULL)
+AND t."deletedAt" IS NULL
+AND t."createdAt" >= '2016-01-01'AND t."createdAt" <= '2017-01-01'
+GROUP BY u.id, g.slug
+```
