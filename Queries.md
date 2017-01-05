@@ -260,7 +260,8 @@ where (ug."UserId" = 40 or ug."UserId" = 772)
 
 ### Estimate how many subscriptions are marked active but haven't had a transaction in last 30 days
 
-```with recentdonations as (
+```sql
+with recentdonations as (
     SELECT distinct("DonationId")
 
     FROM "Transactions" 
