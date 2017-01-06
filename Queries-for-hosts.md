@@ -24,3 +24,16 @@ AND t."deletedAt" IS NULL
 AND t."createdAt" >= '2016-01-01'AND t."createdAt" <= '2017-01-01'
 GROUP BY u.id, g.slug
 ```
+
+Compute total PayPal Fees:
+
+```sql
+SELECT count(*) as "transactionsCount", sum(t."amount") as "totalAmount", max(t."currency") as currency, (sum(t."amount") * 0.022 + count(*) * 0.3) as "paypalFeesForNonProfit" FROM "Groups" g 
+LEFT JOIN "Transactions" t ON t."GroupId" = g.id
+WHERE g.slug LIKE '%wwcode%' 
+AND t."deletedAt" IS NULL
+AND t.amount < 0
+AND t."PaymentMethodId" IS NOT NULL
+AND t."createdAt" >= '2016-01-01'AND t."createdAt" <= '2017-01-01'
+GROUP BY t.currency
+```
