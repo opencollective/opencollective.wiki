@@ -37,3 +37,30 @@ AND t."PaymentMethodId" IS NOT NULL
 AND t."createdAt" >= '2016-01-01'AND t."createdAt" <= '2017-01-01'
 GROUP BY t.currency
 ```
+
+## US taxes: 1099
+Get all people to whom a host paid more than $600 in a given year in given categories.
+And get all the expenses from those people.
+
+```sql
+WITH "totalExpenses" AS (
+  SELECT "UserId", (SUM(amount) / 100) as "totalAmount"
+  FROM "Expenses" e
+  WHERE e."createdAt" >= '2016-01-01' AND e."createdAt" < '2017-01-01'
+  AND e.currency = 'USD'
+  AND e.status = 'PAID'
+  GROUP BY "UserId"
+ )
+ 
+SELECT g.slug, u.username, u."firstName", u."lastName", u."email", e.title, e.category, (e.amount/100) as amount, e.currency, e.attachment
+FROM "Expenses" e 
+LEFT JOIN "totalExpenses" te ON te."UserId" = e."UserId"
+LEFT JOIN "Users" u ON u.id = e."UserId"
+LEFT JOIN "Groups" g on g.id = e."GroupId"
+WHERE te."totalAmount" > 600 
+AND g.slug NOT LIKE '%wwcode%'
+AND e."deletedAt" is NULL
+AND e.category IN ('Office', 'Engineering', 'Other')
+AND u.username NOT IN ('xdamman', 'piamancini')
+ORDER BY u.id
+```
