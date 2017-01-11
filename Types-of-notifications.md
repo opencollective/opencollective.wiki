@@ -2,8 +2,11 @@ To send email/slack/gitter notifications, we need to create a row in `Notificati
 
 ### Expenses
 `group.transaction.created`
+
 `group.expense.created`
+
 `group.expense.approved`
+
 `group.expense.paid`
 
 ### Donations
