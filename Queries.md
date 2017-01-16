@@ -43,7 +43,7 @@ with conversions as (select
 	END AS "platformFeeInUSD",
 	
 	/*
-	Donations categories
+	Generate donations categories
 	- total (all incoming money - addedFunds not included)
 	- recurringTotal (anything with monthly subscription)
 	- recurringNew (new monthly subscription in this month)
@@ -79,7 +79,7 @@ with conversions as (select
 	END AS addedFunds,
 	
 	/*
-	Expenses categories
+	Generate expenses categories
 	- total (all expenses recorded)
 	- manual (submitted but no money exchanged from us)
 	- paypal (paid through paypal)
@@ -149,8 +149,6 @@ SELECT
 FROM conversions 
 GROUP BY "givenMonth"
 ORDER BY "givenMonth"
-
-
 ```
 
 ### Monthly gross revenue, split by currency
