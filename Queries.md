@@ -12,7 +12,7 @@ GROUP BY "month" ORDER BY "month"
 ### Revenue and transaction splits by month with all currencies converted to USD
 
 Note: the exchange rates are from March 11, 2016
-```
+```sql
 /* Generate a temporary table from "Transactions" to tag different types of rows */
 
 with conversions as (select
