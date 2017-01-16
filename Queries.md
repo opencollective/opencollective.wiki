@@ -20,41 +20,25 @@ with conversions as (select
 
 	/* deal with currency */
 	CASE 
-	    WHEN (t.currency = 'USD') 
-	        THEN t.amount / 1
-	    WHEN (t.currency = 'EUR') 
-	        THEN t.amount / 0.9
-	    WHEN (t.currency = 'MXN') 
-	        THEN t.amount / 17.7
-	    WHEN (t.currency = 'AUD') 
-	        THEN t.amount / 1.32
-	    WHEN (t.currency = 'CAD') 
-	        THEN t.amount / 1.3
-	    WHEN (t.currency = 'INR') 
-	        THEN t.amount / 66.97 
-	    WHEN (t.currency = 'SEK') 
-	        THEN t.amount / 8.34
-	    WHEN (t.currency = 'GBP') 
-	        THEN t.amount / 0.71 
+	    WHEN (t.currency = 'USD') THEN t.amount / 1
+	    WHEN (t.currency = 'EUR') THEN t.amount / 0.9
+	    WHEN (t.currency = 'MXN') THEN t.amount / 17.7
+	    WHEN (t.currency = 'AUD') THEN t.amount / 1.32
+	    WHEN (t.currency = 'CAD') THEN t.amount / 1.3
+	    WHEN (t.currency = 'INR') THEN t.amount / 66.97 
+	    WHEN (t.currency = 'SEK') THEN t.amount / 8.34
+	    WHEN (t.currency = 'GBP') THEN t.amount / 0.71 
 	    ELSE 0 
 	END AS "amountInUSD",
 	CASE 
-	    WHEN (t.currency = 'USD') 
-	        THEN t."platformFeeInTxnCurrency" / 1
-	    WHEN (t.currency = 'EUR') 
-	        THEN t."platformFeeInTxnCurrency" / 0.9
-	    WHEN (t.currency = 'MXN') 
-	        THEN t."platformFeeInTxnCurrency" / 17.7
-	    WHEN (t.currency = 'AUD') 
-	        THEN t."platformFeeInTxnCurrency" / 1.32
-	    WHEN (t.currency = 'CAD') 
-	        THEN t."platformFeeInTxnCurrency" / 1.3
-	    WHEN (t.currency = 'INR') 
-	        THEN t."platformFeeInTxnCurrency" / 66.97 
-	    WHEN (t.currency = 'SEK') 
-	        THEN t."platformFeeInTxnCurrency" / 8.34
-	    WHEN (t.currency = 'GBP') 
-	        THEN t."platformFeeInTxnCurrency" / 0.71 
+	    WHEN (t.currency = 'USD') THEN t."platformFeeInTxnCurrency" / 1
+	    WHEN (t.currency = 'EUR') THEN t."platformFeeInTxnCurrency" / 0.9
+	    WHEN (t.currency = 'MXN') THEN t."platformFeeInTxnCurrency" / 17.7
+	    WHEN (t.currency = 'AUD') THEN t."platformFeeInTxnCurrency" / 1.32
+	    WHEN (t.currency = 'CAD') THEN t."platformFeeInTxnCurrency" / 1.3
+	    WHEN (t.currency = 'INR') THEN t."platformFeeInTxnCurrency" / 66.97 
+	    WHEN (t.currency = 'SEK') THEN t."platformFeeInTxnCurrency" / 8.34
+	    WHEN (t.currency = 'GBP') THEN t."platformFeeInTxnCurrency" / 0.71 
 	    ELSE 0 
 	END AS "platformFeeInUSD",
 	
