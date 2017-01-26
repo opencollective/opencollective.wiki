@@ -7,6 +7,27 @@ SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) f
 GROUP BY "month" ORDER BY "month"
 ```
 
+### Collectives active after 3 months per cohort (per month)
+
+For all the collectives created in a given month, how many of them are still active after 3 months?
+
+```sql
+WITH "activeGroups" as (
+SELECT g."createdAt" as "createdAt", g.slug, min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", 
+
+EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
+
+CASE 
+	WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
+	WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+END as "active"
+
+FROM "Transactions" t LEFT JOIN "Groups" g ON g.id=t."GroupId" GROUP BY g.id
+)
+
+SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalCollectivesCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeGroups" GROUP BY month ORDER BY month DESC
+```
+
 ## Revenue calcs
 
 ### Revenue and transaction splits by month with all currencies converted to USD
