@@ -7,7 +7,7 @@ SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) f
 GROUP BY "month" ORDER BY "month"
 ```
 
-### Collectives active after 3 months per cohort (per month)
+### Collectives active after 3 months per monthly cohort
 
 For all the collectives created in a given month, how many of them are still active after 3 months?
 
