@@ -7,7 +7,7 @@ SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) f
 GROUP BY "month" ORDER BY "month"
 ```
 
-### Collectives active after 3 months per monthly cohort
+### Collectives active after 3 months, per monthly cohort
 
 For all the collectives created in a given month, how many of them are still active after 3 months?
 
@@ -26,6 +26,29 @@ FROM "Transactions" t LEFT JOIN "Groups" g ON g.id=t."GroupId" GROUP BY g.id
 )
 
 SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalCollectivesCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeGroups" GROUP BY month ORDER BY month DESC
+```
+
+### Monthly subscriptions active after 3 months, per monthly cohort
+
+For all the monthly subscriptions that started in a given month, how many are still active after 3 months?
+
+```sql
+WITH "activeSubscriptions" as (
+SELECT s."createdAt" as "createdAt", min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", 
+
+EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
+
+CASE 
+	WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
+	WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+END as "active"
+
+FROM "Transactions" t LEFT JOIN "Subscriptions" s ON s.id=t."SubscriptionId" 
+WHERE s.interval = 'month'
+GROUP BY s.id
+)
+
+SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscriptionsCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeSubscriptions" GROUP BY month ORDER BY month DESC
 ```
 
 ## Revenue calcs
