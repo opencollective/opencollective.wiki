@@ -57,7 +57,7 @@ FROM "Expenses" e
 LEFT JOIN "totalExpenses" te ON te."UserId" = e."UserId"
 LEFT JOIN "Users" u ON u.id = e."UserId"
 LEFT JOIN "Groups" g on g.id = e."GroupId"
-WHERE te."totalAmount" > 600 
+WHERE te."totalAmount" >= 600 
 AND g.slug NOT LIKE '%wwcode%'
 AND e."deletedAt" is NULL
 AND e.category IN ('Office', 'Engineering', 'Other')
