@@ -57,129 +57,127 @@ SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscription
 
 Note: the exchange rates are from March 11, 2016
 ```sql
-/* Generate a temporary table from "Transactions" to tag different types of rows */
-
 with conversions as (select
     date_trunc('month', t."createdAt") as "givenMonth",
 
-	/* deal with currency */
-	CASE 
-	    WHEN (t.currency = 'USD') THEN t.amount / 1
-	    WHEN (t.currency = 'EUR') THEN t.amount / 0.9
-	    WHEN (t.currency = 'MXN') THEN t.amount / 17.7
-	    WHEN (t.currency = 'AUD') THEN t.amount / 1.32
-	    WHEN (t.currency = 'CAD') THEN t.amount / 1.3
-	    WHEN (t.currency = 'INR') THEN t.amount / 66.97 
-	    WHEN (t.currency = 'SEK') THEN t.amount / 8.34
-	    WHEN (t.currency = 'GBP') THEN t.amount / 0.71 
-	    ELSE 0 
-	END AS "amountInUSD",
-	CASE 
-	    WHEN (t.currency = 'USD') THEN t."platformFeeInTxnCurrency" / 1
-	    WHEN (t.currency = 'EUR') THEN t."platformFeeInTxnCurrency" / 0.9
-	    WHEN (t.currency = 'MXN') THEN t."platformFeeInTxnCurrency" / 17.7
-	    WHEN (t.currency = 'AUD') THEN t."platformFeeInTxnCurrency" / 1.32
-	    WHEN (t.currency = 'CAD') THEN t."platformFeeInTxnCurrency" / 1.3
-	    WHEN (t.currency = 'INR') THEN t."platformFeeInTxnCurrency" / 66.97 
-	    WHEN (t.currency = 'SEK') THEN t."platformFeeInTxnCurrency" / 8.34
-	    WHEN (t.currency = 'GBP') THEN t."platformFeeInTxnCurrency" / 0.71 
-	    ELSE 0 
-	END AS "platformFeeInUSD",
-	
-	/*
-	Generate donations categories
-	- total (all incoming money - addedFunds not included)
-	- recurringTotal (anything with monthly subscription)
-	- recurringNew (new monthly subscription in this month)
-	- recurringOld (carryover monthly subscription in this month)
-	- annual (annual subscription)
-	- one-time (one-time donations)
-	- added-funds (manually added funds)
-	*/
-	
-	CASE 
-	    WHEN t.amount > 0 AND d."SubscriptionId" IS NOT NULL AND s."interval" like 'month%' THEN 1
-	    ELSE 0
-	END AS recurringMonthly,
-	CASE 
-	    WHEN t.amount > 0 AND d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' THEN 1
-	    ELSE 0
-	END AS recurringAnnually,
-	CASE 
-	    WHEN t.amount > 0 AND d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt") THEN 1
-	    ELSE 0
-	END AS recurringMonthlyNew,
-	CASE 
-	    WHEN t.amount > 0 AND d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt") THEN 1
-	    ELSE 0
-	END AS recurringMonthlyOld,
-	CASE 
-	    WHEN t.amount > 0 AND d."SubscriptionId" is NULL AND t."PaymentMethodId" IS NOT NULL THEN 1
-	    ELSE 0
-	END AS oneTimeDonations,
-	CASE
-		WHEN t.amount > 0 AND t."PaymentMethodId" is NULL AND (t."platformFeeInTxnCurrency" = 0 OR t."platformFeeInTxnCurrency" IS NULL) THEN 1
-		ELSE 0
-	END AS addedFunds,
-	
-	/*
-	Generate expenses categories
-	- total (all expenses recorded)
-	- manual (submitted but no money exchanged from us)
-	- paypal (paid through paypal)
-	*/
-	
-	CASE
-		WHEN t.amount < 0 THEN 1
-		ELSE 0
-	END AS totalExpensesRecorded,
-	
-	CASE
-		WHEN t.amount < 0 AND t."PaymentMethodId" IS NULL THEN 1
-		ELSE 0
-	END AS manualExpenses,
-	
-	CASE
-		WHEN t.amount < 0 AND t."PaymentMethodId" IS NOT NULL THEN 1
-		ELSE 0
-	END AS paypalExpenses,
-	
-	CASE 
-	    WHEN t.type = 'DONATION' THEN 'donation'
-	    WHEN t.type IS NULL THEN 'addfund'
-	    WHEN t.type = 'EXPENSE' THEN 'expense'
-	    WHEN t.type = 'payment' THEN 'donation'
-	    else 'unknown'
-	END AS type
-	FROM "Transactions" t
-	LEFT JOIN "Donations" d on t."DonationId" = d.id
-	LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
-	WHERE 
-	    t."deletedAt" IS NULL AND 
-	    t."createdAt" BETWEEN '2016/01/01' AND '2019/01/01' AND 
-	    d."deletedAt" IS NULL AND
-	    s."deletedAt" IS NULL)
-    
+    /* deal with currency */
+    CASE 
+        WHEN (t.currency = 'USD') THEN t.amount / 100
+        WHEN (t.currency = 'EUR') THEN t.amount / 90
+        WHEN (t.currency = 'MXN') THEN t.amount / 1770
+        WHEN (t.currency = 'AUD') THEN t.amount / 1320
+        WHEN (t.currency = 'CAD') THEN t.amount / 130
+        WHEN (t.currency = 'INR') THEN t.amount / 6697 
+        WHEN (t.currency = 'SEK') THEN t.amount / 834
+        WHEN (t.currency = 'GBP') THEN t.amount / 71 
+        ELSE 0 
+    END AS "amountInUSD",
+    CASE 
+        WHEN (t.currency = 'USD') THEN t."platformFeeInTxnCurrency" / 100
+        WHEN (t.currency = 'EUR') THEN t."platformFeeInTxnCurrency" / 90
+        WHEN (t.currency = 'MXN') THEN t."platformFeeInTxnCurrency" / 1770
+        WHEN (t.currency = 'AUD') THEN t."platformFeeInTxnCurrency" / 132
+        WHEN (t.currency = 'CAD') THEN t."platformFeeInTxnCurrency" / 130
+        WHEN (t.currency = 'INR') THEN t."platformFeeInTxnCurrency" / 6697 
+        WHEN (t.currency = 'SEK') THEN t."platformFeeInTxnCurrency" / 834
+        WHEN (t.currency = 'GBP') THEN t."platformFeeInTxnCurrency" / 71 
+        ELSE 0 
+    END AS "platformFeeInUSD",
+
+    /*
+    Generate donations categories
+    - total (all incoming money - addedFunds not included)
+    - recurringTotal (anything with monthly subscription)
+    - recurringNew (new monthly subscription in this month)
+    - recurringOld (carryover monthly subscription in this month)
+    - annual (annual subscription)
+    - one-time (one-time donations)
+    - added-funds (manually added funds)
+    */
+
+    CASE 
+        WHEN t.amount > 0 AND d."SubscriptionId" IS NOT NULL AND s."interval" like 'month%' THEN 1
+        ELSE 0
+    END AS recurringMonthly,
+    CASE 
+        WHEN t.amount > 0 AND d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' THEN 1
+        ELSE 0
+    END AS recurringAnnually,
+    CASE 
+        WHEN t.amount > 0 AND d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt") THEN 1
+        ELSE 0
+    END AS recurringMonthlyNew,
+    CASE 
+        WHEN t.amount > 0 AND d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt") THEN 1
+        ELSE 0
+    END AS recurringMonthlyOld,
+    CASE 
+        WHEN t.amount > 0 AND d."SubscriptionId" is NULL AND t."PaymentMethodId" IS NOT NULL THEN 1
+        ELSE 0
+    END AS oneTimeDonations,
+    CASE
+        WHEN t.amount > 0 AND t."PaymentMethodId" is NULL AND (t."platformFeeInTxnCurrency" = 0 OR t."platformFeeInTxnCurrency" IS NULL) THEN 1
+        ELSE 0
+    END AS addedFunds,
+
+    /*
+    Generate expenses categories
+    - total (all expenses recorded)
+    - manual (submitted but no money exchanged from us)
+    - paypal (paid through paypal)
+    */
+
+    CASE
+        WHEN t.amount < 0 THEN 1
+        ELSE 0
+    END AS totalExpensesRecorded,
+
+    CASE
+        WHEN t.amount < 0 AND t."PaymentMethodId" IS NULL THEN 1
+        ELSE 0
+    END AS manualExpenses,
+
+    CASE
+        WHEN t.amount < 0 AND t."PaymentMethodId" IS NOT NULL THEN 1
+        ELSE 0
+    END AS paypalExpenses,
+
+    CASE 
+        WHEN t.type = 'DONATION' THEN 'donation'
+        WHEN t.type IS NULL THEN 'addfund'
+        WHEN t.type = 'EXPENSE' THEN 'expense'
+        WHEN t.type = 'payment' THEN 'donation'
+        else 'unknown'
+    END AS type
+    FROM "Transactions" t
+    LEFT JOIN "Donations" d on t."DonationId" = d.id
+    LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
+    WHERE 
+        t."deletedAt" IS NULL AND 
+        t."createdAt" BETWEEN '2016/01/01' AND '2019/01/01' AND 
+        d."deletedAt" IS NULL AND
+        s."deletedAt" IS NULL)
+
 /* End temporary table */
 
 SELECT 
     to_char("givenMonth", 'YYYY-mm') as "month", 
-    
+
     /* donations */
     SUM("amountInUSD" * recurringMonthly + "amountInUSD" * recurringAnnually + "amountInUSD" * oneTimeDonations)::DECIMAL(10,0)::money AS "totalDonationsInUSD", 
-    (SUM("platformFeeInUSD")/100)::DECIMAL(10,0)::money AS "OCFeeInUSD", 
+    (SUM("platformFeeInUSD"))::DECIMAL(10,0)::money AS "OCFeeInUSD", 
     SUM("amountInUSD" * recurringMonthly)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsInUSD",
     SUM("amountInUSD" * recurringMonthlyOld)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsInUSD",
     SUM("amountInUSD" * recurringMonthlyNew)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsInUSD",
     SUM("amountInUSD" * recurringAnnually)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
     SUM("amountInUSD" * oneTimeDonations)::DECIMAL(10,0)::money AS "oneTimeDonationsInUSD",
     SUM("amountInUSD" * addedFunds):: DECIMAL(10,0)::money AS "addedFundsInUSD",
-    
+
     /* expenses */
     SUM("amountInUSD" * totalExpensesRecorded)::DECIMAL(10,0)::money AS "expensesPaidInUSD",
     SUM("amountInUSD" * manualExpenses)::DECIMAL(10,0)::money AS "manualExpensesInUSD",
     SUM("amountInUSD" * paypalExpenses)::DECIMAL(10,0)::money AS "paypalExpensesInUSD",
-    
+
     /* counts of transactions */
     COUNT(*) AS "numTransactions",
     SUM(CASE type WHEN 'donation' THEN 1 ELSE 0 END) as "numDonations",
