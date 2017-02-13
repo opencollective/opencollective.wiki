@@ -12,8 +12,8 @@ GROUP BY "month" ORDER BY "month"
 For all the collectives created in a given month, how many of them are still active after 3 months?
 
 ```sql
-WITH "activeSubscriptions" as (
-SELECT s."createdAt" as "createdAt", min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", 
+WITH "activeGroups" as (
+SELECT g."createdAt" as "createdAt", g.slug, min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", 
 
 EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
 
@@ -22,12 +22,10 @@ CASE
     WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
 END as "active"
 
-FROM "Transactions" t LEFT JOIN "Donations" d ON d.id=t."DonationId" LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
-WHERE s.interval = 'month'
-GROUP BY s.id
+FROM "Transactions" t LEFT JOIN "Groups" g ON g.id=t."GroupId" GROUP BY g.id
 )
 
-SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscriptionsCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeSubscriptions" GROUP BY month ORDER BY month DESC
+SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalCollectivesCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeGroups" GROUP BY month ORDER BY month DESC
 ```
 
 ### Monthly subscriptions active after 3 months, per monthly cohort
