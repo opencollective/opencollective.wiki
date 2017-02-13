@@ -39,11 +39,11 @@ SELECT s."createdAt" as "createdAt", min(t."createdAt") as "firstTransaction", m
 EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
 
 CASE 
-	WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
-	WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
+    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
 END as "active"
 
-FROM "Transactions" t LEFT JOIN "Subscriptions" s ON s.id=t."SubscriptionId" 
+FROM "Transactions" t LEFT JOIN "Donations" d ON d.id=t."DonationId" LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
 WHERE s.interval = 'month'
 GROUP BY s.id
 )
