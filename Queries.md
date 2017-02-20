@@ -112,7 +112,10 @@ with conversions as (select
         ELSE 0
     END AS recurringMonthlyOld,
     CASE 
-        WHEN t.amount > 0 AND d."SubscriptionId" is NULL AND t."PaymentMethodId" IS NOT NULL THEN 1
+        WHEN t.amount > 0 AND d."SubscriptionId" is NULL AND 
+        (t."PaymentMethodId" IS NOT NULL OR 
+        (t."PaymentMethodId" is NULL AND t."DonationId" IS NOT NULL)) /* Covers manually credit donations from us */
+        THEN 1
         ELSE 0
     END AS oneTimeDonations,
     CASE
