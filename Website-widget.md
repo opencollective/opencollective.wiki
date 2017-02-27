@@ -6,6 +6,7 @@ Just add this script where you want to show the list of collectives you are back
 
 E.g. http://polycode.co.uk
 
+![](https://cl.ly/01082x0W042G/Screen%20Shot%202017-02-27%20at%205.22.09%20PM.png)
 
 # Backers and sponsors of a collective
 
