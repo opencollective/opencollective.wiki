@@ -1,3 +1,14 @@
+# List of collectives you are supporting
+
+Just add this script where you want to show the list of collectives you are backing:
+
+    <script src="https://opencollective.com/:username/widget.js"></script>
+
+E.g. http://polycode.co.uk
+
+
+# Backers and sponsors of a collective
+
 Just add this script before the `</body>` tag.
 
     <script src="https://opencollective.com/:collective/banner.js"></script>
