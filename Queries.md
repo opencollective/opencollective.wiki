@@ -12,20 +12,22 @@ GROUP BY "month" ORDER BY "month"
 For all the collectives created in a given month, how many of them are still active after 3 months?
 
 ```sql
-WITH "activeGroups" as (
-SELECT g."createdAt" as "createdAt", g.slug, min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", 
+with "groupsCreated" as (
+SELECT g."createdAt" as "createdAt", g.slug, min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", EXTRACT(day from (min(t."createdAt") - g."createdAt")) as "daysToFirstTransaction",
 
 EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
 
 CASE 
     WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
     WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+    WHEN min(t."createdAt") IS NULL THEN 0
 END as "active"
 
-FROM "Transactions" t LEFT JOIN "Groups" g ON g.id=t."GroupId" GROUP BY g.id
+FROM "Groups" g LEFT JOIN "Transactions" t ON g.id=t."GroupId"
+GROUP BY g.id
 )
-
-SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalCollectivesCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeGroups" GROUP BY month ORDER BY month DESC
+SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalCollectivesCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage"
+FROM "groupsCreated" GROUP BY month ORDER BY month DESC
 ```
 
 ### Monthly subscriptions active after 3 months, per monthly cohort
