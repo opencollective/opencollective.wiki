@@ -64,25 +64,25 @@ with conversions as (select
 
     /* deal with currency */
     CASE 
-        WHEN (t.currency = 'USD') THEN t.amount / 100
-        WHEN (t.currency = 'EUR') THEN t.amount / 90
-        WHEN (t.currency = 'MXN') THEN t.amount / 1770
-        WHEN (t.currency = 'AUD') THEN t.amount / 1320
-        WHEN (t.currency = 'CAD') THEN t.amount / 130
-        WHEN (t.currency = 'INR') THEN t.amount / 6697 
-        WHEN (t.currency = 'SEK') THEN t.amount / 834
-        WHEN (t.currency = 'GBP') THEN t.amount / 71 
+        WHEN (t.currency = 'USD') THEN t.amount / 1
+        WHEN (t.currency = 'EUR') THEN t.amount / 0.9
+        WHEN (t.currency = 'MXN') THEN t.amount / 17.7
+        WHEN (t.currency = 'AUD') THEN t.amount / 13.2
+        WHEN (t.currency = 'CAD') THEN t.amount / 1.3
+        WHEN (t.currency = 'INR') THEN t.amount / 66.97 
+        WHEN (t.currency = 'SEK') THEN t.amount / 8.34
+        WHEN (t.currency = 'GBP') THEN t.amount / 0.71 
         ELSE 0 
     END AS "amountInUSD",
     CASE 
-        WHEN (t.currency = 'USD') THEN t."platformFeeInTxnCurrency" / 100
-        WHEN (t.currency = 'EUR') THEN t."platformFeeInTxnCurrency" / 90
-        WHEN (t.currency = 'MXN') THEN t."platformFeeInTxnCurrency" / 1770
-        WHEN (t.currency = 'AUD') THEN t."platformFeeInTxnCurrency" / 132
-        WHEN (t.currency = 'CAD') THEN t."platformFeeInTxnCurrency" / 130
-        WHEN (t.currency = 'INR') THEN t."platformFeeInTxnCurrency" / 6697 
-        WHEN (t.currency = 'SEK') THEN t."platformFeeInTxnCurrency" / 834
-        WHEN (t.currency = 'GBP') THEN t."platformFeeInTxnCurrency" / 71 
+        WHEN (t.currency = 'USD') THEN t."platformFeeInTxnCurrency" / 1
+        WHEN (t.currency = 'EUR') THEN t."platformFeeInTxnCurrency" / 0.9
+        WHEN (t.currency = 'MXN') THEN t."platformFeeInTxnCurrency" / 17.7
+        WHEN (t.currency = 'AUD') THEN t."platformFeeInTxnCurrency" / 1.32
+        WHEN (t.currency = 'CAD') THEN t."platformFeeInTxnCurrency" / 1.30
+        WHEN (t.currency = 'INR') THEN t."platformFeeInTxnCurrency" / 66.97 
+        WHEN (t.currency = 'SEK') THEN t."platformFeeInTxnCurrency" / 8.34
+        WHEN (t.currency = 'GBP') THEN t."platformFeeInTxnCurrency" / 0.71 
         ELSE 0 
     END AS "platformFeeInUSD",
 
@@ -225,32 +225,32 @@ SELECT
     to_char("givenMonth", 'YYYY-mm') as "month", 
 
     /* donations */
-    SUM("amountInUSD" * recurringMonthlyTotal + 
+    (SUM("amountInUSD" * recurringMonthlyTotal + 
     	"amountInUSD" * recurringAnnuallyTotal + 
     	"amountInUSD" * oneTimeDonations + 
-    	"amountInUSD" * addedFunds)::DECIMAL(10,0)::money 
+    	"amountInUSD" * addedFunds)/100)::DECIMAL(10,0)::money 
     	AS "totalMoneyBroughtIntoPlatformInUSD", 
     
-    SUM("amountInUSD" * recurringMonthlyTotal + 
+    (SUM("amountInUSD" * recurringMonthlyTotal + 
     	"amountInUSD" * recurringAnnuallyTotal + 
-    	"amountInUSD" * oneTimeDonations)::DECIMAL(10,0)::money 
+    	"amountInUSD" * oneTimeDonations)/100)::DECIMAL(10,0)::money 
     	AS "totalDonationsMadeOnPlatformInUSD",
     	
-    (SUM("platformFeeInUSD"))::DECIMAL(10,0)::money AS "OCFeeInUSD",
+    (SUM("platformFeeInUSD")/100)::DECIMAL(10,0)::money AS "OCFeeInUSD",
     
-    SUM("amountInUSD" * recurringMonthlyTotal)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsInUSD",
-    SUM("amountInUSD" * recurringMonthlyOld)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsInUSD",
-    SUM("amountInUSD" * recurringMonthlyNew)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsInUSD",
-    SUM("amountInUSD" * recurringAnnuallyTotal)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
-    SUM("amountInUSD" * recurringAnnuallyOld)::DECIMAL(10,0)::money AS "recurringAnnuallyOldDonationsInUSD",
-    SUM("amountInUSD" * recurringAnnuallyNew)::DECIMAL(10,0)::money AS "recurringAnnuallyNewDonationsInUSD",
-    SUM("amountInUSD" * oneTimeDonations)::DECIMAL(10,0)::money AS "oneTimeDonationsInUSD",
-    SUM("amountInUSD" * addedFunds):: DECIMAL(10,0)::money AS "addedFundsInUSD",
+    (SUM("amountInUSD" * recurringMonthlyTotal)/100)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsInUSD",
+    (SUM("amountInUSD" * recurringMonthlyOld)/100)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsInUSD",
+    (SUM("amountInUSD" * recurringMonthlyNew)/100)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsInUSD",
+    (SUM("amountInUSD" * recurringAnnuallyTotal)/100)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
+    (SUM("amountInUSD" * recurringAnnuallyOld)/100)::DECIMAL(10,0)::money AS "recurringAnnuallyOldDonationsInUSD",
+    (SUM("amountInUSD" * recurringAnnuallyNew)/100)::DECIMAL(10,0)::money AS "recurringAnnuallyNewDonationsInUSD",
+    (SUM("amountInUSD" * oneTimeDonations)/100)::DECIMAL(10,0)::money AS "oneTimeDonationsInUSD",
+    (SUM("amountInUSD" * addedFunds)/100):: DECIMAL(10,0)::money AS "addedFundsInUSD",
 
     /* expenses */
-    SUM("amountInUSD" * totalExpensesRecorded)::DECIMAL(10,0)::money AS "expensesPaidInUSD",
-    SUM("amountInUSD" * manualExpenses)::DECIMAL(10,0)::money AS "manualExpensesInUSD",
-    SUM("amountInUSD" * paypalExpenses)::DECIMAL(10,0)::money AS "paypalExpensesInUSD",
+    (SUM("amountInUSD" * totalExpensesRecorded)/100)::DECIMAL(10,0)::money AS "expensesPaidInUSD",
+    (SUM("amountInUSD" * manualExpenses)/100)::DECIMAL(10,0)::money AS "manualExpensesInUSD",
+    (SUM("amountInUSD" * paypalExpenses)/100)::DECIMAL(10,0)::money AS "paypalExpensesInUSD",
 
     /* counts of transactions */
     COUNT(*) AS "numTransactions",
