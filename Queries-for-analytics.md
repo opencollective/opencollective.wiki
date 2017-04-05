@@ -1,5 +1,6 @@
 ## Get annual budget and bunch of expenses stats per collective
 
+### **WARNING: Don't run in production. Can take a while.**
 ```sql
 with "monthlySubscriptions" as
 	(SELECT
