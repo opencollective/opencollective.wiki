@@ -73,3 +73,10 @@ GITHUB_CLIENT_SECRET=xxx [replace with your Github app client secret]
 - Open your browser at the URL of the test that is failing, e.g.
 
     `open http://localhost:3000/testcollective`
+
+If you want to rerun a particular e2e test file, you can run `npm run nightwatch $file` (e.g. `npm run nightwatch test/e2e/expenses_page.js`)
+
+## How to debug when GitHub is challenging the oAuth process?
+
+- Run the api with the `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` env variables (you can find them [here](https://github.com/organizations/OpenCollective/settings/applications/346712)).
+- Run the website, go to http://localhost:3000/opensource/apply and go through the flow. Use the login `opencollectivetest` and the password that is stored in 1Password.
