@@ -1,6 +1,7 @@
 We will update this wiki with the latest documentation about how to use OpenCollective.
 
 - [Becoming a host](becoming-host)
+- [Information for hosts](information-for-hosts)
 - [Developer Documentation](Developer-Documentation)
 - [User Guide](User-Guide)
 - [API](https://github.com/OpenCollective/OpenCollective/wiki/API)
