@@ -22,7 +22,7 @@ You’ll need a Stripe and PayPal account, do they work in your country? (this m
 Use a common email address (ops@ finance@ info@) for your host user, so you can have more than one person able to log in. Remember, only the host can pay for an invoice or reimburse an expense!
 
 ## What are the legal liabilities?
-As a host, you are responsible to make sure that the collectives that you are hosting are not doing money laundering or other prohibited businesses (e.g. drugs, pornography, terrorism, etc.). So you don't want to open the door to anyone to create a collective. To prevent issues, you have to approve the creation of a collective on your host and you will also get to review/approve all expenses (the interface makes it fast and easy).
+As a host, you are responsible to make sure that the collectives that you are hosting are not doing money laundering or other nefarious activities. So you don't want to open the door to anyone to create a collective. To prevent issues, you have to approve the creation of a collective on your host and you will also get to review/approve all expenses (the interface makes it fast and easy).
 
 ## Requirements
 
