@@ -3,6 +3,11 @@ We will update this wiki with the latest documentation about how to use OpenColl
 ## Users
 - [User Guide](User-Guide)
 - [Comparison with other crowdfunding platforms](Crowdfunding-Platforms-Comparison)
+- [GitHub Banner](Github-banner)
+- [Monthly Report](Monthly-report)
+- [Receive notifications on Slack/Gitter](Slack-and-Gitter)
+- [Connect your Twitter account](Twitter)
+- [Widgets](Website-widget)
 
 ## Hosts
 - [Becoming a host](becoming-host)
@@ -11,3 +16,17 @@ We will update this wiki with the latest documentation about how to use OpenColl
 ## Devs
 - [Developer Documentation](Developer-Documentation)
 - [API](https://github.com/OpenCollective/OpenCollective/wiki/API)
+- [Customize strings](Strings)
+
+## Product
+- [Product](Product)
+- [Postgres Database](Postgres-Database)
+- [Queries](Queries)
+- [Queries for Analytics](Queries-for-analytics)
+- [Queries for Hosts](Queries-for-hosts)
+- [Queries for Collectives](Queries-for-collectives)
+- [Software Testing](Software-testing)
+- [Notifications](Types-of-notifications)
+
+## Deprecated
+- [Paypal](Paypal)
