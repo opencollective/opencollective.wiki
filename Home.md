@@ -8,6 +8,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Receive notifications on Slack/Gitter](Slack-and-Gitter)
 - [Connect your Twitter account](Twitter)
 - [Widgets](Website-widget)
+- [Editing your collective](How-to-edit-your-collective)
 
 ## Hosts
 - [Becoming a host](becoming-host)
