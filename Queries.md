@@ -53,7 +53,7 @@ GROUP BY s.id
 SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscriptionsCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeSubscriptions" GROUP BY month ORDER BY month DESC
 ```
 
-### Groups with most activity in a particular month
+### Groups sorted most amount raised in a particular month
 
 ```sql
 select 
@@ -65,10 +65,28 @@ from "Transactions" t
 inner join "Groups" g on g.id = t."GroupId"
 where 
 	t.type='DONATION' and 
-	t."createdAt" between '2017/04/01' and '2017/04/30' and 
+	t."createdAt" between '2017/04/01' and '2017/04/30' and /* change to set correct month */
 	t."PaymentMethodId" is not null 
 group by g.slug
 order by amount DESC
+limit 20
+```
+
+### Groups sorted with highest amount of expenses filed in a particular month
+
+```sql
+select 
+	max(g.currency) as currency,
+	sum(t.amount)/100 as "amount", 
+	g.slug
+
+from "Transactions" t
+inner join "Groups" g on g.id = t."GroupId"
+where 
+	t.type='EXPENSE' and 
+	t."createdAt" between '2017/04/1' and '2017/04/30' /* change to set month */
+group by g.slug
+order by amount
 limit 20
 ```
 
