@@ -89,7 +89,27 @@ group by g.slug
 order by amount
 limit 20
 ```
+### Groups with total amounts raised per month
 
+```sql
+select 
+	to_char(t."createdAt", 'YYYY-mm') as "month",
+	sum(t.amount)/100 as amount,
+	max(t.currency) as currency,
+	g.slug as "group"
+
+from "Transactions" t
+inner join "Groups" g on g.id = t."GroupId"
+
+where 
+	amount > 0 and 
+	"GroupId" != 1 and
+	t."createdAt" < '2017/05/01' and
+	t."PaymentMethodId" is not null
+
+group by g.slug, "month"
+order by g.slug
+```
 
 ## Revenue calcs
 
