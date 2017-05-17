@@ -104,8 +104,7 @@ inner join "Groups" g on g.id = t."GroupId"
 where 
 	amount > 0 and 
 	"GroupId" != 1 and
-	t."createdAt" < '2017/05/01' and
-	t."PaymentMethodId" is not null
+	t."platformFeeInTxnCurrency" > 0
 
 group by g.slug, "month"
 order by g.slug
