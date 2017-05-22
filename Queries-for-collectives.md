@@ -16,3 +16,11 @@ WHERE type='DONATION' AND t."deletedAt" is NULL AND slug = 'preact' AND t."Payme
 GROUP BY month
 ORDER BY month ASC
 ```
+
+# Export
+
+## Get the list of RSVPs for an event
+
+```sql
+SELECT r."createdAt", r.quantity, r.status, r.description, u."firstName", u."lastName", u.email, u."twitterHandle", u.website, u.avatar, u.description FROM "Responses" r LEFT JOIN "Users" u ON u.id=r."UserId" LEFT JOIN "Events" e ON e.id = r."EventId" WHERE e.slug = 'benelux'
+```
