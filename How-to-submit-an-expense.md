@@ -11,7 +11,7 @@ US nationals and/or residents fill up [this form](https://www.irs.gov/pub/irs-pd
 
 Not US nationals or residents [use this one](https://www.irs.gov/pub/irs-pdf/fw8ben.pdf)
 
-[Here](https://drive.google.com/file/d/0B6kADgxo50RhVk5MSFFnLWFVVEk/view?usp=sharing) is a template for an invoice. Please leave Open Collective details as they are and edit everything else. 
+[Here](https://docs.google.com/document/d/1ROQA11PaYjGtcie-1Ut8cFV5LCISKipSu8sgsY5U7vw/edit?usp=sharing) is a template for an invoice. Please leave Open Collective details as they are and edit everything else. 
 
 Only expenses approved by core contributors will be paid. To approve your team's expenses, use the links on the notification email or log in to your collective and click on the expense. Expenses are paid once a week on Fridays. Please contact Support if you have any questions.
 
