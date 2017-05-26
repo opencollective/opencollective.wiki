@@ -9,6 +9,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Connect your Twitter account](Twitter)
 - [Widgets](Widgets)
 - [Editing your collective](How-to-edit-your-collective)
+- [How to submit an expense](How-to-submit-an-expense)
 
 ## Hosts
 - [Becoming a host](becoming-host)
