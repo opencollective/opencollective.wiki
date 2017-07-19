@@ -31,5 +31,8 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Software Testing](Software-testing)
 - [Notifications](Types-of-notifications)
 
+## Roadmap
+- [Users](Users)
+
 ## Deprecated
 - [Paypal](Paypal)
