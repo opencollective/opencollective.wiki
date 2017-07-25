@@ -15,6 +15,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Becoming a host](becoming-host)
 - [How to set up a host](How-to-set-up-as-a-host)
 - [Information for hosts](information-for-hosts)
+- [Template of Agreement between Open Collective and Hosts](https://github.com/opencollective/opencollective/wiki/Template-Host-Agreement)
 
 ## Devs
 - [Developer Documentation](Developer-Documentation)
