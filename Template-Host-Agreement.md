@@ -1,0 +1,1 @@
+Here's a [template](https://docs.google.com/document/d/1zID7rcWhJ-2ENzL8PoT2iUPgMJPy5yvOO-ACUUW66lw/edit?usp=sharing) for an agreement between Open Collective and the host organizations.
