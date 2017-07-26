@@ -36,7 +36,7 @@ status | status of the order | PENDING -> APPROVED|REJECTED -> PAID
 
 # Transactions
 
-A Transaction records money moving from one Collective to another Collective. There are 2 transactions per OrderId (double entry accounting). In this example, an individual (me) is giving €10 to [VeganizerBXL](https://opencollective.com/veganizerbxl) hosted by BrusselsTogether Non Profit.
+A Transaction records money moving from one Collective to another Collective. There are 2 transactions per OrderId (double entry accounting). In this example, an individual (me) is giving €10 to [VeganizerBXL](https://opencollective.com/veganizerbxl) hosted by [BrusselsTogether Non Profit](https://opencollective.com/brusselstogether).
 
 Attribute | Definition | Example
 --------- | ---------- | --------
