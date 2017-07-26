@@ -25,14 +25,14 @@ Attributes:
 
 Attribute | Definition | Example
 --------- | ---------- | --------
-type | type of order | EXPENSE | DONATION
+type | type of order | EXPENSE/DONATION
 UserCollectiveId | User who created the order | /xdamman
 FromCollectiveId | Source of the money | /digitalocean
 ToCollectiveId | Destination of the money | /webpack
 currency | currency of the ToCollectiveId | USD
 amount | amount in cents | 10000
 SubscriptionId | References recurring subscription |
-status | status of the order | PENDING -> APPROVED|REJECTED -> PAID
+status | status of the order | PENDING -> APPROVED/REJECTED -> PAID
 
 # Transactions
 
