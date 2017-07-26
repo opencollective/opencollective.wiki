@@ -46,18 +46,18 @@ ToCollectiveId | Destination of the money (virtual account) | /wwcodeberlin
 PaymentMethodId | Payment method (e.g. if there wasn't enough funds in the `FromCollectiveId`) | `NULL`
 FromHostId | Source of the money | /opensource
 ToHostId | Destination of the money | /wwcode
-FromHostAmount | total amount in cents paid by the host of the `FromCollectiveId` in the currency of the host | 11481 ($114.81)
+FromHostAmount | total amount in cents paid by the host of the `FromCollectiveId` in the currency of the host | -11481 (-$114.81)
 ToHostAmount | net amount in cents received by the host of the `ToCollectiveId` in the currency of the `ToHostId` | 9680 (€100 - (2.9% + $0.30))
-FromCollectiveAmount | total amount that increases/decreases the balance of the `FromCollectiveId` in the currency of the FromCollectiveId | 11481
+FromCollectiveAmount | total amount that increases/decreases the balance of the `FromCollectiveId` in the currency of the FromCollectiveId | -11481
 ToCollectiveAmount | total amount that increases/decreases the balance of the `ToCollectiveId` in the currency of the order | 9580 (€100 - (2.9% + 0.25) - €5 host fee - €5 platform fee)
-FromHostCurrency | currency of the FromHostId | USD
-FromCollectiveCurrency | currency of the FromCollectiveId | USD
+FromHostCurrency | currency of the `FromHostId` | USD
+FromCollectiveCurrency | currency of the `FromCollectiveId` | USD
 ToCollectiveCurrency | currency of the collective that receives the money | EUR
-ToHostCurrency | currency of the order (currency of the ToCollectiveId) | USD
+ToHostCurrency | currency of the order (currency of the `ToCollectiveId`) | USD
 fxrate | Foreign eXchange Rate from the currency of the order (`ToCollectiveCurrency`) to the currency of the host of the `FromCollectiveId` (float) | 1.15
 hostFeesInHostCurrency | fees for the host in cents in the currency of the host (which might be different than the currency of the collective, e.g. WWCode (USD) and WWCode Berlin (EUR) | 574 (5% of €100 in USD)
 paymentProcessorFeesInHostCurrency | fees for the payment processor in cents |
 platformFeesInHostCurrency | fees for the platform (Open Collective) | 574 (5% of €100 in USD)
 
 Note:
-The Collective currency might be different than the Host Currency (both for the source "From" and the recipient "To"). The fxrate only takes into account the conversion between FromHostId to ToHostId.
+The Collective currency might be different than the Host Currency (both for the source "From" and the recipient "To"). The fxrate only takes into account the conversion between `ToCollectiveCurrency` to `ToHostId`.
