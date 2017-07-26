@@ -36,11 +36,11 @@ status | status of the order | PENDING -> APPROVED\|REJECTED -> PAID
 
 # Transactions
 
-A Transaction records money moving from one Collective to another Collective. There are 2 transactions per OrderId (double entry accounting). In this example, a collective (webpack) is giving €100 to [Women Who Code Berlin](https://opencollective.com/wwcodeberlin) hosted by [Women Who Code 501(c)(3)](https://opencollective.com/wwcode).
+A Transaction records money moving from one Collective to another Collective. There are 2 transactions per OrderId (double entry accounting). In this example, a collective [webpack](https://opencollective.com/webpack) is giving €100 to [Women Who Code Berlin](https://opencollective.com/wwcodeberlin) hosted by [Women Who Code 501(c)(3)](https://opencollective.com/wwcode).
 
 Attribute | Definition | Example
 --------- | ---------- | --------
-OrderId | References the order
+OrderId | References the order | 1
 FromCollectiveId | Source of the money (virtual account) | /webpack
 ToCollectiveId | Destination of the money (virtual account) | /wwcodeberlin
 PaymentMethodId | Payment method (e.g. if there wasn't enough funds in the `FromCollectiveId`) | `NULL`
