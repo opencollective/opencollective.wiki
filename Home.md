@@ -33,6 +33,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Notifications](Types-of-notifications)
 
 ## Roadmap
+- [Architecture](Architecture)
 - [Users](Users)
 
 ## Deprecated
