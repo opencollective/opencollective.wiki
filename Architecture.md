@@ -36,28 +36,28 @@ status | status of the order | PENDING -> APPROVED|REJECTED -> PAID
 
 # Transactions
 
-A Transaction records money moving from one Collective to another Collective. There are 2 transactions per OrderId (double entry accounting).
+A Transaction records money moving from one Collective to another Collective. There are 2 transactions per OrderId (double entry accounting). In this example, an individual (me) is giving €10 to [VeganizerBXL](https://opencollective.com/veganizerbxl) hosted by BrusselsTogether Non Profit.
 
 Attribute | Definition | Example
 --------- | ---------- | --------
 OrderId | References the order
-FromCollectiveId | Source of the money (virtual account) | /wwcodeaustin
-ToCollectiveId | Destination of the money (virtual account) | /webpack
-PaymentMethodId | Payment method (e.g. if there wasn't enough funds in the FromCollectiveId)
-FromHostId | Source of the money | /wwcode (WWCode 501c3)
-ToHostId | Destination of the money | /opensource (Open Source Collective 501c6)
-FromHostAmount | total amount paid by the host of the FromCollectiveId in the currency of the host
-ToHostAmount | net amount received by the host of the ToCollectiveId in the currency of the ToHostId
-FromCollectiveAmount | total amount that increases/decreases the balance of the `FromCollectiveId` in the currency of the FromCollectiveId
-ToCollectiveAmount | total amount that increases/decreases the balance of the `ToCollectiveId` in the currency of the order
+FromCollectiveId | Source of the money (virtual account) | /xdamman
+ToCollectiveId | Destination of the money (virtual account) | /veganizerbxl
+PaymentMethodId | Payment method (e.g. if there wasn't enough funds in the FromCollectiveId) | 1 (US Visa)
+FromHostId | Source of the money | /xdamman
+ToHostId | Destination of the money | /brusselstogether
+FromHostAmount | total amount in cents paid by the host of the FromCollectiveId in the currency of the host | 1150 ($11.50)
+ToHostAmount | net amount in cents received by the host of the ToCollectiveId in the currency of the ToHostId | 946 (€10 - (2.9% + €0.25)
+FromCollectiveAmount | total amount that increases/decreases the balance of the `FromCollectiveId` in the currency of the FromCollectiveId | 1150 ($11.50)
+ToCollectiveAmount | total amount that increases/decreases the balance of the `ToCollectiveId` in the currency of the order | 841 (€10 - (2.9% + 0.25) - €0.50 host fee - €0.50 platform fee)
 FromHostCurrency | currency of the FromHostId | USD
-FromCollectiveCurrency | currency of the FromCollectiveId | EUR
-ToCollectiveCurrency | currency of the collective that receives the money | INR
-ToHostCurrency | currency of the order (currency of the ToCollectiveId) | USD
-fxrate | Foreign eXchange Rate from the currency of the order to the currency of the host of the FromCollectiveId
-hostFeesInHostCurrency | fees for the host in cents in the currency of the host (which might be different than the currency of the collective, e.g. WWCode (USD) and WWCode Berlin (EUR)
+FromCollectiveCurrency | currency of the FromCollectiveId | USD
+ToCollectiveCurrency | currency of the collective that receives the money | EUR
+ToHostCurrency | currency of the order (currency of the ToCollectiveId) | EUR
+fxrate | Foreign eXchange Rate from the currency of the order to the currency of the host of the FromCollectiveId | 0.87
+hostFeesInHostCurrency | fees for the host in cents in the currency of the host (which might be different than the currency of the collective, e.g. WWCode (USD) and WWCode Berlin (EUR) | 50 (5% of €10)
 paymentProcessorFeesInHostCurrency | fees for the payment processor in cents |
-platformFeesInHostCurrency | fees for the platform (Open Collective)
+platformFeesInHostCurrency | fees for the platform (Open Collective) | 50 (5% of €10)
 
 Note:
 The Collective currency might be different than the Host Currency (both for the source "From" and the recipient "To"). The fxrate only takes into account the conversion between FromHostId to ToHostId.
