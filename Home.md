@@ -10,7 +10,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Widgets](Widgets)
 - [Editing your collective](How-to-edit-your-collective)
 - [How to submit an expense](How-to-submit-an-expense)
-
+- [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
 ## Hosts
 - [Becoming a host](becoming-host)
 - [How to set up a host](How-to-set-up-as-a-host)
