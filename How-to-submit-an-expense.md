@@ -9,7 +9,7 @@ If you are submitting an invoice for your work, in addition to the invoice you'l
 
 US nationals and/or residents fill up [this form](https://www.irs.gov/pub/irs-pdf/fw9.pdf) 
 
-Not US nationals or residents [use this one](https://www.irs.gov/pub/irs-pdf/fw8ben.pdf)
+Not US nationals or residents [use this one](https://www.irs.gov/pub/irs-pdf/fw8ben.pdf) for individuals and [this one](https://www.irs.gov/pub/irs-pdf/fw8bene.pdf) if you are invoicing from a company.
 
 [Here](https://docs.google.com/document/d/1ROQA11PaYjGtcie-1Ut8cFV5LCISKipSu8sgsY5U7vw/edit?usp=sharing) is a template for an invoice. Please leave Open Collective details as they are and edit everything else. 
 
