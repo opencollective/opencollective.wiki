@@ -12,6 +12,7 @@ WITH
   balances AS (
     SELECT "GroupId", sum("netAmountInGroupCurrency") / 100 as balance
     FROM "Transactions"
+    WHERE "deletedAt" IS NULL
     GROUP BY "GroupId"
   )
 
