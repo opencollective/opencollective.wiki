@@ -1,3 +1,31 @@
+Get all the pending and approved expenses (not PAID) from all the collectives (example with the Open Source Collective Host (id 772))
+
+For each expense, we show the balance available in the collective. Note that the amount of the expense does not include the payment processor fees (so an expense of $100 cannot be paid via PayPal if the balance of the collective is $100). Fees are usually 2.9% + $0.30 but could be higher for international payments.
+
+```sql
+WITH 
+  collectives AS (
+    SELECT g.id, g.slug FROM "Groups" g
+    LEFT JOIN "UserGroups" ug ON ug."GroupId"=g.id
+    WHERE ug."UserId"=772
+  ),
+  balances AS (
+    SELECT "GroupId", sum("netAmountInGroupCurrency") / 100 as balance
+    FROM "Transactions"
+    GROUP BY "GroupId"
+  )
+
+SELECT 
+  e."createdAt", CONCAT('https://opencollective.com/',c.slug,'/expenses') as collective,
+  b.balance, u.username, e.title, e.amount / 100 as amount, e.currency, e.category,
+  e.attachment, e."payoutMethod", e.notes
+FROM "Expenses" e 
+INNER JOIN collectives c ON c.id=e."GroupId"
+LEFT JOIN "Users" u ON u.id=e."UserId"
+LEFT JOIN balances b ON b."GroupId" = e."GroupId"
+WHERE e.status IN ('PENDING', 'APPROVED') AND e."deletedAt" IS NULL
+```
+
 Get all the transactions (donations and expenses) for all the WWCode collectives in 2016
 
 ```sql
