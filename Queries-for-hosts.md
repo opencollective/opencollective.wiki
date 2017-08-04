@@ -16,9 +16,10 @@ WITH
   )
 
 SELECT 
-  e."createdAt", CONCAT('https://opencollective.com/',c.slug,'/expenses') as collective,
-  b.balance, u.username, e.title, e.amount / 100 as amount, e.currency, e.category,
-  e.attachment, e."payoutMethod", e.notes
+  e."createdAt",
+  CONCAT('https://opencollective.com/',c.slug,'/expenses') as collective,
+  b.balance, u.username, e.title, e.amount / 100 as amount, e.currency,
+  e.category, e.status, e.attachment, e."payoutMethod", e.notes
 FROM "Expenses" e 
 INNER JOIN collectives c ON c.id=e."GroupId"
 LEFT JOIN "Users" u ON u.id=e."UserId"
