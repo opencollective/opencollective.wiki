@@ -19,6 +19,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Information for hosts](information-for-hosts)
 - [Template of Agreement between Open Collective and Hosts](https://github.com/opencollective/opencollective/wiki/Template-Host-Agreement)
 - [Adding contributors](Adding-Contributors)
+- [Creating an Event](Creating-an-event)
 
 ## Devs
 - [Developer Documentation](Developer-Documentation)
