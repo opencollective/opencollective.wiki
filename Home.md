@@ -11,6 +11,8 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Editing your collective](How-to-edit-your-collective)
 - [How to submit an expense](How-to-submit-an-expense)
 - [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
+- [Github permissions](Github-permissions)
+
 ## Hosts
 - [Becoming a host](becoming-host)
 - [How to set up a host](How-to-set-up-as-a-host)
@@ -22,6 +24,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Developer Documentation](Developer-Documentation)
 - [API](https://github.com/OpenCollective/OpenCollective/wiki/API)
 - [Customize strings](Strings)
+- [Github permissions](Github-permissions)
 
 ## Product
 - [Product](Product)
