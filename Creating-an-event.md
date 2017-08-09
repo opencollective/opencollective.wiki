@@ -7,7 +7,7 @@
 #### Once in, you have to fill out a form asking for:
 
 * Template (Select no template, deafault)
-* URL (this is very important, otherwise you will get a 404 page/ null)
+* **URL (this is very important, otherwise you will get a 404 page/ null)**
 * Name (of the event)
 * Description (Why you are doing this event, what are the objectives, you can also add the schedule)
 * Start date (don't forget to include time)
@@ -24,7 +24,7 @@ In the tickets sections you can create several kinds of tickets. Start creating 
 
 Again, you can use the "add another ticket" button to create different types of tickets.
 
-Once you are done, click the "CREATE EVENT" button.
+**Once you are done, click the "CREATE EVENT" button.**
 
 
 
