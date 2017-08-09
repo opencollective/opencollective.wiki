@@ -18,8 +18,13 @@
 In the tickets sections you can create several kinds of tickets. Start creating one and then you can add more with the "add another ticket" button.
 
 * Type (you can select who is the ticket directed to: Backers, sponsor, or just ticket for everyone)
+* Name (The name for the ticket, ex: backers / sponsors it depends on how you want to call it)
+* Description (describe what the ticket includes and what makes it different)
+* Amount (How much does it cost)
 
+Again, you can use the "add another ticket" button to create different types of tickets.
 
+Once you are done, click the "CREATE EVENT" button.
 
 
 
