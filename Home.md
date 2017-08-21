@@ -14,7 +14,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Github permissions](Github-permissions)
 - [Creating an Event](Creating-an-event)
 - [Edit or delete and Event](Edit-or-delete-an-event)
-- [Why is a new collective still not showing up on the Super Collective page?](Why-is-a-new-collective-still-not-showing-up-on-the-Super-Collective-page)
+- [Why is a new collective still not showing up on the Super Collective page?](https://github.com/opencollective/opencollective/wiki/Why-is-a-new-collective-still-not-showing-up-on-the-Super-Collective-page%3F)
 
 ## Hosts
 - [Becoming a host](becoming-host)
