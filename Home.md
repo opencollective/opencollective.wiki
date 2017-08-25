@@ -17,6 +17,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Edit or delete and Event](Edit-or-delete-an-event)
 - [Why is a new collective still not showing up on the Super Collective page?](https://github.com/opencollective/opencollective/wiki/Why-is-a-new-collective-still-not-showing-up-on-the-Super-Collective-page%3F)
 - [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/How-to-email-event-attendees-or-backers-of-your-collective)
+- [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Template-for-a-sponsor-agreement)
 
 ## Hosts
 - [Becoming a host](becoming-host)
