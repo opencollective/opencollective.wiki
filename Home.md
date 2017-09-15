@@ -22,6 +22,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/How-to-email-event-attendees-or-backers-of-your-collective)
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Template-for-a-sponsor-agreement)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/List-of-countries-&-currencies-you-supported)
+- [Submitting an expense](https://github.com/opencollective/opencollective/wiki/Submit-an-expense)
 ## Hosts
 - [Becoming a host](becoming-host)
 - [How to set up a host](How-to-set-up-as-a-host)
