@@ -1,5 +1,9 @@
 To submit an expense to a collective you have to navigate to:
-https://opencollective.com/{colectivename}/expenses/new
+https://opencollective.com/"collective-name"/expenses/new 
+
+where "collective-name" is the name of your collective. 
+
+You can also find this page by navigating to the collective you want to submit an expense, and clicking on the "submit expense" button under the collective description.
 
 ### **You will have to fill in the form asking for:**
 * The picture of the original receipt of the expense incurred 
@@ -15,7 +19,7 @@ https://opencollective.com/{colectivename}/expenses/new
 * Full name 
 * e-mail address 
 * Paypal e-mail where you want the money reimbursed
-* the date of the expense
+* date of the expense
 
 
 
