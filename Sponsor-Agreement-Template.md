@@ -1,4 +1,4 @@
-Check the google doc original file [HERE](https://docs.google.com/document/d/1XpvL_xvihB3T9CHf7dzqmCfb7nMxpPR2zhtnmiRyPaU/edit?usp=sharing)
+[Google Doc Version](https://docs.google.com/document/d/1XpvL_xvihB3T9CHf7dzqmCfb7nMxpPR2zhtnmiRyPaU/edit?usp=sharing)
 
 
 **SERVICES AND SPONSORSHIP AGREEMENT**
