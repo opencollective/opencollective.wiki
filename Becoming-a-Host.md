@@ -9,7 +9,7 @@ A host is basically the financial and legal entity behind the scenes that makes 
 
 There are diverse examples of Open Collective hosts:
 
-* The [Open Source Collective](https://opencollective.com/opensource) - host to host open source software projects
+* [The Open Source Collective](https://opencollective.com/opensource) - host to open source software projects
 * [Women Who Code](https://opencollective.com/wwcode) - host for WWCode Meetup groups
 * [Bussels Together](https://opencollective.com/brusselstogether) - host for citizen projects in Brussels, Belgium
 
