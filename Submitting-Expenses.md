@@ -9,7 +9,7 @@ The expense amount will be listed on the Collective page, but the invoice or rec
 
 This information pertains to Collectives hosted by Open Collective Inc, ie open source software projects in The Open Source Collective. 
 
-#### Tax forms
+#### Taxes
 
 If you are submitting an invoice for your work to a collective hosted by the Open Source Collective, you'll need to fill out and send us one of the following forms (you only need to do this once): 
 
@@ -18,6 +18,10 @@ If you are submitting an invoice for your work to a collective hosted by the Ope
 * Non-US nationals/residents: [Form W-8BEN](https://www.irs.gov/pub/irs-pdf/fw8ben.pdf) for individuals or [Form W-8BEN-E](https://www.irs.gov/pub/irs-pdf/fw8bene.pdf) for a company.
 
 Send your form to <support@opencollective.com>.
+
+For tax purposes you will essentially be treated as an independent contractor and will be issued a 1099 if your earnings through us exceed $600. For US persons, we request a W-9 from you and use that info to send your 1099. This only applies if you are a U.S. person (a term inclusive of citizens, resident aliens, and qualifying entities). [Here](https://turbotax.intuit.com/tax-tools/tax-tips/Self-Employment-Taxes/Filing-IRS-Form-W-9/INF19741.html)'s a good explanation of how W-9s work for independent contractors, and there's more info on what a 1099 is [here](https://turbotax.intuit.com/tax-tools/tax-tips/Self-Employment-Taxes/What-is-an-IRS-1099-Form-/INF14810.html). If you don’t meet the $600 threshold, simply report your earnings as miscellaneous self-employment income when you file your taxes.
+
+*Note: this is for information only purposes. You should ask your accountant or a tax professional how to report your income.* 
 
 #### Invoice Template
 
