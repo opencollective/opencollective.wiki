@@ -1,1 +1,1 @@
-This is the page you are looking for: https://opencollective.com/widgets 
+We offer several neat widgets you can use on your website, including a donate button, showing backers & sponsors, listing events, and showing which Collectives you support. [Find out more here](https://opencollective.com/widgets).
