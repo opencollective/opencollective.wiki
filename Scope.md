@@ -1,1 +1,0 @@
-The goal of this page is to define the scope of the OpenCollective software.
