@@ -4,7 +4,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Quick Start Guide](https://github.com/opencollective/opencollective/wiki/Quick-Start-Guide)
 - [User Guide](User-Guide)
 - [Comparison with other crowdfunding platforms](Crowdfunding-Platforms-Comparison)
-- [Tips to make the most out of your collective](https://medium.com/open-collective)
 - [GitHub Banner](Github-banner)
 - [Monthly Report](Monthly-report)
 - [Receive notifications on Slack/Gitter](Slack-and-Gitter)
