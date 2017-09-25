@@ -19,7 +19,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Why is a new collective still not showing up on the Super Collective page?](https://github.com/opencollective/opencollective/wiki/Why-is-a-new-collective-still-not-showing-up-on-the-Super-Collective-page%3F)
 - [Show Backers and Sponsors (widget)](https://github.com/opencollective/opencollective/wiki/Show-Backers-and-Sponsors)
 - [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/How-to-email-event-attendees-or-backers-of-your-collective)
-- [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Template-for-a-sponsor-agreement)
+- [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/List-of-countries-&-currencies-you-supported)
 - [Submitting an expense](https://github.com/opencollective/opencollective/wiki/Submit-an-expense)
 ## Hosts
