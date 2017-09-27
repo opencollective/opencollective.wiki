@@ -23,6 +23,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/List-of-countries-&-currencies-you-supported)
 - [Submitting an expense](https://github.com/opencollective/opencollective/wiki/Submit-an-expense)
+- [Change or Delete an approved transaction](https://github.com/opencollective/opencollective/wiki/Change-or-Delete-an-approved-transaction-on-you-Collective)
 ## Hosts
 - [Becoming a host](becoming-host)
 - [How to set up a host](How-to-set-up-as-a-host)
