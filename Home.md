@@ -31,6 +31,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Information for hosts](information-for-hosts)
 - [Template of Agreement between Open Collective and Hosts](https://github.com/opencollective/opencollective/wiki/Template-Host-Agreement)
 - [Adding contributors](Adding-Contributors)
+- [Manually add funds to a Collective](https://github.com/opencollective/opencollective/wiki/Manually-add-funds-to-a-Collective)
 
 ## Devs
 - [Developer Documentation](Developer-Documentation)
