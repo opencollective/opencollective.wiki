@@ -27,6 +27,8 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Set different default values for backers and sponsor contributions](https://github.com/opencollective/opencollective/wiki/Set-different-default-values-for-backer-or-sponsor-contributions)
 - [How to cancel a subscription](https://github.com/opencollective/opencollective/wiki/How-to-cancel-a-subscription)
 - [How to update/upgrade your subscription amount](https://github.com/opencollective/opencollective/wiki/How-to-upgrade-update-my-subscription-amount%3F)
+- [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
+
 ## Hosts
 - [Becoming a host](becoming-host)
 - [How to set up a host](How-to-set-up-as-a-host)
