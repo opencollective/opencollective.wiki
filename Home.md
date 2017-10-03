@@ -28,7 +28,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [How to cancel a subscription](https://github.com/opencollective/opencollective/wiki/How-to-cancel-a-subscription)
 - [How to update/upgrade your subscription amount](https://github.com/opencollective/opencollective/wiki/How-to-upgrade-update-my-subscription-amount%3F)
 - [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
--[Open Collective platform fees](https://github.com/opencollective/opencollective/wiki/Open-Collective-platform-fees)
+- [Open Collective platform fees](https://github.com/opencollective/opencollective/wiki/Open-Collective-platform-fees)
 
 ## Hosts
 - [Becoming a host](becoming-host)
