@@ -5,7 +5,7 @@ For each expense, we show the balance available in the collective. Note that the
 ```sql
 WITH 
   collectives AS (
-    SELECT c.id, c.slug FROM "Collectives" c
+    SELECT c.id, c.slug, m."MemberCollectiveId" FROM "Collectives" c
     LEFT JOIN "Members" m ON m."CollectiveId"=c.id
     WHERE m."MemberCollectiveId"=83 OR m."MemberCollectiveId" = 8674 or m."MemberCollectiveId" = 868
   ),
@@ -17,6 +17,7 @@ WITH
   )
 SELECT 
   e."createdAt",
+  c."MemberCollectiveId" as hostId, 
   CONCAT('https://opencollective.com/',c.slug,'/expenses') as collective,
   b.balance, e.description, e.amount / 100 as amount, e.currency,
   e.category, e.status, e.attachment, e."payoutMethod", e."privateMessage"
