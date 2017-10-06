@@ -11,6 +11,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Connect your Twitter account](Twitter)
 - [Widgets](Widgets)
 - [Editing your collective](How-to-edit-your-collective)
+- [Adding contributors to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-contributors-to-your-Collective)
 - [Adding tiers to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-tiers-to-your-Collective)
 - [How to submit an expense](How-to-submit-an-expense)
 - [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
