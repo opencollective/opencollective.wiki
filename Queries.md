@@ -132,14 +132,14 @@ with conversions as (select
         ELSE 0 
     END AS "amountInUSD",
     CASE 
-        WHEN (t.currency = 'USD') THEN t."platformFeeInTxnCurrency" / 1
-        WHEN (t.currency = 'EUR') THEN t."platformFeeInTxnCurrency" / 0.9
-        WHEN (t.currency = 'MXN') THEN t."platformFeeInTxnCurrency" / 17.7
-        WHEN (t.currency = 'AUD') THEN t."platformFeeInTxnCurrency" / 1.32
-        WHEN (t.currency = 'CAD') THEN t."platformFeeInTxnCurrency" / 1.30
-        WHEN (t.currency = 'INR') THEN t."platformFeeInTxnCurrency" / 66.97 
-        WHEN (t.currency = 'SEK') THEN t."platformFeeInTxnCurrency" / 8.34
-        WHEN (t.currency = 'GBP') THEN t."platformFeeInTxnCurrency" / 0.71 
+        WHEN (t.currency = 'USD') THEN t."platformFeeInHostCurrency" / 1
+        WHEN (t.currency = 'EUR') THEN t."platformFeeInHostCurrency" / 0.9
+        WHEN (t.currency = 'MXN') THEN t."platformFeeInHostCurrency" / 17.7
+        WHEN (t.currency = 'AUD') THEN t."platformFeeInHostCurrency" / 1.32
+        WHEN (t.currency = 'CAD') THEN t."platformFeeInHostCurrency" / 1.30
+        WHEN (t.currency = 'INR') THEN t."platformFeeInHostCurrency" / 66.97 
+        WHEN (t.currency = 'SEK') THEN t."platformFeeInHostCurrency" / 8.34
+        WHEN (t.currency = 'GBP') THEN t."platformFeeInHostCurrency" / 0.71 
         ELSE 0 
     END AS "platformFeeInUSD",
 
@@ -158,7 +158,7 @@ with conversions as (select
     CASE
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" = 0 OR t."platformFeeInTxnCurrency" IS NULL) 
+        	(t."platformFeeInHostCurrency" = 0 OR t."platformFeeInHostCurrency" IS NULL) 
         THEN 1
         ELSE 0
     END AS addedFunds,
@@ -167,7 +167,7 @@ with conversions as (select
     CASE 
         WHEN t.amount > 0 AND 
         d."SubscriptionId" is NULL AND 
-        (t."platformFeeInTxnCurrency" is not null AND t."platformFeeInTxnCurrency" != 0)
+        (t."platformFeeInHostCurrency" is not null AND t."platformFeeInHostCurrency" != 0)
         THEN 1
         ELSE 0
     END AS oneTimeDonations,
@@ -175,7 +175,7 @@ with conversions as (select
     CASE 
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" IS NOT NULL AND t."platformFeeInTxnCurrency" != 0) AND 
+        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%'
         THEN 1
         ELSE 0
@@ -184,7 +184,7 @@ with conversions as (select
     CASE 
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" IS NOT NULL AND t."platformFeeInTxnCurrency" != 0) AND 
+        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
         	date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
         THEN 1
@@ -194,7 +194,7 @@ with conversions as (select
     CASE 
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" IS NOT NULL AND t."platformFeeInTxnCurrency" != 0) AND 
+        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
         	date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt")
         THEN 1
@@ -204,7 +204,7 @@ with conversions as (select
     CASE 
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" IS NOT NULL AND t."platformFeeInTxnCurrency" != 0) AND 
+        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'year%'
         THEN 1
         ELSE 0
@@ -213,7 +213,7 @@ with conversions as (select
     CASE 
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" IS NOT NULL AND t."platformFeeInTxnCurrency" != 0) AND 
+        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' AND 
         	date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
         THEN 1
@@ -223,7 +223,7 @@ with conversions as (select
     CASE 
         WHEN 
         	t.amount > 0 AND 
-        	(t."platformFeeInTxnCurrency" IS NOT NULL AND t."platformFeeInTxnCurrency" != 0) AND 
+        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' AND 
         	date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt")
         THEN 1
@@ -268,7 +268,7 @@ with conversions as (select
         else 'unknown'
     END AS type
     FROM "Transactions" t
-    LEFT JOIN "Donations" d on t."DonationId" = d.id
+    LEFT JOIN "Orders" d on t."OrderId" = d.id
     LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
     WHERE 
         t."deletedAt" IS NULL AND 
