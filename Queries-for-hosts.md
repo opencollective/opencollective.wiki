@@ -5,26 +5,25 @@ For each expense, we show the balance available in the collective. Note that the
 ```sql
 WITH 
   collectives AS (
-    SELECT g.id, g.slug FROM "Groups" g
-    LEFT JOIN "UserGroups" ug ON ug."GroupId"=g.id
-    WHERE ug."UserId"=772
+    SELECT c.id, c.slug FROM "Collectives" c
+    LEFT JOIN "Members" m ON m."CollectiveId"=c.id
+    WHERE m."MemberCollectiveId"=83 OR m."MemberCollectiveId" = 8674 or m."MemberCollectiveId" = 868
   ),
   balances AS (
-    SELECT "GroupId", sum("netAmountInGroupCurrency") / 100 as balance
+    SELECT "CollectiveId", sum("netAmountInCollectiveCurrency") / 100 as balance
     FROM "Transactions"
     WHERE "deletedAt" IS NULL
-    GROUP BY "GroupId"
+    GROUP BY "CollectiveId"
   )
-
 SELECT 
   e."createdAt",
   CONCAT('https://opencollective.com/',c.slug,'/expenses') as collective,
-  b.balance, u.username, e.title, e.amount / 100 as amount, e.currency,
-  e.category, e.status, e.attachment, e."payoutMethod", e.notes
+  b.balance, e.description, e.amount / 100 as amount, e.currency,
+  e.category, e.status, e.attachment, e."payoutMethod", e."privateMessage"
 FROM "Expenses" e 
-INNER JOIN collectives c ON c.id=e."GroupId"
+INNER JOIN collectives c ON c.id=e."CollectiveId"
 LEFT JOIN "Users" u ON u.id=e."UserId"
-LEFT JOIN balances b ON b."GroupId" = e."GroupId"
+LEFT JOIN balances b ON b."CollectiveId" = e."CollectiveId"
 WHERE e.status IN ('PENDING', 'APPROVED') AND e."deletedAt" IS NULL
 ```
 
