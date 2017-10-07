@@ -19,6 +19,17 @@ ORDER BY month ASC
 
 # Export
 
+## Export all backers of a collective with private data (user.email)
+
+```sql
+SELECT mc."createdAt", m.role, u.email, mc.name, mc.description, mc.website, mc."twitterHandle"
+FROM "Collectives" c
+  LEFT JOIN "Members" m ON m."CollectiveId" = c.id 
+  LEFT JOIN "Collectives" mc ON m."MemberCollectiveId" = mc.id 
+  LEFT JOIN "Users" u ON u."CollectiveId" = mc.id 
+WHERE c.slug='becoworking' AND m.role != 'HOST'
+```
+
 ## Expenses
 
 Note: this export includes private data (user.email, expense.attachment)
