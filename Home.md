@@ -24,7 +24,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/How-to-email-event-attendees-or-backers-of-your-collective)
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/Supported-Countries-&-Currencies)
-- [Submitting an expense](https://github.com/opencollective/opencollective/wiki/Submit-an-expense)
 - [Change or delete an approved transaction](https://github.com/opencollective/opencollective/wiki/Change-or-Delete-an-approved-transaction-on-you-Collective)
 - [Set different default values for backers and sponsor contributions](https://github.com/opencollective/opencollective/wiki/Set-different-default-values-for-backer-or-sponsor-contributions)
 - [How to cancel a subscription](https://github.com/opencollective/opencollective/wiki/How-to-cancel-a-subscription)
