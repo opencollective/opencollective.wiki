@@ -13,7 +13,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Editing your collective](How-to-edit-your-collective)
 - [Adding contributors to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-contributors-to-your-Collective)
 - [Adding tiers to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-tiers-to-your-Collective)
-- [How to submit an expense](How-to-submit-an-expense)
+- [How to submit an expense](https://github.com/opencollective/opencollective/wiki/Submitting-Expenses)
 - [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
 - [Github permissions](Github-permissions)
 - [Creating an Event](Creating-an-event)
