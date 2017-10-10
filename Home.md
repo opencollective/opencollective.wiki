@@ -33,7 +33,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Open Collective platform fees](https://github.com/opencollective/opencollective/wiki/Open-Collective-platform-fees)
 
 ## Hosts
-- [Becoming a host](becoming-host)
+- [Becoming a host](https://github.com/opencollective/opencollective/wiki/Becoming-a-Host)
 - [How to set up a host](How-to-set-up-as-a-host)
 - [Information for hosts](information-for-hosts)
 - [Template of Agreement between Open Collective and Hosts](https://github.com/opencollective/opencollective/wiki/Template-Host-Agreement)
