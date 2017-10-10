@@ -16,7 +16,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [How to submit an expense](https://github.com/opencollective/opencollective/wiki/Submitting-Expenses)
 - [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
 - [Github permissions](Github-permissions)
-- [Creating an Event](Creating-an-event)
+- [Creating an Event](https://github.com/opencollective/opencollective/wiki/Create-an-Event)
 - [Edit or delete and Event](Edit-or-delete-an-event)
 - [Add images to your Event](https://github.com/opencollective/opencollective/wiki/Add-images-to-your-Event)
 - [Why is a new collective still not showing up on the Super Collective page?](https://github.com/opencollective/opencollective/wiki/Why-is-a-new-collective-still-not-showing-up-on-the-Super-Collective-page%3F)
