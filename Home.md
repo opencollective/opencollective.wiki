@@ -1,7 +1,7 @@
 We will update this wiki with the latest documentation about how to use OpenCollective.
 
 ## Users
-### Getting started
+#### Getting started
 - [Quick Start Guide](https://github.com/opencollective/opencollective/wiki/Quick-Start-Guide)
 - [Comparison with other crowdfunding platforms](Crowdfunding-Platforms-Comparison)
 - [Difference between "Backers" and "Contributors"](https://github.com/opencollective/opencollective/wiki/Difference-between-Backers-and-Contributors)
@@ -9,7 +9,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/Supported-Countries-&-Currencies)
 - [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
 
-### Customization
+#### Customization
 - [GitHub Banner](Github-banner)
 - [Receive notifications on Slack/Gitter](Slack-and-Gitter)
 - [Connect your Twitter account](Twitter)
@@ -19,7 +19,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Adding tiers to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-tiers-to-your-Collective)
 - [Show Backers and Sponsors (widget)](https://github.com/opencollective/opencollective/wiki/Show-Backers-and-Sponsors)
 
-### Managing Funds
+#### Managing Funds
 - [How to submit an expense](https://github.com/opencollective/opencollective/wiki/Submitting-Expenses)
 - [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
@@ -28,7 +28,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [How to update/upgrade your subscription amount](https://github.com/opencollective/opencollective/wiki/How-to-upgrade-update-my-subscription-amount%3F)
 - [Open Collective platform fees](https://github.com/opencollective/opencollective/wiki/Open-Collective-platform-fees)
 
-### Events
+#### Events
 - [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/Email-Your-Backers-or-Attendees)
 - [Creating an Event](https://github.com/opencollective/opencollective/wiki/Create-an-Event)
 - [Edit or delete and Event](Edit-or-delete-an-event)
