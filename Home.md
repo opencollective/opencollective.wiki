@@ -5,7 +5,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Comparison with other crowdfunding platforms](Crowdfunding-Platforms-Comparison)
 - [Difference between "Backers" and "Contributors"](https://github.com/opencollective/opencollective/wiki/Difference-between-Backers-and-Contributors)
 - [GitHub Banner](Github-banner)
-- [Monthly Report](Monthly-report)
 - [Receive notifications on Slack/Gitter](Slack-and-Gitter)
 - [Connect your Twitter account](Twitter)
 - [Widgets](Widgets)
@@ -43,6 +42,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [API](https://github.com/OpenCollective/OpenCollective/wiki/API)
 - [Customize strings](Strings)
 - [Github permissions](Github-permissions)
+- [Monthly Report](Monthly-report)
 
 ## Product
 - [Product](Product)
