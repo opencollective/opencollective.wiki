@@ -17,7 +17,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Creating an Event](https://github.com/opencollective/opencollective/wiki/Create-an-Event)
 - [Edit or delete and Event](Edit-or-delete-an-event)
 - [Add images to your Event](https://github.com/opencollective/opencollective/wiki/Add-images-to-your-Event)
-- [Why is a new collective still not showing up on the Super Collective page?](https://github.com/opencollective/opencollective/wiki/Why-is-a-new-collective-still-not-showing-up-on-the-Super-Collective-page%3F)
 - [Show Backers and Sponsors (widget)](https://github.com/opencollective/opencollective/wiki/Show-Backers-and-Sponsors)
 - [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/How-to-email-event-attendees-or-backers-of-your-collective)
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
