@@ -2,7 +2,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 
 ## Users
 - [Quick Start Guide](https://github.com/opencollective/opencollective/wiki/Quick-Start-Guide)
-- [User Guide](User-Guide)
 - [Comparison with other crowdfunding platforms](Crowdfunding-Platforms-Comparison)
 - [Difference between "Backers" and "Contributors"](https://github.com/opencollective/opencollective/wiki/Difference-between-Backers-and-Contributors)
 - [GitHub Banner](Github-banner)
