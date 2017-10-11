@@ -22,7 +22,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/Supported-Countries-&-Currencies)
 - [Change or delete an approved transaction](https://github.com/opencollective/opencollective/wiki/Change-or-Delete-an-approved-transaction-on-you-Collective)
-- [Set different default values for backers and sponsor contributions](https://github.com/opencollective/opencollective/wiki/Set-different-default-values-for-backer-or-sponsor-contributions)
 - [How to cancel a subscription](https://github.com/opencollective/opencollective/wiki/How-to-cancel-a-subscription)
 - [How to update/upgrade your subscription amount](https://github.com/opencollective/opencollective/wiki/How-to-upgrade-update-my-subscription-amount%3F)
 - [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
