@@ -25,3 +25,8 @@ You will need to create a Stripe account and connect it to Open Collective to ge
 
 In this case, the fees would look like this:
 > 5% OC platform fee + 2-3% Credit Card transaction fee
+
+
+#### Manually add funds
+
+You can manually add funds to a Collective directly from the website. This is useful when you receive a donation for a Collective through another means and want to apply it to your budget.  Go to the Collective's Expenses page (eg https://opencollective.com/wwcodenyc/expenses) and you'll see Submit Expense, Request Money and Add Funds. You'll need to be logged in with the host email to see this functionality. **There is no fee for adding funds manually.**
