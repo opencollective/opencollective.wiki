@@ -29,7 +29,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 
 ## Hosts
 - [Becoming a host](https://github.com/opencollective/opencollective/wiki/Becoming-a-Host)
-- [How to set up a host](How-to-set-up-as-a-host)
 - [Information for hosts](information-for-hosts)
 - [Template of Agreement between Open Collective and Hosts](https://github.com/opencollective/opencollective/wiki/Template-Host-Agreement)
 - [Adding contributors](https://github.com/opencollective/opencollective/wiki/Adding-contributors-to-your-Collective)
