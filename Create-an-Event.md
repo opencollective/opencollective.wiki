@@ -1,10 +1,11 @@
 ### Create a new event
 
 1. Log in to your collective
-1. Click on the events tab
+1. Scroll down to Events section
 1. Click on the "Create event" button
-
-### Fill out the form
+![](https://discourse-cdn-sjc1.com/standard6/uploads/opencollective/optimized/1X/a862a5175b78683eb85430ee130df916058d39ea_1_690x342.png)
+### Fill out the form:
+![](https://discourse-cdn-sjc1.com/standard6/uploads/opencollective/optimized/1X/c6288d2f19d0329f7432fb3967480f8ae5001511_1_464x500.jpg)
 
 * Template (Select no template, default)
 * URL (Very important! Otherwise you will get a 404 error)
