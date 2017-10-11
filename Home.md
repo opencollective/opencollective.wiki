@@ -18,7 +18,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Edit or delete and Event](Edit-or-delete-an-event)
 - [Add images to your Event](https://github.com/opencollective/opencollective/wiki/Add-images-to-your-Event)
 - [Show Backers and Sponsors (widget)](https://github.com/opencollective/opencollective/wiki/Show-Backers-and-Sponsors)
-- [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/How-to-email-event-attendees-or-backers-of-your-collective)
+- [How to email event attendees or backers of your collective](https://github.com/opencollective/opencollective/wiki/Email-Your-Backers-or-Attendees)
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/Supported-Countries-&-Currencies)
 - [Change or delete an approved transaction](https://github.com/opencollective/opencollective/wiki/Change-or-Delete-an-approved-transaction-on-you-Collective)
