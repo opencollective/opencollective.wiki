@@ -42,8 +42,10 @@ To be host, you need to have a legal entity and a bank account. You could also d
 
 ## Set Up Your Host
 
-* Send an email to <support@opencollective.com> with the email address you want to use for the host-user . We suggest using a generic (info@ ops@) so that it can be used by more than one person on your team. This is the email address that will allow the host to approve/reject/pay expenses, refresh the Paypal pre-approval key, and manually add funds to the collective. 
+* Create the Host Collective on https://opencollective.com/create, your email address will be the login for the first administrator of the host (you can edit administrators –aka Core Contributors– when editing your collective).
 
-* Once we create the host user, log in to https://opencollective.com/host-user/settings (replace host-user with the username of your host) and connect your Stripe and Paypal. 
+* Go to https://opencollective.com/:collective/edit#connectedAccounts and connect your Stripe Account
 
-* The contribute buttons will now turn green and your Collective(s) will be fully active. 
+* Anyone can apply to create a collective that will be hosted by your host via this URL: https://opencollective.com/:collective/apply - you will receive an email to accept their application (just reply to the email to approve).
+
+* Any administrator (core contributor) of the Host Collective will be able to pay (or mark as paid) any expense submitted to the Host Collective or any collective hosted by that host. 
