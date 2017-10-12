@@ -5,6 +5,8 @@ Go to the Collective you're submitting the expense to and click "Submit Expense"
 
 The expense amount will be listed on the Collective page, but the invoice or receipt itself is only visible to the host and core contributors (not public).
 
+**To see more details w/graphics on submitting an expense, go to this [topic on the forum](https://forum.opencollective.com/t/how-to-submit-an-expense/23)**
+
 ## Expense Process for The Open Source Collective
 
 This information pertains to Collectives hosted by Open Collective Inc, ie open source software projects in The Open Source Collective. 
