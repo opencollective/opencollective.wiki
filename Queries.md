@@ -132,14 +132,14 @@ with conversions as (select
         ELSE 0 
     END AS "amountInUSD",
     CASE 
-        WHEN (t.currency = 'USD') THEN t."platformFeeInHostCurrency" / 1
-        WHEN (t.currency = 'EUR') THEN t."platformFeeInHostCurrency" / 0.9
-        WHEN (t.currency = 'MXN') THEN t."platformFeeInHostCurrency" / 17.7
-        WHEN (t.currency = 'AUD') THEN t."platformFeeInHostCurrency" / 1.32
-        WHEN (t.currency = 'CAD') THEN t."platformFeeInHostCurrency" / 1.30
-        WHEN (t.currency = 'INR') THEN t."platformFeeInHostCurrency" / 66.97 
-        WHEN (t.currency = 'SEK') THEN t."platformFeeInHostCurrency" / 8.34
-        WHEN (t.currency = 'GBP') THEN t."platformFeeInHostCurrency" / 0.71 
+        WHEN (t.currency = 'USD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1
+        WHEN (t.currency = 'EUR') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 0.9
+        WHEN (t.currency = 'MXN') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 17.7
+        WHEN (t.currency = 'AUD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1.32
+        WHEN (t.currency = 'CAD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1.30
+        WHEN (t.currency = 'INR') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 66.97 
+        WHEN (t.currency = 'SEK') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 8.34
+        WHEN (t.currency = 'GBP') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 0.71 
         ELSE 0 
     END AS "platformFeeInUSD",
 
