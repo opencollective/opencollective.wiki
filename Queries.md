@@ -422,36 +422,36 @@ SELECT
 ### Get Backers (name, email, totalDonations, lastDonation) of a collective
 
 ```sql
-    WITH constants AS (
-      SELECT id FROM "Groups" WHERE slug='chsf'
+WITH constants AS (
+      SELECT id FROM "Collectives" WHERE slug='chsf'
     ), total_donations AS (
       SELECT
-        max("UserId") as "UserId",
+        max("FromCollectiveId") as "FromCollectiveId",
         SUM(amount) as amount,
         max("createdAt") as "lastDonationAt"
       FROM "Transactions" t
-      WHERE t."GroupId" IN (SELECT id FROM constants) AND t.amount >= 0
-      GROUP BY "UserId"
+      WHERE t."CollectiveId" IN (SELECT id FROM constants) AND t.amount >= 0
+      GROUP BY "FromCollectiveId"
     )
 
     SELECT
-      ug."UserId" as id,
-      ug."createdAt" as "createdAt",
+      m."MemberCollectiveId" as id,
+      m."createdAt" as "createdAt",
       td."lastDonationAt" as "lastDonation",
       u."firstName" as "firstName",
       u."lastName" as "lastName",
       u.email as email,
-      ug.role as role,
-      u.avatar as avatar,
-      u.website as website,
-      u."twitterHandle" as "twitterHandle",
+      m.role as role,
+      c.website as website,
+      c."twitterHandle" as "twitterHandle",
       td.amount as "totalDonations"
-    FROM "UserGroups" ug
-    LEFT JOIN "Users" u ON u.id = ug."UserId"
-    LEFT JOIN total_donations td ON td."UserId" = ug."UserId"
-    WHERE ug."GroupId" IN (SELECT id FROM constants)
-    AND ug."deletedAt" IS NULL
-    ORDER BY "totalDonations" DESC, ug."createdAt" ASC
+    FROM "Members" m
+    LEFT JOIN "Collectives" c ON c.id = m."MemberCollectiveId"
+    LEFT JOIN "Users" u on u."CollectiveId" = c.id
+    LEFT JOIN total_donations td ON td."FromCollectiveId" = m."MemberCollectiveId"
+    WHERE m."CollectiveId" IN (SELECT id FROM constants)
+    AND m."deletedAt" IS NULL
+    ORDER BY "totalDonations" DESC, m."createdAt" ASC
 ```
 
 ### Amount we are holding for collectives at any given moment
