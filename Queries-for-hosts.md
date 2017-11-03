@@ -7,7 +7,7 @@ WITH
   collectives AS (
     SELECT c.id, c.slug, m."MemberCollectiveId" FROM "Collectives" c
     LEFT JOIN "Members" m ON m."CollectiveId"=c.id
-    WHERE m."MemberCollectiveId"=83 OR m."MemberCollectiveId" = 8674 or m."MemberCollectiveId" = 868
+    WHERE m."MemberCollectiveId"=9805 OR m."MemberCollectiveId" = 8674 or m."MemberCollectiveId" = 9807
   ),
   balances AS (
     SELECT "CollectiveId", sum("netAmountInCollectiveCurrency") / 100 as balance
