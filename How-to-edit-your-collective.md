@@ -25,7 +25,10 @@ Under the long description section you can use Markdown to edit the format and e
 
 ![](https://discourse-cdn-sjc1.com/standard6/uploads/opencollective/optimized/1X/49e67b63c1ce55118d2eb784f28a8ee744275b64_1_614x499.png)
 
-3. Upload your logo and banner image.
+3. Upload your logo and banner image. 
+
+The recommended dimensions for the logo are 256 x 256 px, and for the banner 1920 x 560 px.
+
 4. Save and go back to your Collective's main page to check the changes:
 
 ![](https://discourse-cdn-sjc1.com/standard6/uploads/opencollective/optimized/1X/dc41d07121ff845c05f9c3a585f1e0c0bab5ba1c_1_690x385.png)
