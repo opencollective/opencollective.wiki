@@ -11,6 +11,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
 - [Creating an organization profile](https://github.com/opencollective/opencollective/wiki/Creating-an-organization-profile)
 - [Editing your organization profile](https://github.com/opencollective/opencollective/wiki/Editing-your-organization-profile)
+- [Export list of collective members and backers](https://github.com/opencollective/opencollective/wiki/Exporting-a-list-of-your-collective-members-and-backers)
 
 #### Customization
 - [GitHub Banner](Github-banner)
