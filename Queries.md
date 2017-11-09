@@ -157,7 +157,7 @@ with conversions as (select
 
     CASE
         WHEN 
-        	t.amount > 0 AND 
+        	t.amount > 0 AND t."OrderId" IS NOT NULL AND
         	(t."platformFeeInHostCurrency" = 0 OR t."platformFeeInHostCurrency" IS NULL) 
         THEN 1
         ELSE 0
@@ -165,7 +165,7 @@ with conversions as (select
 
 
     CASE 
-        WHEN t.amount > 0 AND 
+        WHEN t.amount > 0 AND
         d."SubscriptionId" is NULL AND 
         (t."platformFeeInHostCurrency" is not null AND t."platformFeeInHostCurrency" != 0)
         THEN 1
@@ -174,7 +174,7 @@ with conversions as (select
 
     CASE 
         WHEN 
-        	t.amount > 0 AND 
+        	t.amount > 0 AND
         	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%'
         THEN 1
@@ -183,7 +183,7 @@ with conversions as (select
 
     CASE 
         WHEN 
-        	t.amount > 0 AND 
+        	t.amount > 0 AND t."OrderId" IS NOT NULL AND
         	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
         	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
         	date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
@@ -239,14 +239,14 @@ with conversions as (select
 
     CASE
         WHEN 
-        	t.amount < 0 
+        	t.amount < 0 AND t."ExpenseId" IS NOT NULL
         THEN 1
         ELSE 0
     END AS totalExpensesRecorded,
 
     CASE
         WHEN 
-        	t.amount < 0 AND 
+        	t.amount < 0 AND t."ExpenseId" IS NOT NULL AND
         	t."PaymentMethodId" IS NULL 
         THEN 1
         ELSE 0
@@ -254,19 +254,12 @@ with conversions as (select
 
     CASE
         WHEN 
-        	t.amount < 0 AND 
+        	t.amount < 0 AND t."ExpenseId" IS NOT NULL AND 
         	t."PaymentMethodId" IS NOT NULL 
         THEN 1
         ELSE 0
-    END AS paypalExpenses,
+    END AS paypalExpenses
 
-    CASE 
-        WHEN t.type = 'DONATION' THEN 'donation'
-        WHEN t.type IS NULL THEN 'addfund'
-        WHEN t.type = 'EXPENSE' THEN 'expense'
-        WHEN t.type = 'payment' THEN 'donation'
-        else 'unknown'
-    END AS type
     FROM "Transactions" t
     LEFT JOIN "Orders" d on t."OrderId" = d.id
     LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
@@ -310,7 +303,7 @@ SELECT
     (SUM("amountInUSD" * paypalExpenses)/100)::DECIMAL(10,0)::money AS "paypalExpensesInUSD",
 
     /* counts of transactions */
-    COUNT(*) AS "numTransactions",
+    COUNT(*)/2 AS "numTransactions",
     SUM(recurringMonthlyTotal + recurringAnnuallyTotal + oneTimeDonations + addedFunds) AS "numMoneyBroughtInEntries",
     SUM(recurringMonthlyTotal + recurringAnnuallyTotal + oneTimeDonations) AS "numDonationMadeOnPlatformEntries",
     
