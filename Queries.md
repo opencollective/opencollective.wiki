@@ -3,8 +3,17 @@
 ### Active collectives per month
 
 ```sql
-SELECT date_trunc('month', "createdAt") as "month", COUNT(DISTINCT("GroupId")) from "Transactions"
+SELECT 
+	date_trunc('month', t."createdAt") as "month", 
+	COUNT(DISTINCT(t."CollectiveId")) 
+FROM "Transactions" t
+
+LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIVE')
+
+WHERE t."deletedAt" IS NULL AND ((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
+	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT'))
 GROUP BY "month" ORDER BY "month"
+
 ```
 
 ### Collectives active after 3 months, per monthly cohort
