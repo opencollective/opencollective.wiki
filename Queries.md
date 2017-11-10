@@ -17,6 +17,18 @@ GROUP BY "month" ORDER BY "month"
 
 ```
 
+### Active backers per month
+
+```sql
+select 
+	date_trunc('month', t."createdAt") as "month", 
+	count(distinct("FromCollectiveId")) 
+from "Transactions" t
+
+where "deletedAt" is null and "FromCollectiveId" != "HostCollectiveId" and type ilike 'credit'
+GROUP BY "month" ORDER BY "month"
+```
+
 ### Collectives active after 3 months, per monthly cohort
 
 For all the collectives created in a given month, how many of them are still active after 3 months?
