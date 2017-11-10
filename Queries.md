@@ -1,11 +1,12 @@
 ## Activity
 
-### Active collectives per month
+### Active collectives and hosts per month
 
 ```sql
 SELECT 
 	date_trunc('month', t."createdAt") as "month", 
-	COUNT(DISTINCT(t."CollectiveId")) 
+	COUNT(DISTINCT(t."HostCollectiveId")) as "activeHosts", 
+	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives"
 FROM "Transactions" t
 
 LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIVE')
