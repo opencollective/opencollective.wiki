@@ -25,7 +25,9 @@ select
 	count(distinct("FromCollectiveId")) 
 from "Transactions" t
 
-where "deletedAt" is null and "FromCollectiveId" != "HostCollectiveId" and type ilike 'credit'
+where "deletedAt" is null 
+	and "FromCollectiveId" != "HostCollectiveId" 
+	and type ilike 'credit'
 GROUP BY "month" ORDER BY "month"
 ```
 
