@@ -31,6 +31,17 @@ where "deletedAt" is null
 GROUP BY "month" ORDER BY "month"
 ```
 
+### Total (cumulative backers) up to a date
+
+```sql
+select 
+	count(distinct("FromCollectiveId"))
+
+from "Transactions" t
+
+where "deletedAt" is null and "FromCollectiveId" != "HostCollectiveId" and type ilike 'credit' and "createdAt" < '2017-11-01 00:00:00.00-00'
+```
+
 ### Collectives active after 3 months, per monthly cohort
 
 For all the collectives created in a given month, how many of them are still active after 3 months?
