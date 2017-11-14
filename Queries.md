@@ -87,6 +87,21 @@ GROUP BY s.id
 
 SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscriptionsCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeSubscriptions" GROUP BY month ORDER BY month DESC
 ```
+### Top donors of a month
+```sql
+select o.id,o."CreatedByUserId", o.currency, o."totalAmount", o."CollectiveId" as "toCollective", c.slug as "toCollectiveSlug", c.name as "toCollectiveName", fc.id as "fromCollectiveId", fc.slug as "fromCollectiveSlug", fc.name as "fromCollectiveName" from "Orders" o
+
+left join "Collectives" fc on fc.id = o."FromCollectiveId"
+left join "Collectives" c on c.id = o."CollectiveId"
+where o."deletedAt" is null 
+	and o."createdAt" > '2017-09-30'
+	and o."createdAt" < '2017-11-01'
+	and "PaymentMethodId" is not null
+	and "totalAmount" >= 50000
+
+order by o."totalAmount" DESC
+```
+
 
 ### Groups sorted most amount raised in a particular month
 
