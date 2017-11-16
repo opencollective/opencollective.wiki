@@ -1,8 +1,8 @@
 You can manually add funds to a Collective directly from the website. This is useful when you receive a donation for a Collective through another means and want to apply it to your budget. 
 
-While logged in with your host account, **visit your collectives dashboard page: https://opencollective.com/:host-slug/collectives/expenses** 
+While logged in with your host account, **visit your collectives dashboard page: opencollective.com/:host-slug/collectives/expenses** 
 
-Where host slug is the slug for your host profile.
+Where host-slug is the slug for your host profile.
 
 You should see a page like this:
 
