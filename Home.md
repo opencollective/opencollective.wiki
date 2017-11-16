@@ -26,6 +26,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 #### Managing Funds
 - [How to submit an expense](https://github.com/opencollective/opencollective/wiki/Submitting-Expenses)
 - [Editing Expenses](https://github.com/opencollective/opencollective/wiki/Editing-expenses)
+- [Manually add funds to a Collective](https://github.com/opencollective/opencollective/wiki/Manually-add-funds-to-a-Collective)
 - [What happens with my taxes?](https://github.com/opencollective/opencollective/wiki/What-happens-to-my-taxes-when-I-submit-an-invoice%3F)
 - [Template for sponsor Agreement](https://github.com/opencollective/opencollective/wiki/Sponsor-Agreement-Template)
 - [Change or delete an approved transaction](https://github.com/opencollective/opencollective/wiki/Change-or-Delete-an-approved-transaction-on-you-Collective)
