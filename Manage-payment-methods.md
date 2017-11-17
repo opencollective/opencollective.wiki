@@ -1,4 +1,4 @@
-If you want to add and manage and add payment methods you can do it in your profile settings. If you add a new card you will have it as an option to make future contributions.
+If you want to add and manage payment methods you can do it in your profile settings. If you add a new card you will have it as an option to make future contributions.
 
 > **Note: Updating your payment methods here does not change the card which your contributions are currently being made with.**
 > 
