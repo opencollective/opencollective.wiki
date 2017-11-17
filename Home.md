@@ -9,6 +9,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Github permissions](Github-permissions)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/Supported-Countries-&-Currencies)
 - [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
+- [Change or update payment methods](https://github.com/opencollective/opencollective/wiki/Change-or-update-payment-methods)
 - [Creating an organization profile](https://github.com/opencollective/opencollective/wiki/Creating-an-organization-profile)
 - [Editing your organization profile](https://github.com/opencollective/opencollective/wiki/Editing-your-organization-profile)
 - [Export list of collective members and backers](https://github.com/opencollective/opencollective/wiki/Exporting-a-list-of-your-collective-members-and-backers)
