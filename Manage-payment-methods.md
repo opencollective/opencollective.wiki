@@ -6,7 +6,7 @@ If you want to add and manage and add payment methods you can do it in your prof
 
 ___
 
-**To manage your payment methods, saved cards follow this instructions:**
+**To manage your payment methods, saved cards, follow this instructions:**
 
 **Login with your email, and head to your profile.**
 
