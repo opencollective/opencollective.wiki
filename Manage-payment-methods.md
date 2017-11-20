@@ -2,7 +2,7 @@ If you want to add and manage payment methods you can do it in your profile sett
 
 > **Note: Updating your payment methods here does not change the card which your contributions are currently being made with.**
 > 
->  If you want to change the payment method of one of your subscriptions you have to head to your "Subscriptions" page and cancel the subscription you want to change the payment method, afterwards you have to re-subscribe to contribute with the desired card.
+>  **If you want to change the payment method of one of your subscriptions** you have to head to your "Subscriptions" page [www.opencollective.com/subscriptions](www.opencollective.com/subscriptions), log in with the alias you used, cancel the subscription and do a new one with the desired card and amount.
 
 ___
 
