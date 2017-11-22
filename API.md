@@ -18,30 +18,35 @@ Then you can call our API to get all the details about that transaction:
 https://opencollective.com/webpack/transactions/4e7fb069-3488-4f21-9b69-cb9035b2bae9.json
 
 
-# Get list of backers or sponsors
+# Get list of members
 
-`GET https://opencollective.com/:collective/[backers|sponsors].json`
+See also the export section when editing your collective (https://opencollective.com/:collective/edit#export)
 
-E.g. https://opencollective.com/webpack/sponsors.json
+`GET https://opencollective.com/:collective/members/[all|users|organizations].json`
+
+E.g. https://opencollective.com/webpack/members/organizations.json
 
 ```json
 [
   {
-    "id": 1856,
-    "createdAt": "2016-11-23T11:42:36.079Z",
-    "name": "AngularClass ",
-    "firstName": "AngularClass",
-    "lastName": "",
-    "username": "angularclass",
-    "role": "BACKER",
-    "avatar": "https://opencollective-production.s3-us-west-1.amazonaws.com/dbabfae0-bbfd-11e6-b952-43430287c362.png",
-    "website": "http://angularclass.com",
-    "twitterHandle": "AngularClass",
-    "totalDonations": 150600, // in cents!
-    "firstDonation": "2016-11-23T11:42:47.549Z",
-    "lastDonation": "2017-02-06T22:46:52.532Z",
-    "tier": "sponsor"
-  },
+    "MemberId": 8764,
+"createdAt": "2017-11-03 09:36",
+"type": "ORGANIZATION",
+"role": "BACKER",
+"tier": "Backer",
+"isActive": true,
+"totalAmountDonated": 2,
+"currency": "USD",
+"lastTransactionAt": "2017-11-03 09:36",
+"lastTransactionAmount": 2,
+"profile": "https://opencollective.com/freegames661",
+"name": "Freegames66",
+"description": null,
+"image": null,
+"email": null,
+"twitterHandle": "freegames66",
+"website": "http://www.freegames66.com"
+},
   ...
 ]
 ```
