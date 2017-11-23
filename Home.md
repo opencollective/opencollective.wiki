@@ -47,6 +47,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Template of Agreement between Open Collective and Hosts](https://github.com/opencollective/opencollective/wiki/Template-Host-Agreement)
 - [Adding contributors](https://github.com/opencollective/opencollective/wiki/Adding-contributors-to-your-Collective)
 - [Manually add funds to a Collective](https://github.com/opencollective/opencollective/wiki/Manually-add-funds-to-a-Collective)
+- [Connect Host bank account](https://github.com/opencollective/opencollective/wiki/Connect-bank-account-to-Host-account)
 
 ## Devs
 - [Developer Documentation](Developer-Documentation)
