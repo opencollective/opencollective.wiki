@@ -15,7 +15,6 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Export list of collective members and backers](https://github.com/opencollective/opencollective/wiki/Exporting-a-list-of-your-collective-members-and-backers)
 
 #### Customization
-- [GitHub Banner](Github-banner)
 - [Receive notifications on Slack/Gitter](Slack-and-Gitter)
 - [Connect your Twitter account](Twitter)
 - [Widgets](Widgets)
@@ -72,3 +71,4 @@ We will update this wiki with the latest documentation about how to use OpenColl
 
 ## Deprecated
 - [Paypal](Paypal)
+- [GitHub Banner](Github-banner)
