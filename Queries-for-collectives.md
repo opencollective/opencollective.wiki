@@ -29,7 +29,26 @@ FROM "Collectives" c
   LEFT JOIN "Users" u ON u."CollectiveId" = mc.id 
 WHERE c.slug='becoworking' AND m.role != 'HOST'
 ```
+## New collectives for the past XX and creator details 
 
+```sql
+select 
+	c.id as "collectiveId", 
+	slug, 
+	c."createdAt" as "collectiveCreatedAt", 
+	"HostCollectiveId", 
+	tags,
+	u."firstName" as firstname,
+	u."lastName" as lastname,
+	u.email as email
+from "Collectives" as c
+left join "Users" u on c."CreatedByUserId" = u.id
+where 
+	type ilike 'collective' 
+	and c."deletedAt" is null
+	and u."deletedAt" is null 
+	and c."createdAt" > '2017-11-15';
+```
 ## Expenses
 
 Note: this export includes private data (user.email, expense.attachment)
