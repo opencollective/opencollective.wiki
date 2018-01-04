@@ -3,7 +3,8 @@
 List of backers with first and last donation
 
 ```sql
-SELECT o."createdAt", MAX(s."updatedAt") as "updateAt", bool_and(s."isActive") as "isActive", MAX(t."createdAt") as "lastTransactionAt", MAX(backer.slug) as "profile", SUM(t.amount) as "totalAmountInCents" FROM "Orders" o
+SELECT o."createdAt", MAX(s."updatedAt") as "updateAt", bool_and(s."isActive") as "isActive", MAX(t."createdAt") as "lastTransactionAt", MAX(backer.slug) as "profile", o."totalAmount" as "orderAmount", SUM(t.amount) as "totalAmountInCents"
+FROM "Orders" o
 LEFT JOIN "Subscriptions" s ON s.id = o."SubscriptionId"
 LEFT JOIN "Collectives" c on c.id = o."CollectiveId"
 LEFT JOIN "Collectives" "backer" on backer.id = o."FromCollectiveId"
