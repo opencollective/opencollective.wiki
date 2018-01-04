@@ -82,12 +82,13 @@ CASE
     WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
 END as "active"
 
-FROM "Transactions" t LEFT JOIN "Donations" d ON d.id=t."DonationId" LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
+FROM "Transactions" t LEFT JOIN "Orders" d ON d.id=t."OrderId" LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
 WHERE s.interval = 'month'
 GROUP BY s.id
 )
 
 SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscriptionsCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeSubscriptions" GROUP BY month ORDER BY month DESC
+
 ```
 ### Top donors of a month
 ```sql
