@@ -1,5 +1,18 @@
 # Stats
 
+List of backers with first and last donation
+
+```sql
+SELECT o."createdAt", MAX(s."updatedAt") as "updateAt", bool_and(s."isActive") as "isActive", MAX(t."createdAt") as "lastTransactionAt", MAX(backer.slug) as "profile", SUM(t.amount) as "totalAmountInCents" FROM "Orders" o
+LEFT JOIN "Subscriptions" s ON s.id = o."SubscriptionId"
+LEFT JOIN "Collectives" c on c.id = o."CollectiveId"
+LEFT JOIN "Collectives" "backer" on backer.id = o."FromCollectiveId"
+LEFT JOIN "Transactions" t ON t."OrderId" = o.id
+WHERE c.slug='babel' AND t.type='CREDIT'
+GROUP BY o.id
+ORDER BY "totalAmountInCents" DESC
+```
+
 Number of donations and total donations per month per collective
 
 ```sql
