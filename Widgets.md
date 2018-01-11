@@ -1,1 +1,3 @@
-We offer several neat widgets you can use on your website, including a donate button, showing backers & sponsors, listing events, and showing which Collectives you support. [Find out more here](https://opencollective.com/widgets).
+We offer several widgets that you can use on your website to automatically show your backers and sponsors, your events, the collectives you support, a donate button, etc. Go to https://opencollective.com/widgets to find out more.
+
+If you have a Github repository, we also invite you to show your backers and sponsors directly on your README.md file to recognize their financial contribution [More info](https://github.com/opencollective/opencollective/wiki/Github-banner).
