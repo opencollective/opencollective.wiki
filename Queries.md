@@ -73,21 +73,39 @@ For all the monthly subscriptions that started in a given month, how many are st
 
 ```sql
 WITH "activeSubscriptions" as (
-SELECT s."createdAt" as "createdAt", min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", 
-
-EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
-
-CASE 
-    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
-    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
-END as "active"
-
-FROM "Transactions" t LEFT JOIN "Orders" d ON d.id=t."OrderId" LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
-WHERE s.interval = 'month'
-GROUP BY s.id
+	SELECT 
+		s."createdAt" as "createdAt", 
+		min(t."createdAt") as "firstTransaction", 
+		max(t."createdAt") as "latestTransaction", 
+		EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
+	
+		CASE 
+		    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
+		    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+		END as "active90",
+		
+		CASE 
+		    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 60 THEN 1
+		    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 60 THEN 0
+		END as "active60"
+	
+	FROM "Transactions" t 
+	
+	LEFT JOIN "Orders" d ON d.id=t."OrderId" 
+	LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
+	
+	WHERE s.interval = 'month'
+	GROUP BY s.id
 )
 
-SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalSubscriptionsCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage" FROM "activeSubscriptions" GROUP BY month ORDER BY month DESC
+SELECT 
+	to_char("createdAt", 'YYYY-mm') as "month", 
+	count(*) as "totalSubscriptionsCreated", 
+	SUM(active60) as "totalActiveAfter60days",  
+	SUM(active90) as "totalActiveAfter90days",  
+	ROUND((SUM(active60)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent60days",
+	ROUND((SUM(active90)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent90days"
+FROM "activeSubscriptions" GROUP BY month ORDER BY month
 
 ```
 ### Top donors of a month
