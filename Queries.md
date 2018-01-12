@@ -152,6 +152,35 @@ SELECT
 FROM "activeSubscriptions" GROUP BY month ORDER BY month
 
 ```
+
+### Top collectives of a month
+
+```sql
+SELECT max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description, sum(amount) / 100 as "totalAmount", max(t.currency) as currency
+FROM "Transactions" t
+LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
+WHERE t."createdAt" > '2017-12-01'
+  AND t."createdAt" < '2018-01-01'
+  AND t.type='CREDIT'
+  AND t."platformFeeInHostCurrency" > 0
+ GROUP BY t."CollectiveId"
+ ORDER BY "totalAmount" DESC
+```
+
+### Top backers of a month
+
+```sql
+SELECT max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description, sum(amount) / 100 as "totalAmount", max(t.currency) as currency
+FROM "Transactions" t
+LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
+WHERE t."createdAt" > '2017-12-01'
+  AND t."createdAt" < '2018-01-01'
+  AND t.type='CREDIT'
+  AND t."platformFeeInHostCurrency" > 0
+ GROUP BY t."FromCollectiveId"
+ ORDER BY "totalAmount" DESC
+```
+
 ### Top donors of a month
 ```sql
 select o.id,o."CreatedByUserId", o.currency, o."totalAmount", o."CollectiveId" as "toCollective", c.slug as "toCollectiveSlug", c.name as "toCollectiveName", fc.id as "fromCollectiveId", fc.slug as "fromCollectiveSlug", fc.name as "fromCollectiveName" from "Orders" o
@@ -613,16 +642,4 @@ and s."isActive" = true
 and d."isProcessed" = true
 
 order by currency;
-```
-
-### Manually paying an expense
-*WARNING: Don't run in production, unless you know what you are doing*
-
-This query takes an expense that's approved with `paymentMethod` = 'manual' and approves it by adding a row in `Transactions` table. You'll still need to mark the status of expense as `PAID`
-```sql
-INSERT INTO "Transactions" (type, description, amount, currency, status, "createdAt", "updatedAt", "GroupId", "UserId", "netAmountInGroupCurrency", "ExpenseId")
-Select 'EXPENSE', e.title, e.amount/-100, e.currency, 'REIMBURSED', '2016-12-07 00:00:00.86-05', '2016-12-07 00:00:00.86-05', e."GroupId", e."UserId", e.amount*-1, e.id from "Expenses" e
-where e.id = [expense_ID]
-and e.status = 'APPROVED'
-and e."payoutMethod" = 'manual'
 ```
