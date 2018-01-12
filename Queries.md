@@ -156,7 +156,7 @@ FROM "activeSubscriptions" GROUP BY month ORDER BY month
 ### Top collectives of a month
 
 ```sql
-SELECT max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description, sum(amount) / 100 as "totalAmount", max(t.currency) as currency
+SELECT sum(amount) / 100 as "totalAmount", max(t.currency) as currency, max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description
 FROM "Transactions" t
 LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
 WHERE t."createdAt" > '2017-12-01'
@@ -170,9 +170,10 @@ WHERE t."createdAt" > '2017-12-01'
 ### Top backers of a month
 
 ```sql
-SELECT max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description, sum(amount) / 100 as "totalAmount", max(t.currency) as currency
+SELECT sum(amount) / 100 as "totalAmount", max(t.currency) as currency, max(backer.slug) as backer, max(backer.website) as website, max(backer."twitterHandle") as twitter, max(backer.description) as description, string_agg(c.slug, ', ') AS collectives
 FROM "Transactions" t
-LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
+LEFT JOIN "Collectives" backer ON backer.id = t."FromCollectiveId"
+LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
 WHERE t."createdAt" > '2017-12-01'
   AND t."createdAt" < '2018-01-01'
   AND t.type='CREDIT'
