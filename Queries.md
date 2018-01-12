@@ -167,6 +167,22 @@ WHERE t."createdAt" > '2017-12-01'
  ORDER BY "totalAmount" DESC
 ```
 
+### Top new collectives of a month
+
+```sql
+SELECT sum(amount) / 100 as "totalAmount", max(t.currency) as currency, max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description
+FROM "Transactions" t
+LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
+WHERE t."createdAt" > '2017-12-01'
+  AND c."createdAt" > '2017-12-01'
+  AND t."createdAt" < '2018-01-01'
+  AND c."createdAt" < '2018-01-01'
+  AND t.type='CREDIT'
+  AND t."platformFeeInHostCurrency" > 0
+ GROUP BY t."CollectiveId"
+ ORDER BY "totalAmount" DESC
+```
+
 ### Top backers of a month
 
 ```sql
