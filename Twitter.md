@@ -1,3 +1,5 @@
+**--This flow is broken ATM and we won't fix it in the short term. We would love to but have no bandwidth :(-- **
+
 With the merge of [this PR](https://github.com/OpenCollective/opencollective-api/pull/450), two types of tweets can be sent on behalf of a collective:
 - thank a backer/sponsor after they donate, if their Twitter account is known
 - thank all backers/sponsors on the first day of each month (mentioning those whose Twitter is known)
