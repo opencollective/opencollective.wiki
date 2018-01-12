@@ -49,22 +49,66 @@ where "deletedAt" is null and "FromCollectiveId" != "HostCollectiveId" and type 
 For all the collectives created in a given month, how many of them are still active after 3 months?
 
 ```sql
-with "groupsCreated" as (
-SELECT g."createdAt" as "createdAt", g.slug, min(t."createdAt") as "firstTransaction", max(t."createdAt") as "latestTransaction", EXTRACT(day from (min(t."createdAt") - g."createdAt")) as "daysToFirstTransaction",
+WITH "collectivesCreated" as (
+	SELECT 
+		c."createdAt" as "createdAt", 
+		c.slug, 
+		min(t."createdAt") as "firstTransaction", 
+		max(t."createdAt") as "latestTransaction", 
+		EXTRACT(day from (min(t."createdAt") - c."createdAt")) as "daysToFirstTransaction",
+		EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 7 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 7 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active7",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 14 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 14 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active14",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 30 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 30 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active30",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 60 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 60 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active60",
 
-EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active90"
 
-CASE 
-    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
-    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
-    WHEN min(t."createdAt") IS NULL THEN 0
-END as "active"
+	FROM "Collectives" c 
+	LEFT JOIN "Transactions" t ON c.id=t."CollectiveId"
+	WHERE c.type ilike 'collective'
+	GROUP BY c.id)
+	
+SELECT 
+	to_char("createdAt", 'YYYY-mm') as "month", 
+	count(*) as "totalCollectivesCreated", 
+	SUM(active7) as "active7days",
+	SUM(active14) as "active14days",
+	SUM(active30) as "active30days",
+	SUM(active60) as "active60days",
+	SUM(active90) as "active90days",
+	ROUND((SUM(active7)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent7days",
+	ROUND((SUM(active14)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent14days",
+	ROUND((SUM(active30)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent30days",
+	ROUND((SUM(active60)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent60days",
+	ROUND((SUM(active90)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent90days"
 
-FROM "Groups" g LEFT JOIN "Transactions" t ON g.id=t."GroupId"
-GROUP BY g.id
-)
-SELECT DATE_TRUNC('month', "createdAt") as month, count(*) as "totalCollectivesCreated", SUM(active) as "totalActiveAfter90days",  (SUM(active)*100/count(*)) AS "percentage"
-FROM "groupsCreated" GROUP BY month ORDER BY month DESC
+FROM "collectivesCreated" 
+GROUP BY month ORDER BY month NULLS FIRST
 ```
 
 ### Monthly subscriptions active after 3 months, per monthly cohort
