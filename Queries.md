@@ -183,6 +183,19 @@ WHERE t."createdAt" > '2017-12-01'
  ORDER BY "totalAmount" DESC
 ```
 
+### Top collectives by number of new backers
+
+```sql
+SELECT max(c.slug) as collective, max(c."createdAt") as "createdAt", count(*) as "totalNewBackers", max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description
+FROM "Members" m
+LEFT JOIN "Collectives" c ON m."CollectiveId" = c.id
+WHERE m."createdAt" > '2017-12-01'
+  AND m."createdAt" < '2018-01-01'
+  AND m.role='BACKER'
+GROUP BY "CollectiveId"
+ORDER BY "totalNewBackers" DESC
+```
+
 ### Top backers of a month
 
 ```sql
