@@ -44,7 +44,7 @@ from "Transactions" t
 where "deletedAt" is null and "FromCollectiveId" != "HostCollectiveId" and type ilike 'credit' and "createdAt" < '2017-11-01 00:00:00.00-00'
 ```
 
-### Collectives active after 3 months, per monthly cohort
+### Collectives active (any txn) after 3 months, per monthly cohort
 
 For all the collectives created in a given month, how many of them are still active after 3 months?
 
@@ -109,6 +109,73 @@ SELECT
 
 FROM "collectivesCreated" 
 GROUP BY month ORDER BY month NULLS FIRST
+```
+### Collectives active (expenses-only) after 3 months, per monthly cohort
+
+For all the collectives created in a given month, how many of them are still active after 3 months?
+
+```sql
+WITH "collectivesCreated" as (
+	SELECT 
+		c."createdAt" as "createdAt", 
+		c.slug, 
+		min(t."createdAt") as "firstTransaction", 
+		max(t."createdAt") as "latestTransaction", 
+		EXTRACT(day from (min(t."createdAt") - c."createdAt")) as "daysToFirstTransaction",
+		EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) as "activeDays",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 7 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 7 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active7",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 14 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 14 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active14",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 30 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 30 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active30",
+		
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 60 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 60 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active60",
+
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active90"
+
+	FROM "Collectives" c 
+	LEFT JOIN "Transactions" t ON (c.id=t."CollectiveId" and t."ExpenseId" is not null)
+	WHERE c.type ilike 'collective'
+	GROUP BY c.id)
+	
+SELECT 
+	to_char("createdAt", 'YYYY-mm') as "month", 
+	count(*) as "totalCollectivesCreated", 
+	SUM(active7) as "active7days",
+	SUM(active14) as "active14days",
+	SUM(active30) as "active30days",
+	SUM(active60) as "active60days",
+	SUM(active90) as "active90days",
+	ROUND((SUM(active7)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent7days",
+	ROUND((SUM(active14)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent14days",
+	ROUND((SUM(active30)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent30days",
+	ROUND((SUM(active60)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent60days",
+	ROUND((SUM(active90)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent90days"
+
+FROM "collectivesCreated" 
+GROUP BY month ORDER BY month NULLS FIRST
+
 ```
 
 ### Monthly subscriptions active after 3 months, per monthly cohort
