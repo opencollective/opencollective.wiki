@@ -47,5 +47,6 @@ To get help generating an integration like [this](https://github.com/mochajs/moc
 
 8. Answer questions asked by the script - usually defaults are good to go with. Verify that the slug of project is same as the one in the database (script guesses at it and is usually right).
 
+9. Script attempts to do several integrations across README.md, CONTRIBUTORS.md and ISSUE_TEMPLATE.md. Most important ones are the two integrations on README.md: backers and sponsor badges at the top and adding backer/sponsor section near the bottom.
 
 Any issues? Visit #engineering on [slack.opencollective.com](https://slack.opencollective.com)
