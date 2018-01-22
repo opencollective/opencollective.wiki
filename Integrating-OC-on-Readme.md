@@ -24,7 +24,7 @@ To get help generating an integration like [this](https://github.com/mochajs/moc
     $ npm run build`
     ```
 
-5. Get a personal token from [GitHub's token page](https://github.com/settings/tokens).
+5. Get a personal token from [GitHub's token page](https://github.com/settings/tokens). Check all the `repo` related permissions.
 
 6. Create a file in your home directory (on Mac OS X or Linux) called `.opencollective.json` and add token in it: 
 
