@@ -18,23 +18,23 @@ By becoming a host, you are enabling groups and communities to collect and disbu
 
 ## Who are hosts?
 
-* HQ/umbrella organizations with  Collectives for each of their chapters
+* HQ/umbrella organizations with Collectives for each of their chapters (e.g. [Women Who Code](https://opencollective.com/wwcode))
 * Organizations that support an ecosystem by hosting Collectives in a specific area/vertical/topic
 * Charitable organizations who host Collectives with charitable purposes that align with their mission
-* Organizations that host different Collectives in a certain city or country 
-* Bitcoin/Ether wallets who convert donations into cryptocurrency and store it in a Collective’s wallet
+* Organizations that host different Collectives in a certain city or country (e.g. [BrusselsTogether](https://opencollective.com/brusselstogether))
+* Bitcoin/Ether wallets who convert donations into fiat money and store it in a Collective’s wallet
 
 ## Things to consider when becoming a host 
 
 * Have you looked into the tax implications in your country/city of being a fiscal sponsor?
 * Have you thought about a system for onboarding new Collectives?
 * Do you have a Stripe and PayPal account set up (and a bank account to connect them to)?
-* Do you have a common email address (ops@ finance@ info@) for your host user, so you can have more than one person log in? Remember, only the host can pay for an invoice or reimburse an expense, so you don't want a bottleneck!
+* Only the host has access to the underlying bank account and can therefore pay the expenses that have been approved by the administrators of the hosted collectives.
 
 ## What are the legal liabilities?
-As a host, you are responsible for the financial activity flowing through your accounts. For example, you need to make sure that your Collectives are not doing money laundering or other nefarious activities. So you don't want to open the door to just anyone to create a Collective in your host. You'll want to think about some policies for determining whether a Collective is a good fit. 
+As a host, you are responsible for the financial activity flowing through your bank account. For example, you need to make sure that your Collectives are not doing money laundering or other nefarious activities. So you don't want to open the door to just anyone to create a Collective on your host. You'll want to think about some policies for determining whether a Collective is a good fit. 
 
-We give you tools to manage the activity going on in your host - you have to approve the creation of all new Collectives, and you will review/approve all their expenses. The Open Collective interface makes this fast and easy.
+We give you tools to manage the activity going on on your host - you have to approve the creation of all new Collectives, and you will review/approve all their expenses. The Open Collective interface makes this fast and easy.
 
 ## Requirements
 
@@ -42,7 +42,7 @@ To be host, you need to have a legal entity and a bank account. You could also d
 
 ## Set Up Your Host
 
-* If you haven't an Open Collective Account yet, go to https://opencollective.com/signin to create one
+* If you don't have an Open Collective Account yet, go to https://opencollective.com/signin to create one
 
 * Create an organization (https://opencollective.com/organizations/new) to represent the legal entity that will be the host
 
