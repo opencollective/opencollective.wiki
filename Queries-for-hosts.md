@@ -68,6 +68,15 @@ AND t."createdAt" >= '2016-01-01'AND t."createdAt" <= '2017-01-01'
 GROUP BY t.currency
 ```
 
+## Get the breakdown of host fees per collective
+
+```sql
+SELECT MAX(c.slug) as collective, SUM("hostFeeInHostCurrency") as "totalHostFeesInCents"
+FROM "Transactions" t LEFT JOIN "Collectives" c ON c.id=t."CollectiveId"
+WHERE t.type='CREDIT' AND c."slug" = "wwcode" AND t."createdAt" < '2018-01-01'
+GROUP BY c.slug ORDER by "totalHostFeesInCents" DESC
+```
+
 ## US taxes: 1099
 Get all people to whom a host paid more than $600 in a given year in given categories.
 And get all the expenses from those people.
