@@ -73,7 +73,7 @@ GROUP BY t.currency
 ```sql
 SELECT MAX(c.slug) as collective, SUM("hostFeeInHostCurrency") as "totalHostFeesInCents"
 FROM "Transactions" t LEFT JOIN "Collectives" c ON c.id=t."CollectiveId"
-WHERE t.type='CREDIT' AND c."slug" = "wwcode" AND t."createdAt" < '2018-01-01'
+WHERE t.type='CREDIT' AND c."HostCollectiveId" = 9802 AND t."createdAt" < '2018-01-01'
 GROUP BY c.slug ORDER by "totalHostFeesInCents" DESC
 ```
 
