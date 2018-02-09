@@ -89,7 +89,7 @@ WITH "collectivesCreated" as (
 		END as "active90"
 
 	FROM "Collectives" c 
-	LEFT JOIN "Transactions" t ON c.id=t."CollectiveId"
+	LEFT JOIN "Transactions" t ON (c.id=t."CollectiveId" and t."createdAt" < '2018-02-01')
 	WHERE c.type ilike 'collective'
 	GROUP BY c.id)
 	
@@ -155,7 +155,7 @@ WITH "collectivesCreated" as (
 		END as "active90"
 
 	FROM "Collectives" c 
-	LEFT JOIN "Transactions" t ON (c.id=t."CollectiveId" and t."ExpenseId" is not null)
+	LEFT JOIN "Transactions" t ON (c.id=t."CollectiveId" and t."ExpenseId" is not null and t."createdAt" < '2018-02-01')
 	WHERE c.type ilike 'collective'
 	GROUP BY c.id)
 	
@@ -202,7 +202,7 @@ WITH "activeSubscriptions" as (
 	
 	FROM "Transactions" t 
 	
-	LEFT JOIN "Orders" d ON d.id=t."OrderId" 
+	LEFT JOIN "Orders" d ON (d.id=t."OrderId" and t."createdAt" < '2018-02-01') 
 	LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
 	
 	WHERE s.interval = 'month'
