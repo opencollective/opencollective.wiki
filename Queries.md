@@ -86,8 +86,20 @@ WITH "collectivesCreated" as (
     		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 90 THEN 1
     		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 90 THEN 0
     		WHEN min(t."createdAt") IS NULL THEN 0
-		END as "active90"
+		END as "active90",
 
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 180 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 180 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active180",
+
+		CASE 
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 365 THEN 1
+    		WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 365 THEN 0
+    		WHEN min(t."createdAt") IS NULL THEN 0
+		END as "active365"
+		
 	FROM "Collectives" c 
 	LEFT JOIN "Transactions" t ON (c.id=t."CollectiveId" and t."createdAt" < '2018-02-01')
 	WHERE c.type ilike 'collective'
@@ -101,11 +113,15 @@ SELECT
 	SUM(active30) as "active30days",
 	SUM(active60) as "active60days",
 	SUM(active90) as "active90days",
+	SUM(active180) as "active180days",
+	SUM(active365) as "active365days",
 	ROUND((SUM(active7)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent7days",
 	ROUND((SUM(active14)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent14days",
 	ROUND((SUM(active30)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent30days",
 	ROUND((SUM(active60)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent60days",
-	ROUND((SUM(active90)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent90days"
+	ROUND((SUM(active90)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent90days",
+	ROUND((SUM(active180)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent180days",
+	ROUND((SUM(active365)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent365days"
 
 FROM "collectivesCreated" 
 GROUP BY month ORDER BY month NULLS FIRST
