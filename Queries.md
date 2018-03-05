@@ -247,14 +247,13 @@ SELECT
 	
 	/* 60-day subscription calcs */
 	SUM(active60) as "totalActiveAfter60days",  
-	SUM(active60 * "isUser") as "totalByUsersActiveAfter60days",
-	SUM(active60 * "isOrg") as "totalByOrgsActiveAfter60days",
+	SUM(active60 * "isUser") as "totalActiveByUsersAfter60days",
+	SUM(active60 * "isOrg") as "totalActiveByOrgsAfter60days",
 	
 	/* 90-day subscription calcs */
 	SUM(active90) as "totalActiveAfter90days",
-	SUM(active90 * "isUser") as "totalByUsersActiveAfter90days",
-	SUM(active90 * "isOrg") as "totalByOrgsActiveAfter90days"
-	
+	SUM(active90 * "isUser") as "totalActiveByUsersAfter90days",
+	SUM(active90 * "isOrg") as "totalActiveByOrgsAfter90days"	
 FROM "activeSubscriptions" GROUP BY month ORDER BY month
 
 ```
