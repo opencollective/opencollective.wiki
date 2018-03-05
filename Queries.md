@@ -199,6 +199,8 @@ GROUP BY month ORDER BY month NULLS FIRST
 For all the monthly subscriptions that started in a given month, how many are still active after 3 months?
 
 ```sql
+
+
 WITH "activeSubscriptions" as (
 	SELECT 
 		s."createdAt" as "createdAt", 
@@ -214,12 +216,23 @@ WITH "activeSubscriptions" as (
 		CASE 
 		    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) >= 60 THEN 1
 		    WHEN EXTRACT(day from (max(t."createdAt") - min(t."createdAt"))) < 60 THEN 0
-		END as "active60"
+		END as "active60",
+		
+		CASE
+			WHEN (max(fc.type) ilike 'user') THEN 1
+			ELSE 0
+		END as "isUser",
+		
+		CASE
+			WHEN (max(fc.type) ilike 'organization') THEN 1
+			ELSE 0
+		END as "isOrg"
 	
 	FROM "Transactions" t 
 	
-	LEFT JOIN "Orders" d ON (d.id=t."OrderId" and t."createdAt" < '2018-02-01') 
+	LEFT JOIN "Orders" d ON (d.id=t."OrderId" and t."createdAt" < '2018-03-01') 
 	LEFT JOIN "Subscriptions" s ON s.id=d."SubscriptionId" 
+	LEFT JOIN "Collectives" fc on fc.id = d."FromCollectiveId"
 	
 	WHERE s.interval = 'month'
 	GROUP BY s.id
@@ -227,11 +240,21 @@ WITH "activeSubscriptions" as (
 
 SELECT 
 	to_char("createdAt", 'YYYY-mm') as "month", 
-	count(*) as "totalSubscriptionsCreated", 
+	/* total subscription counts */
+	count(*) as "totalSubscriptionsCreated",
+	SUM("isUser") as "totalSubscriptionsCreatedByUsers",
+	SUM("isOrg") as "totalSubscriptionsCreatedByOrgs",
+	
+	/* 60-day subscription calcs */
 	SUM(active60) as "totalActiveAfter60days",  
-	SUM(active90) as "totalActiveAfter90days",  
-	ROUND((SUM(active60)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent60days",
-	ROUND((SUM(active90)::FLOAT::numeric/count(*)::FLOAT::numeric),3) AS "percent90days"
+	SUM(active60 * "isUser") as "totalByUsersActiveAfter60days",
+	SUM(active60 * "isOrg") as "totalByOrgsActiveAfter60days",
+	
+	/* 90-day subscription calcs */
+	SUM(active90) as "totalActiveAfter90days",
+	SUM(active90 * "isUser") as "totalByUsersActiveAfter90days",
+	SUM(active90 * "isOrg") as "totalByOrgsActiveAfter90days"
+	
 FROM "activeSubscriptions" GROUP BY month ORDER BY month
 
 ```
