@@ -402,8 +402,8 @@ with conversions as (select
 
     CASE
         WHEN 
-        	t.amount > 0 AND t."OrderId" IS NOT NULL AND
-        	(t."platformFeeInHostCurrency" = 0 OR t."platformFeeInHostCurrency" IS NULL) 
+            t.amount > 0 AND t."OrderId" IS NOT NULL AND
+            (t."platformFeeInHostCurrency" = 0 OR t."platformFeeInHostCurrency" IS NULL) 
         THEN 1
         ELSE 0
     END AS addedFunds,
@@ -419,58 +419,58 @@ with conversions as (select
 
     CASE 
         WHEN 
-        	t.amount > 0 AND
-        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
-        	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%'
+            t.amount > 0 AND
+            (t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
+            d."SubscriptionId" is NOT NULL AND s."interval" like 'month%'
         THEN 1
         ELSE 0
     END AS recurringMonthlyTotal,
 
     CASE 
         WHEN 
-        	t.amount > 0 AND t."OrderId" IS NOT NULL AND
-        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
-        	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
-        	date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
+            t.amount > 0 AND t."OrderId" IS NOT NULL AND
+            (t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
+            d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
+            date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
         THEN 1
         ELSE 0
     END AS recurringMonthlyNew,
 
     CASE 
         WHEN 
-        	t.amount > 0 AND 
-        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
-        	d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
-        	date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt")
+            t.amount > 0 AND 
+            (t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
+            d."SubscriptionId" is NOT NULL AND s."interval" like 'month%' AND 
+            date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt")
         THEN 1
         ELSE 0
     END AS recurringMonthlyOld,
 
     CASE 
         WHEN 
-        	t.amount > 0 AND 
-        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
-        	d."SubscriptionId" is NOT NULL AND s."interval" like 'year%'
+            t.amount > 0 AND 
+            (t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
+            d."SubscriptionId" is NOT NULL AND s."interval" like 'year%'
         THEN 1
         ELSE 0
     END AS recurringAnnuallyTotal,
 
     CASE 
         WHEN 
-        	t.amount > 0 AND 
-        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
-        	d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' AND 
-        	date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
+            t.amount > 0 AND 
+            (t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
+            d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' AND 
+            date_trunc('month', t."createdAt") = date_trunc('month', s."activatedAt")
         THEN 1
         ELSE 0
     END AS recurringAnnuallyNew,
 
     CASE 
         WHEN 
-        	t.amount > 0 AND 
-        	(t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
-        	d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' AND 
-        	date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt")
+            t.amount > 0 AND 
+            (t."platformFeeInHostCurrency" IS NOT NULL AND t."platformFeeInHostCurrency" != 0) AND 
+            d."SubscriptionId" is NOT NULL AND s."interval" like 'year%' AND 
+            date_trunc('month', t."createdAt") > date_trunc('month', s."activatedAt")
         THEN 1
         ELSE 0
     END AS recurringAnnuallyOld,
@@ -484,33 +484,50 @@ with conversions as (select
 
     CASE
         WHEN 
-        	t.amount < 0 AND t."ExpenseId" IS NOT NULL
+            t.amount < 0 AND t."ExpenseId" IS NOT NULL
         THEN 1
         ELSE 0
     END AS totalExpensesRecorded,
 
     CASE
         WHEN 
-        	t.amount < 0 AND t."ExpenseId" IS NOT NULL AND
-        	t."PaymentMethodId" IS NULL 
+            t.amount < 0 AND t."ExpenseId" IS NOT NULL AND
+            t."PaymentMethodId" IS NULL 
         THEN 1
         ELSE 0
     END AS manualExpenses,
 
     CASE
         WHEN 
-        	t.amount < 0 AND t."ExpenseId" IS NOT NULL AND 
-        	t."PaymentMethodId" IS NOT NULL 
+            t.amount < 0 AND t."ExpenseId" IS NOT NULL AND 
+            t."PaymentMethodId" IS NOT NULL 
         THEN 1
         ELSE 0
-    END AS paypalExpenses
+    END AS paypalExpenses,
+    
+    /*
+    Generate user categories
+    - backer
+    - sponsor (org)    
+    */
+    
+    CASE 
+        WHEN (fc.type ilike 'user') THEN 1
+        ELSE 0
+    END as "isUser",
+    
+    CASE
+        WHEN (fc.type ilike 'organization') THEN 1
+        ELSE 0
+    END as "isOrg"
 
     FROM "Transactions" t
     LEFT JOIN "Orders" d on t."OrderId" = d.id
     LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
+    LEFT JOIN "Collectives" fc on t."FromCollectiveId" = fc.id 
     WHERE 
         t."deletedAt" IS NULL AND 
-        t."createdAt" BETWEEN '2016/01/01' AND '2019/01/01' AND 
+        t."createdAt" BETWEEN '2016/01/01' AND '2020/01/01' AND 
         d."deletedAt" IS NULL AND
         s."deletedAt" IS NULL)
 
@@ -521,25 +538,58 @@ SELECT
 
     /* donations */
     (SUM("amountInUSD" * recurringMonthlyTotal + 
-    	"amountInUSD" * recurringAnnuallyTotal + 
-    	"amountInUSD" * oneTimeDonations + 
-    	"amountInUSD" * addedFunds)/100)::DECIMAL(10,0)::money 
-    	AS "totalMoneyBroughtIntoPlatformInUSD", 
+        "amountInUSD" * recurringAnnuallyTotal + 
+        "amountInUSD" * oneTimeDonations + 
+        "amountInUSD" * addedFunds)/100)::DECIMAL(10,0)::money 
+        AS "totalMoneyBroughtIntoPlatformInUSD", 
     
     (SUM("amountInUSD" * recurringMonthlyTotal + 
-    	"amountInUSD" * recurringAnnuallyTotal + 
-    	"amountInUSD" * oneTimeDonations)/100)::DECIMAL(10,0)::money 
-    	AS "totalDonationsMadeOnPlatformInUSD",
-    	
+        "amountInUSD" * recurringAnnuallyTotal + 
+        "amountInUSD" * oneTimeDonations)/100)::DECIMAL(10,0)::money 
+        AS "totalDonationsMadeOnPlatformInUSD",
+        
     (SUM("platformFeeInUSD")/100)::DECIMAL(10,0)::money AS "OCFeeInUSD",
     
-    (SUM("amountInUSD" * recurringMonthlyTotal)/100)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsInUSD",
-    (SUM("amountInUSD" * recurringMonthlyOld)/100)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsInUSD",
-    (SUM("amountInUSD" * recurringMonthlyNew)/100)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsInUSD",
-    (SUM("amountInUSD" * recurringAnnuallyTotal)/100)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
-    (SUM("amountInUSD" * recurringAnnuallyOld)/100)::DECIMAL(10,0)::money AS "recurringAnnuallyOldDonationsInUSD",
-    (SUM("amountInUSD" * recurringAnnuallyNew)/100)::DECIMAL(10,0)::money AS "recurringAnnuallyNewDonationsInUSD",
+    /* monthly donations */
+    
+      /* total donations */
+      (SUM("amountInUSD" * recurringMonthlyTotal)/100)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsInUSD",
+      (SUM("amountInUSD" * recurringMonthlyTotal * "isUser")/100)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsFromUsersInUSD",
+      (SUM("amountInUSD" * recurringMonthlyTotal * "isOrg")/100)::DECIMAL(10,0)::money AS "recurringMonthlyTotalDonationsFromOrgsInUSD",
+      
+      /* old donations */
+      (SUM("amountInUSD" * recurringMonthlyOld)/100)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsInUSD",
+      (SUM("amountInUSD" * recurringMonthlyOld * "isUser")/100)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsFromUsersInUSD",
+      (SUM("amountInUSD" * recurringMonthlyOld * "isOrg")/100)::DECIMAL(10,0)::money AS "recurringMonthlyOldDonationsFromOrgsInUSD",
+      
+      /* new donations */
+      (SUM("amountInUSD" * recurringMonthlyNew)/100)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsInUSD",
+      (SUM("amountInUSD" * recurringMonthlyNew * "isUser")/100)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsFromUsersInUSD",
+      (SUM("amountInUSD" * recurringMonthlyNew * "isOrg")/100)::DECIMAL(10,0)::money AS "recurringMonthlyNewDonationsFromOrgsInUSD",
+    
+    /* annual donations */
+    
+      /* total donations */
+      (SUM("amountInUSD" * recurringAnnuallyTotal)/100)::DECIMAL(10,0)::money AS "recurringAnnualDonationsInUSD",
+      (SUM("amountInUSD" * recurringAnnuallyTotal * "isUser")/100)::DECIMAL(10,0)::money AS "recurringAnnuallyTotalDonationsFromUsersInUSD",
+      (SUM("amountInUSD" * recurringAnnuallyTotal * "isOrg")/100)::DECIMAL(10,0)::money AS "recurringAnnuallyTotalDonationsFromOrgsInUSD",
+      
+      /* old donations */
+      (SUM("amountInUSD" * recurringAnnuallyOld)/100)::DECIMAL(10,0)::money AS "recurringAnnuallyOldDonationsInUSD",
+      (SUM("amountInUSD" * recurringAnnuallyOld * "isUser")/100)::DECIMAL(10,0)::money AS "recurringAnnuallyOldDonationsFromUsersInUSD",
+      (SUM("amountInUSD" * recurringAnnuallyOld * "isOrg")/100)::DECIMAL(10,0)::money AS "recurringAnnuallyOldDonationsFromOrgsInUSD",
+      
+      /* new donations */
+      (SUM("amountInUSD" * recurringAnnuallyNew)/100)::DECIMAL(10,0)::money AS "recurringAnnuallyNewDonationsInUSD",
+      (SUM("amountInUSD" * recurringAnnuallyNew * "isUser")/100)::DECIMAL(10,0)::money AS "recurringAnnuallyNewDonationsFromUsersInUSD",
+      (SUM("amountInUSD" * recurringAnnuallyNew * "isOrg")/100)::DECIMAL(10,0)::money AS "recurringAnnuallyNewDonationsFromOrgsInUSD",
+
+    /* one-time donations */
     (SUM("amountInUSD" * oneTimeDonations)/100)::DECIMAL(10,0)::money AS "oneTimeDonationsInUSD",
+    (SUM("amountInUSD" * oneTimeDonations * "isUser")/100)::DECIMAL(10,0)::money AS "oneTimeDonationsFromUsersInUSD",
+    (SUM("amountInUSD" * oneTimeDonations * "isOrg")/100)::DECIMAL(10,0)::money AS "oneTimeDonationsFromOrgsInUSD",
+    
+    /* added funds */
     (SUM("amountInUSD" * addedFunds)/100):: DECIMAL(10,0)::money AS "addedFundsInUSD",
 
     /* expenses */
@@ -553,8 +603,17 @@ SELECT
     SUM(recurringMonthlyTotal + recurringAnnuallyTotal + oneTimeDonations) AS "numDonationMadeOnPlatformEntries",
     
     SUM(recurringMonthlyTotal) as "numRecurringMonthlyTotalDonations",
+    SUM(recurringMonthlyTotal * "isUser") as "numRecurringMonthlyTotalDonationsFromUsers",
+    SUM(recurringMonthlyTotal * "isOrg") as "numRecurringMonthlyTotalDonationsFromOrgs",
+
     SUM(recurringMonthlyOld) as "numRecurringMonthlyOldDonations",
+    SUM(recurringMonthlyOld * "isUser") as "numRecurringMonthlyOldDonationsFromUsers",
+    SUM(recurringMonthlyOld * "isOrg") as "numRecurringMonthlyOldDonationsFromOrgs",
+    
     SUM(recurringMonthlyNew) as "numRecurringMonthlyNewDonations",
+    SUM(recurringMonthlyNew * "isUser") as "numRecurringMonthlyNewDonationsFromUsers",
+    SUM(recurringMonthlyNew * "isOrg") as "numRecurringMonthlyNewDonationsFromOrgs",
+    
     SUM(recurringAnnuallyTotal) as "numRecurringAnnualDonations",
     SUM(addedFunds) as "numAddedFunds",
     SUM(totalExpensesRecorded) as "numExpensesPaid"
