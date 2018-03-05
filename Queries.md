@@ -602,6 +602,7 @@ SELECT
     SUM(recurringMonthlyTotal + recurringAnnuallyTotal + oneTimeDonations + addedFunds) AS "numMoneyBroughtInEntries",
     SUM(recurringMonthlyTotal + recurringAnnuallyTotal + oneTimeDonations) AS "numDonationMadeOnPlatformEntries",
     
+    /* monthly */
     SUM(recurringMonthlyTotal) as "numRecurringMonthlyTotalDonations",
     SUM(recurringMonthlyTotal * "isUser") as "numRecurringMonthlyTotalDonationsFromUsers",
     SUM(recurringMonthlyTotal * "isOrg") as "numRecurringMonthlyTotalDonationsFromOrgs",
@@ -614,7 +615,24 @@ SELECT
     SUM(recurringMonthlyNew * "isUser") as "numRecurringMonthlyNewDonationsFromUsers",
     SUM(recurringMonthlyNew * "isOrg") as "numRecurringMonthlyNewDonationsFromOrgs",
     
+    /* annually */
     SUM(recurringAnnuallyTotal) as "numRecurringAnnualDonations",
+    SUM(recurringAnnuallyTotal * "isUser") as "numRecurringAnnuallyTotalDonationsFromUsers",
+    SUM(recurringAnnuallyTotal * "isOrg") as "numRecurringAnnuallyTotalDonationsFromOrgs",
+
+    SUM(recurringAnnuallyOld) as "numRecurringAnnuallyOldDonations",
+    SUM(recurringAnnuallyOld * "isUser") as "numRecurringAnnuallyOldDonationsFromUsers",
+    SUM(recurringAnnuallyOld * "isOrg") as "numRecurringAnnuallyOldDonationsFromOrgs",
+    
+    SUM(recurringAnnuallyNew) as "numRecurringAnnuallyNewDonations",
+    SUM(recurringAnnuallyNew * "isUser") as "numRecurringAnnuallyNewDonationsFromUsers",
+    SUM(recurringAnnuallyNew * "isOrg") as "numRecurringAnnuallyNewDonationsFromOrgs",
+
+	/* one-time */
+	SUM(oneTimeDonations) as "numOneTimeDonations",
+	SUM(oneTimeDonations * "isUser") as "numOneTimeDonationsFromUsers",
+	SUM(oneTimeDonations * "isOrg") as "numOneTimeDonationsFromOrgs",
+
     SUM(addedFunds) as "numAddedFunds",
     SUM(totalExpensesRecorded) as "numExpensesPaid"
 
