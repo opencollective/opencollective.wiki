@@ -548,7 +548,7 @@ with conversions as (select
     LEFT JOIN "Subscriptions" s on d."SubscriptionId" = s.id
     LEFT JOIN "Collectives" fc on t."FromCollectiveId" = fc.id 
     WHERE 
-        t."deletedAt" IS NULL AND 
+        t."deletedAt" IS NULL AND t."RefundTransactionId" IS NULL AND
         t."createdAt" BETWEEN '2016/01/01' AND '2020/01/01' AND 
         d."deletedAt" IS NULL AND
         s."deletedAt" IS NULL)
@@ -570,7 +570,7 @@ SELECT
         "amountInUSD" * oneTimeDonations)/100)::DECIMAL(10,0)::money 
         AS "totalDonationsMadeOnPlatformInUSD",
         
-    (SUM("platformFeeInUSD")/100)::DECIMAL(10,0)::money AS "OCFeeInUSD",
+    (SUM("platformFeeInUSD")/-100)::DECIMAL(10,0)::money AS "OCFeeInUSD",
     
     /* monthly donations */
     
