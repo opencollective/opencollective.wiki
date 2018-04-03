@@ -377,7 +377,7 @@ group by c.slug, "month"
 order by c.slug
 ```
 
-### Top 30 sponsors by month
+### All sponsors (all months)
 
 ```sql
 select 
