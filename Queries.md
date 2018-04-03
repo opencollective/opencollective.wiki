@@ -281,10 +281,10 @@ Group by "month" order by "month"
 SELECT sum(amount) / 100 as "totalAmount", max(t.currency) as currency, max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description
 FROM "Transactions" t
 LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
-WHERE t."createdAt" > '2017-12-01'
-  AND t."createdAt" < '2018-01-01'
+WHERE t."createdAt" > '2018-03-01'
+  AND t."createdAt" < '2018-04-01'
   AND t.type='CREDIT'
-  AND t."platformFeeInHostCurrency" > 0
+  AND t."platformFeeInHostCurrency" < 0
  GROUP BY t."CollectiveId"
  ORDER BY "totalAmount" DESC
 ```
@@ -295,12 +295,12 @@ WHERE t."createdAt" > '2017-12-01'
 SELECT sum(amount) / 100 as "totalAmount", max(t.currency) as currency, max(c.slug) as collective, max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description
 FROM "Transactions" t
 LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
-WHERE t."createdAt" > '2017-12-01'
-  AND c."createdAt" > '2017-12-01'
-  AND t."createdAt" < '2018-01-01'
-  AND c."createdAt" < '2018-01-01'
+WHERE t."createdAt" > '2018-03-01'
+  AND c."createdAt" > '2018-03-01'
+  AND t."createdAt" < '2018-04-01'
+  AND c."createdAt" < '2018-04-01'
   AND t.type='CREDIT'
-  AND t."platformFeeInHostCurrency" > 0
+  AND t."platformFeeInHostCurrency" < 0
  GROUP BY t."CollectiveId"
  ORDER BY "totalAmount" DESC
 ```
@@ -311,8 +311,8 @@ WHERE t."createdAt" > '2017-12-01'
 SELECT max(c.slug) as collective, max(c."createdAt") as "createdAt", count(*) as "totalNewBackers", max(c.website) as website, max(c."twitterHandle") as twitter, max(c.description) as description
 FROM "Members" m
 LEFT JOIN "Collectives" c ON m."CollectiveId" = c.id
-WHERE m."createdAt" > '2017-12-01'
-  AND m."createdAt" < '2018-01-01'
+WHERE m."createdAt" > '2018-03-01'
+  AND m."createdAt" < '2018-04-01'
   AND m.role='BACKER'
 GROUP BY "CollectiveId"
 ORDER BY "totalNewBackers" DESC
@@ -325,10 +325,10 @@ SELECT sum(amount) / 100 as "totalAmount", max(t.currency) as currency, max(back
 FROM "Transactions" t
 LEFT JOIN "Collectives" backer ON backer.id = t."FromCollectiveId"
 LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
-WHERE t."createdAt" > '2017-12-01'
-  AND t."createdAt" < '2018-01-01'
+WHERE t."createdAt" > '2018-03-01'
+  AND t."createdAt" < '2018-04-01'
   AND t.type='CREDIT'
-  AND t."platformFeeInHostCurrency" > 0
+  AND t."platformFeeInHostCurrency" < 0
  GROUP BY t."FromCollectiveId"
  ORDER BY "totalAmount" DESC
 ```
