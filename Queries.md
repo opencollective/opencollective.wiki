@@ -258,6 +258,23 @@ FROM "activeSubscriptions" GROUP BY month ORDER BY month
 
 ```
 
+### Measure activated and deactivated Subs per month
+```sql
+with subs as (select s.id, s."activatedAt", s."deactivatedAt" from "Orders" o
+
+left join "Subscriptions" s on s.id = o."SubscriptionId"
+
+where o."processedAt" is not null and o."SubscriptionId" is not null and o."deletedAt" is null and s."deletedAt" is null and s."activatedAt" is not null)
+
+select 
+	to_char("activatedAt", 'YYYY-mm') as "month", /* change to "deactivatedAt" to get deactivated count */
+	count(*) as "subsCount"
+	
+from subs
+
+Group by "month" order by "month"
+```
+
 ### Top collectives of a month
 
 ```sql
