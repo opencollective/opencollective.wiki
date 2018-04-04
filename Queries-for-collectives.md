@@ -69,10 +69,21 @@ Note: this export includes private data (user.email, expense.attachment)
 
 ```sql
 SELECT 
-  e."incurredAt", status, amount, currency, category, title, notes, attachment,
-  u."firstName", u."lastName", u.email, u.description 
-FROM "Expenses" e LEFT JOIN "Users" u on e."UserId" = u.id
-WHERE e."GroupId" = 302
+  e."incurredAt", 
+  e.status, 
+  e.amount, 
+  e.currency, 
+  e.category, 
+  e.description, 
+  e."privateMessage", 
+  e.attachment,
+  u."firstName", 
+  u."lastName", 
+  u.email
+FROM "Expenses" e 
+LEFT JOIN "Users" u on e."UserId" = u.id
+WHERE e."CollectiveId" = 302
+
 ```
 
 ## Get the list of RSVPs for an event
