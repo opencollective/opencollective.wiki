@@ -95,3 +95,16 @@ WHERE ug.role = 'MEMBER' OR ug.role = 'HOST'
 ORDER BY g.id
 
 ```
+
+### Count of how many orders have updated paymentMethod after a failed charge
+
+```sql
+with subs as 
+(select distinct(id) as id, max("chargeRetryCount") as "chargeRetryCount" from "SubscriptionHistories" sh where "deletedAt" is null and "chargeRetryCount" > 0 group by id)
+
+select oh.id, max("FromCollectiveId") as "FromCollectiveId", max("SubscriptionId"), max("chargeRetryCount") as "subId" 
+from "OrderHistories" oh 
+left join subs s on oh."SubscriptionId" = s.id
+where "chargeRetryCount" > 0
+group by oh.id having count("PaymentMethodId") > 1  
+```
