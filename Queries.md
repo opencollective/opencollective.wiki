@@ -882,3 +882,8 @@ and d."isProcessed" = true
 
 order by currency;
 ```
+
+### Fetch email addresses for newsletter
+
+```SELECT email FROM "Users" where "deletedAt" is null and email is not null
+```
