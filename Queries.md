@@ -419,6 +419,21 @@ where
 group by c.slug, "month"
 order by c.slug
 ```
+### New collectives created
+```sql
+SELECT 
+	to_char(date_trunc('week', c."createdAt"), 'YYYY-mm-dd') as "month",
+	count(*) filter (where tags::text ilike '%open source%') as "newOpenSourceCollectives",
+	count(*) filter (where tags::text ilike '%tech meetup%') as "newTechMeetups",
+	count(*) filter (where ((tags::text not ilike '%open source%' AND tags::text not ilike '%tech meetup%') OR tags is null)) as "newOtherCollectives",
+	COUNT(*) as "totalNewCollectives"
+FROM "Collectives" c
+
+WHERE c.type ilike 'collective' and "createdAt" is not null and "createdAt" > '2016-01-01'
+
+GROUP BY "month" ORDER BY "month"
+```
+
 
 ## Revenue calcs
 
