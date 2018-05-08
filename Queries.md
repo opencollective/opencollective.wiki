@@ -384,7 +384,7 @@ inner join "Collectives" c on c.id = t."CollectiveId"
 where 
 	amount > 0 and 
 	"CollectiveId" != 1 and
-	t."platformFeeInHostCurrency" > 0 and
+	t."platformFeeInHostCurrency" < 0 and
 	t."deletedAt" IS NULL and
 	((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
 	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT'))
