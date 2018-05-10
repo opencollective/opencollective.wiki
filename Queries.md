@@ -329,6 +329,7 @@ WHERE t."createdAt" > '2018-03-01'
   AND t."createdAt" < '2018-04-01'
   AND t.type='CREDIT'
   AND t."platformFeeInHostCurrency" < 0
+  AND t."deletedAt" IS NULL
  GROUP BY t."FromCollectiveId"
  ORDER BY "totalAmount" DESC
 ```
