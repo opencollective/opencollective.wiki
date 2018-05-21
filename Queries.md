@@ -422,6 +422,13 @@ group by c.slug, "month"
 order by c.slug
 ```
 
+### New Sponsors 
+```sql
+SELECT slug, coalesce(sum(t.amount), 0)/100 as "amountDonated" from "Collectives" c inner join "Transactions" t on c.id = t."FromCollectiveId" 
+where c."createdAt" > '2018-03-01' and c.type = 'ORGANIZATION' group by c.slug having coalesce(sum(t.amount), 0) > 10000;
+```
+
+
 ### New collectives created
 ```sql
 SELECT 
