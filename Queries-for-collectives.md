@@ -25,8 +25,8 @@ SELECT
   (SUM(t.amount)/100)/count(t.*) as "avgDonation",
   MAX(g.currency) as "currency"
  
-FROM "Transactions" t LEFT JOIN "Groups" g ON t."GroupId" = g.id 
-WHERE type='DONATION' AND t."deletedAt" is NULL AND slug = 'preact' AND t."PaymentMethodId" IS NOT NULL
+FROM "Transactions" t LEFT JOIN "Collectives" g ON t."CollectiveId" = g.id 
+WHERE t.type='CREDIT' AND t."deletedAt" is NULL AND slug = 'webpack' AND t."PaymentMethodId" IS NOT NULL
 GROUP BY month
 ORDER BY month ASC
 ```
