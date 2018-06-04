@@ -321,7 +321,7 @@ ORDER BY "totalNewBackers" DESC
 ### Top backers of a month
 
 ```sql
-SELECT CONCAT('https://opencollective.com/', max(backer.slug)) as backer, sum(amount) / 100 as "amount", max(t.currency) as currency, string_agg(DISTINCT c.slug, ', ') AS "collectives supported", max(backer."twitterHandle") as twitter, max(backer.description) as description, max(backer.website) as website
+with res as (SELECT CONCAT('https://opencollective.com/', max(backer.slug)) as backer, sum(amount) / 100 as "amount", max(t.currency) as currency, string_agg(DISTINCT c.slug, ', ') AS "collectives supported", max(backer."twitterHandle") as twitter, max(backer.description) as description, max(backer.website) as website
 FROM "Transactions" t
 LEFT JOIN "Collectives" backer ON backer.id = t."FromCollectiveId"
 LEFT JOIN "Collectives" c ON c.id = t."CollectiveId"
@@ -331,7 +331,8 @@ WHERE t."createdAt" > '2018-05-01'
   AND t."platformFeeInHostCurrency" < 0
   AND t."deletedAt" IS NULL
  GROUP BY t."FromCollectiveId"
- ORDER BY "amount" DESC
+ ORDER BY "amount" DESC)
+ SELECT row_number() over(order by "amount" DESC) as "#", * from res
 ```
 
 ### Groups sorted most amount raised in a particular month
