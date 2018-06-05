@@ -11,5 +11,8 @@ with res as (
   GROUP BY "FromCollectiveId", "CollectiveId", "totalAmount", "minute"
   ORDER BY count DESC
 )
-SELECT fc.slug, * FROM res r LEFT JOIN "Collectives" fc ON fc.id=r."FromCollectiveId" WHERE count > 1 ORDER BY r.count DESC
+SELECT fc.slug, *
+FROM res r
+LEFT JOIN "Collectives" fc ON fc.id=r."FromCollectiveId"
+WHERE count > 1 ORDER BY r.count DESC
 ```
