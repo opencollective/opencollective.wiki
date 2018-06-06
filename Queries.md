@@ -335,67 +335,6 @@ WHERE t."createdAt" > '2018-05-01'
  SELECT row_number() over(order by "amount" DESC) as "#", * from res
 ```
 
-### Groups sorted most amount raised in a particular month
-
-```sql
-select 
-	max(g.currency) as currency,
-	sum(t.amount)/100 as "amount", 
-	g.slug
-
-from "Transactions" t
-inner join "Groups" g on g.id = t."GroupId"
-where 
-	t.type='DONATION' and 
-	t."createdAt" between '2017/04/01' and '2017/04/30' and /* change to set correct month */
-	t."PaymentMethodId" is not null 
-group by g.slug
-order by amount DESC
-limit 20
-```
-
-### Groups sorted with highest amount of expenses filed in a particular month
-
-```sql
-select 
-	max(g.currency) as currency,
-	sum(t.amount)/100 as "amount", 
-	g.slug
-
-from "Transactions" t
-inner join "Groups" g on g.id = t."GroupId"
-where 
-	t.type='EXPENSE' and 
-	t."createdAt" between '2017/04/1' and '2017/04/30' /* change to set month */
-group by g.slug
-order by amount
-limit 20
-```
-### Groups with total amounts raised per month
-
-```sql
-select 
-	to_char(t."createdAt", 'YYYY-mm') as "month",
-	sum(t.amount)/100 as amount,
-	max(t.currency) as currency,
-	c.slug as "collective"
-
-from "Transactions" t
-inner join "Collectives" c on c.id = t."CollectiveId"
-
-where 
-	amount > 0 and 
-	"CollectiveId" != 1 and
-	t."platformFeeInHostCurrency" < 0 and
-	t."deletedAt" IS NULL and
-	((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
-	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT'))
-
-
-group by c.slug, "month"
-order by c.slug
-```
-
 ### All sponsors (all months)
 ```sql
 select
@@ -431,6 +370,33 @@ and c.type = 'ORGANIZATION' AND t.type = 'CREDIT' group by c.slug
 having coalesce(sum(t.amount), 0) > 100;
 ```
 
+### Total contributions from new sponsors Vs. old sponsors
+
+```sql
+with old as (
+  SELECT count(c.id) as "count", SUM("amount") / 100 as "totalAmount", t.currency
+  FROM "Transactions" t
+  LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
+  WHERE
+    t."createdAt" >= '2018-05-01' AND t."createdAt" < '2018-06-01'
+    AND t.type='CREDIT' AND t."platformFeeInHostCurrency" < 0
+    AND c.type='ORGANIZATION' AND c."createdAt" < '2018-05-01' 
+  GROUP BY t.currency
+),
+new as (
+  SELECT count(c.id) as "count", SUM("amount") / 100 as "totalAmount", t.currency
+  FROM "Transactions" t
+  LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
+  WHERE
+    t."createdAt" >= '2018-05-01' AND t."createdAt" < '2018-06-01'
+    AND t.type='CREDIT' AND t."platformFeeInHostCurrency" < 0
+    AND c.type='ORGANIZATION' AND c."createdAt" >= '2018-05-01'
+  GROUP BY t.currency
+)
+
+SELECT old.currency, old.count as "# old orgs", old."totalAmount", new.count as "# new orgs", new."totalAmount", new."totalAmount" / (old."totalAmount"+new."totalAmount")::float as "% of new orgs"
+FROM old LEFT JOIN new ON old.currency = new.currency
+```
 
 ### New collectives created
 ```sql
