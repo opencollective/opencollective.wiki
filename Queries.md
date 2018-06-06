@@ -426,7 +426,7 @@ order by c.slug
 ### New Sponsors 
 ```sql
 SELECT slug, coalesce(sum(t.amount), 0)/100 as "amountDonated" from "Collectives" c inner join "Transactions" t on c.id = t."FromCollectiveId" 
-where c."createdAt" > '2018-04-30' and c."createdAt" < '2018-06-1' 
+where c."createdAt" >= '2018-05-1' and c."createdAt" < '2018-06-1' 
 and c.type = 'ORGANIZATION' AND t.type = 'CREDIT' group by c.slug 
 having coalesce(sum(t.amount), 0) > 100;
 ```
