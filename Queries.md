@@ -398,6 +398,31 @@ SELECT old.currency, old.count as "# old orgs", old."totalAmount", new.count as 
 FROM old LEFT JOIN new ON old.currency = new.currency
 ```
 
+### Total $ recieved per collective (all  months)
+
+```
+select 
+	to_char(t."createdAt", 'YYYY-mm') as "month",
+	sum(t.amount)/100 as amount,
+	max(t.currency) as currency,
+	c.slug as "collective"
+
+from "Transactions" t
+inner join "Collectives" c on c.id = t."CollectiveId"
+
+where 
+	amount > 0 and 
+	"CollectiveId" != 1 and
+	t."platformFeeInHostCurrency" < 0 and
+	t."deletedAt" IS NULL and
+	((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
+	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT'))
+
+
+group by c.slug, "month"
+order by c.slug
+```
+
 ### New collectives created
 ```sql
 SELECT 
