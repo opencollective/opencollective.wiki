@@ -17,25 +17,28 @@ Your Sponsor's responsibilities are:
 - Limiting their support requirements to the time slots specified.
 - Scheduling the time slots at least a week in advance. 
 
-## FAQ
+# FAQ
+
+## For Collectives
 
 ### How do I define the price?
 It depends on a lot of things but mainly on how critical is your open source project to the organization (which is arguably quite subjective). We recommend to start at $500/month with a yearly commitment ($6k up front) for access to two hours of support a month. As you grow, you can start increasing the price.
 
-## Why a yearly commitment?
+### Why a yearly commitment?
 It's easier for companies to budget services for the year. It also ensures that they contribute to the maintenance of the project.
 
-# For companies
+## For companies
 
 By subscribing to a support tier, you not only get private time for your team to discuss the open source project that you are depending on, but you are also helping the collective to maintain it. It's a great way to balance your interests with the interests of the community.
 
-## Do I get an invoice?
+### Do I get an invoice?
 Yes, you will receive an invoice emitted by the host of the collective (Open Source Collective 501c6).
 
-## Can I do a Purchase Order (PO)?
+### Can I do a Purchase Order (PO)?
 Yes, you can pay with a credit card or we can work with you to go through your Purchase Order process. Just reach out to us: host+c6@opencollective.org.
 
-## What if we never were provided with support?
+### What if we never were provided with support?
 Please reach out to us and we will work it out (host+c6@opencollective.org).
 
-## This is an idea we are trying out, the Open Source Collective does not commit to accepting support tiers for it's fiscal sponsored projects if this experiment doesn't work out.
+## This is a trial. 
+We are trying this idea out, the Open Source Collective does not commit to accepting support tiers for it's fiscal sponsored projects if this experiment doesn't work out.
