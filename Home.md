@@ -22,6 +22,7 @@ We will update this wiki with the latest documentation about how to use OpenColl
 - [Adding contributors to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-contributors-to-your-Collective)
 - [Adding tiers to your Collective](https://github.com/opencollective/opencollective/wiki/Adding-tiers-to-your-Collective)
 - [Show Backers and Sponsors (widget)](https://github.com/opencollective/opencollective/wiki/Show-Backers-and-Sponsors)
+- [Add a Support Tier](https://github.com/opencollective/opencollective/wiki/Add-a-support-tier)
 
 #### Managing Funds
 - [How to submit an expense](https://github.com/opencollective/opencollective/wiki/Submitting-Expenses)
