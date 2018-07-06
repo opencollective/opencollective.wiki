@@ -937,3 +937,17 @@ order by currency;
 ```
 SELECT email FROM "Users" where "deletedAt" is null and email is not null
 ```
+
+### Fetch email addresses of all admins of collectives on a given host
+
+```
+SELECT c.slug as collective, uc.slug as profile, m.role, u.email
+FROM "Members" m
+LEFT JOIN "Collectives" uc ON uc.id = m."MemberCollectiveId"
+LEFT JOIN "Collectives" c ON c.id = m."CollectiveId"
+LEFT JOIN "Users" u ON u."CollectiveId" = m."MemberCollectiveId"
+WHERE m.role='ADMIN' AND m."CollectiveId" IN (SELECT "CollectiveId" FROM "Members" WHERE role = 'HOST' AND "MemberCollectiveId"=11004)
+AND u.email IS NOT NULL
+AND c."isActive" IS TRUE
+AND c. "deletedAt" IS NULL
+```
