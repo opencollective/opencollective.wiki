@@ -85,3 +85,24 @@ AND e.category IN ('Office', 'Engineering', 'Other')
 AND u.username NOT IN ('xdamman', 'piamancini')
 ORDER BY u.id
 ```
+
+## Hosts and collectives with currency mismatch 
+
+```
+SELECT
+  count(*) as count, max(hc.slug) as "host", max(hc.id) as "HostCollectiveId",
+  max(hc.currency) as "host.currency",
+  max(c.slug) as "collective", max(c.currency) as "collective.currency",
+  max(t.currency) as "transaction.currency",
+  max(t."hostCurrency") as "transaction.hostCurrency",
+  upper(t.data -> 'balanceTransaction' ->> 'currency') as "stripe.currency",
+  min(t."createdAt") as "firstTransactionAt",
+  max(t."createdAt") as "lastTransactionAt"
+FROM "Transactions" t
+LEFT JOIN "Collectives" hc ON hc.id=t."HostCollectiveId"
+LEFT JOIN "Collectives" c ON c.id=t."CollectiveId"
+WHERE t."hostCurrency" != hc.currency
+  AND t."deletedAt" IS NULL
+GROUP BY t."HostCollectiveId", t."CollectiveId", "stripe.currency"
+ORDER BY count DESC
+```
