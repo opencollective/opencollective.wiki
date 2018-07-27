@@ -1,5 +1,3 @@
-# Becoming an Open Collective Host
-
 ## What is a host?
 The host is the organization or individual that acts as the fiscal sponsor of one or many Collectives. It receives the funds in the name of the Collective and reimburses the expenses that have been approved by its members.
 
@@ -20,8 +18,9 @@ By becoming a host, you are enabling groups and communities to collect and disbu
 
 ## Who are hosts?
 
+* [Open Collective Chapters](https://opencollective.com/chapters) are general purpose hosts that you can create in your own region. This is our way of developing Open Collective as a decentralized organization.
 * HQ/umbrella organizations with Collectives for each of their chapters (e.g. [Women Who Code](https://opencollective.com/wwcode))
-* Organizations that support an ecosystem by hosting Collectives in a specific area/vertical/topic
+* Organizations that support an ecosystem by hosting Collectives in a specific area/vertical/topic (e.g. [The Open Source Collective](https://opencollective.com/opensource))
 * Charitable organizations who host Collectives with charitable purposes that align with their mission
 * Organizations that host different Collectives in a certain city or country (e.g. [BrusselsTogether](https://opencollective.com/brusselstogether))
 * Bitcoin/Ether wallets who convert donations into fiat money and store it in a Collective’s wallet
