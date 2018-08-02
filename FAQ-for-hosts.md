@@ -14,7 +14,8 @@ Right now, we only support PayPal and "manual" as payout methods. Manual means t
 
 ### How to pay out expenses with PayPal?
 
-From your host dashboard (`https://opencollective.com/:host/dashboard`), you can connect your PayPal account  and authorize it to spend for up to $2,000 USD equivalent. Note: make sure that you are connecting a PayPal account that is connected to the same bank account than your Stripe Account.
+From your host dashboard (`https://opencollective.com/:host/dashboard`), you can connect your PayPal account  and authorize it to spend for up to $2,000 USD (or equivalent).
+Note: make sure that you are connecting a PayPal account that is connected to the same bank account than your Stripe Account.
 
 Then with just one click you can pay out an expense that has been approved. When you run out of your PayPal pre-authorized allowance, you can simply reconnect your PayPal account and you are good to spend another $2,000 USD equivalent.
 
@@ -22,3 +23,7 @@ Then with just one click you can pay out an expense that has been approved. When
 
 You can allow your collectives to receive donations via bank transfer (or any other payment method that you want). Just share with the instructions they need to share with their donors. Then you can manually record those donations from your host dashboard. Just select the collective in the dropdown menu and click on "Add Funds". You will need to specify the source of the money (e.g. the name of the individual or organization that made the bank transfer) and the host fee that you want to keep for processing such payment (the default is your usual host fee). The balance of the collective will be credited accordingly.
 Note that there is no Open Collective platform fee in this case.
+
+## More questions?
+
+Send us a note to support@opencollective.com or on [Slack](https://slack.opencollective.com) anytime if you encounter bugs or if something isn't working.
