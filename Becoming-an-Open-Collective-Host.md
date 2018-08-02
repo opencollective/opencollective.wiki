@@ -52,3 +52,7 @@ To be host, you need to have a legal entity and a bank account. You could also d
 * Send us an email with the URL of your organization page. Once approved, anyone will be able to apply to create a collective on https://opencollective.com/:collective/apply - you will receive an email with a button to accept their application. Once accepted, their collective will be able to collect money using your Stripe Account.
 
 * Any administrator (core contributor) of the Host Organization will be able to pay (or mark as paid) any expense submitted to any collective hosted by that host. 
+
+## Questions?
+
+See our [FAQ for hosts](https://github.com/opencollective/opencollective/wiki/FAQ-for-hosts).
