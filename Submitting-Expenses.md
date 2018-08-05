@@ -19,7 +19,7 @@ If you are submitting an invoice for your work to a collective hosted by the Ope
 
 * Non-US nationals/residents: [Form W-8BEN](https://www.irs.gov/pub/irs-pdf/fw8ben.pdf) for individuals or [Form W-8BEN-E](https://www.irs.gov/pub/irs-pdf/fw8bene.pdf) for a company.
 
-Send your form to <support@opencollective.com>.
+Send your form to <w9@opencollective.com>.
 
 For tax purposes you will essentially be treated as an independent contractor and will be issued a 1099 if your earnings through us exceed $600. For US persons, we request a W-9 from you and use that info to send your 1099. This only applies if you are a U.S. person (a term inclusive of citizens, resident aliens, and qualifying entities). [Here](https://turbotax.intuit.com/tax-tools/tax-tips/Self-Employment-Taxes/Filing-IRS-Form-W-9/INF19741.html)'s a good explanation of how W-9s work for independent contractors, and there's more info on what a 1099 is [here](https://turbotax.intuit.com/tax-tools/tax-tips/Self-Employment-Taxes/What-is-an-IRS-1099-Form-/INF14810.html). If you don’t meet the $600 threshold, simply report your earnings as miscellaneous self-employment income when you file your taxes.
 
