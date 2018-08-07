@@ -362,40 +362,58 @@ group by c.slug, "month"
 order by c.slug
 ```
 
-### New Sponsors 
-```sql
-SELECT slug, coalesce(sum(t.amount), 0)/100 as "amountDonated" from "Collectives" c inner join "Transactions" t on c.id = t."FromCollectiveId" 
-where c."createdAt" >= '2018-05-1' and c."createdAt" < '2018-06-1' 
-and c.type = 'ORGANIZATION' AND t.type = 'CREDIT' group by c.slug 
-having coalesce(sum(t.amount), 0) > 100;
-```
-
-### Total contributions from new sponsors Vs. old sponsors
+### Total contributions from new sponsors Vs. old sponsors per month
 
 ```sql
 with old as (
-  SELECT count(c.id) as "count", SUM("amount") / 100 as "totalAmount", t.currency
+  SELECT
+    to_char(date_trunc('month', t."createdAt"), 'YYYY-mm') as "month",
+    count(c.id) as "count",
+    min(t."createdAt") as "firstTransaction",
+    SUM("amount") / 100 as "totalAmount",
+    t.currency
   FROM "Transactions" t
   LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
   WHERE
-    t."createdAt" >= '2018-05-01' AND t."createdAt" < '2018-06-01'
-    AND t.type='CREDIT' AND t."platformFeeInHostCurrency" < 0
-    AND c.type='ORGANIZATION' AND c."createdAt" < '2018-05-01' 
-  GROUP BY t.currency
+    t."createdAt" >= '2018-01-01'
+    AND t."deletedAt" IS NULL
+    AND t.type='CREDIT'
+    AND c.type='ORGANIZATION'
+    AND c."createdAt" < date_trunc('month', t."createdAt")::DATE -- organizations created before the first day of the month
+  GROUP BY t.currency, month
 ),
 new as (
-  SELECT count(c.id) as "count", SUM("amount") / 100 as "totalAmount", t.currency
+  SELECT
+    to_char(date_trunc('month', t."createdAt"), 'YYYY-mm') as "month", count(c.id) as "count",
+    SUM("amount") / 100 as "totalAmount",
+    t.currency
   FROM "Transactions" t
   LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
   WHERE
-    t."createdAt" >= '2018-05-01' AND t."createdAt" < '2018-06-01'
-    AND t.type='CREDIT' AND t."platformFeeInHostCurrency" < 0
-    AND c.type='ORGANIZATION' AND c."createdAt" >= '2018-05-01'
-  GROUP BY t.currency
+    t."createdAt" >= '2018-01-01'
+    AND t."deletedAt" IS NULL
+    AND t.type='CREDIT'
+    AND c.type='ORGANIZATION'
+    AND c."createdAt" >= date_trunc('month', t."createdAt")::DATE -- organizations created after the first day of the month
+  GROUP BY t.currency, month
 )
 
-SELECT old.currency, old.count as "# old orgs", old."totalAmount", new.count as "# new orgs", new."totalAmount", new."totalAmount" / (old."totalAmount"+new."totalAmount")::float as "% of new orgs"
-FROM old LEFT JOIN new ON old.currency = new.currency
+SELECT
+  old.month, old.currency,
+  new.count as "# new orgs", new."totalAmount",
+  old.count as "# old orgs", old."totalAmount",
+  to_char(100.0 * new."totalAmount" /(old."totalAmount"+new."totalAmount")::float,'999D99%') as "% of new orgs"
+FROM old
+LEFT JOIN new ON old.currency = new.currency AND old.month = new.month
+ORDER BY month DESC
+```
+
+Note: you can limit this view to one single currency by adding `WHERE old.currency = 'USD'`:
+```sql
+FROM old
+LEFT JOIN new ...
+WHERE old.currency = 'USD'
+ORDER BY month DESC
 ```
 
 ### Total $ recieved per collective (all  months)
