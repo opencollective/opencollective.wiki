@@ -1,4 +1,4 @@
-# About Open Collective
+# For collectives
 
 ### What is an Open Collective?
 An Open Collective is a group of people with a shared mission that operates in full transparency. Everyone can see how they receive or spend money.
@@ -25,6 +25,8 @@ There are as many answers to this question as there are collectives! It's up to 
 
 If you'd like some ideas and examples of what collectives fund, check out this article from [our blog](https://medium.com/open-collective): [Has Your Open Source Community Raised Money? Here’s How to Spend It](https://medium.com/open-collective/has-your-open-source-community-raised-money-heres-how-to-spend-it-3e9dd957dad).
 Some common examples are hosting costs, documentation, community moderation, t-shirts and stickers, conference travel expenses, food at meetups, work on specific features... even paying someone to work on the project full time! It completely depends on the needs and culture of your project.
+
+See also our dedicated [FAQ about expenses](FAQ-for-expenses).
 
 ### How is it different from other crowdfunding platforms?
 
@@ -64,23 +66,14 @@ Few blog post to highlight:
 - [A New Way to Fund Open Source Projects](https://medium.com/open-collective/a-new-way-to-fund-open-source-projects-91a51b1b7aac#.ky05pse2h) that talks about why simply putting a PayPal email doesn't work to raise funds for an open source community
 - [Ten Steps to Successful Open Source Crowdfunding](https://medium.com/open-collective/ten-steps-to-successful-open-source-crowdfunding-fa2b43e82687): money doesn't magically falls down from trees. This post provides a list of tips and tricks to be successful at fundraising for your open source project.
 
-
-# Backers
+# For Backers
 
 ## Individuals
 
 ## Organizations
 
 See our dedicated [FAQ for backers](FAQ-for-backers)
-See our dedicated [FAQ for expenses](FAQ-for-expenses)
 
-# Collectives
-
-
-
-# Hosts
-
-More questions about hosts on our dedicated [FAQ for hosts](FAQ-for-hosts)
 
 ## More questions?
 
