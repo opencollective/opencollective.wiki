@@ -30,17 +30,19 @@ Some common examples are hosting costs, documentation, community moderation, t-s
 
 Two major differences:
 
-While most crowdfunding is about one-off projects, Open Collective helps you raise money recurringly (e.g. monthly) to finance the ongoing activities of your community. That way, you can plan your activities against an anticipated monthly budget.
-Open Collective operates with full financial transparency and accountability. Other platforms hand over the money without showing the backers, who provided the funds, how it's used. On Open Collective, you submit expenses for everyone to see. We believe transparency leads to healthier organizations and communities.
-How does it work?
+- While most crowdfunding is about one-off projects, Open Collective helps you raise money recurringly (e.g. monthly) to finance the ongoing activities of your community. That way, you can plan your activities against an anticipated monthly budget.
+- Open Collective operates with full financial transparency and accountability. Other platforms hand over the money without showing the backers, who provided the funds, how it's used. On Open Collective, you submit expenses for everyone to see. We believe transparency leads to healthier organizations and communities.
+
+### How does it work?
 
 When you create a collective, the money collected goes to the bank account associated with the collective. When someone wants to use the money, they submit an expense on the public page of your collective (like this one). After the expense is approved by you, the person is automatically reimbursed to their PayPal account. The budget and all the expenses are visible publicly.
 
 ### How much does it cost?
 
-Open Collective takes 10% of the money raised by the collective for managing bookkeeping, taxes, and admin (fiscal sponsorship), as well as providing your Open Collective page and the software it runs on. We share this commission with the fiscal sponsor (legal owner of the bank account that holds the money on behalf of the collective).
+Like most other crowdfunding platforms, Open Collective takes a 5% commission which doesn't include the payment processor fees (Stripe, PayPal).
 
-Additionally, payment processors charge a fee - Stripe for receiving money via a Credit Card and PayPal for paying out expenses. Usually 2.9% + $0.30 per transaction. We are exploring adding other means of payment to reduce those fees, including ACH transfers and cryptocurrencies.
+If you decide to have your collective hosted by someone else, the host may charge an addition commission for managing bookkeeping, taxes, and admin (fiscal sponsorship).
+
 
 ### Where can I read more about Open Collective?
 
