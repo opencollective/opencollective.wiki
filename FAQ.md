@@ -41,8 +41,20 @@ When you create a collective, the money collected goes to the bank account assoc
 
 Like most other crowdfunding platforms, Open Collective takes a 5% commission which doesn't include the payment processor fees (Stripe, PayPal).
 
-If you decide to have your collective hosted by someone else, the host may charge an addition commission for managing bookkeeping, taxes, and admin (fiscal sponsorship).
+If you decide to have your collective hosted by someone else, the host may charge an addition commission for managing bookkeeping, taxes, and admin (fiscal sponsorship). For example, the [Open Source Collective](https://opencollective.com/opensource) charges 5% to host open source projects around the world and facilitate invoicing with big tech companies like [Facebook](https://opencollective.com/fbopensource), [AirBnB](https://opencollective.com/airbnb), [Coinbase](https://opencollective.com/coinbase), etc.
+[Women Who Code](https://opencollective.com/wwcode) is charging 10% to enable groups of women around the world to create a local Women Who Code Chapter to teach each other how to code. They also provide other services like [a job board](https://www.womenwhocode.com/jobs), [events](https://www.womenwhocode.com/events), etc.
 
+### What is a host? Do I need one?
+
+The host of an Open Collective is the legal person or entity that receives the money on behalf of the collective. It is therefore responsible for doing the bookkeeping and respect the financial regulations in their country.
+
+If your collective is small, and depending on the regulations in your country, hosting yourself your collective has an individual might be good enough.
+
+But if you need to start providing donation receipts or invoices to your backers, you will have to create a legal entity. Because it's such a burden and a distraction from your day to day activities, Open Collective makes it easy to share a host. That way, the burden of accounting and compliance can be mutualized across a lot of collectives that operate in the same space (either by type of activity, like open source projects, or by geography, like all citizen initiatives in Brussels).
+
+Read more about hosts:
+- [Becoming a host](Becoming-an-Open-Collective-Host)
+- [FAQ for hosts](FAQ-for-hosts)
 
 ### Where can I read more about Open Collective?
 
