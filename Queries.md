@@ -981,5 +981,5 @@ AND c. "deletedAt" IS NULL
 
 ### opt - in newsletter emails 
 ```
-SELECT "createdAt", "firstName", "lastName", email FROM "Users" WHERE "newsletterOptIn" IS TRUE AND "createdAt" > '2018-05-15
+SELECT "createdAt", "firstName", "lastName", email FROM "Users" WHERE "newsletterOptIn" IS TRUE AND "createdAt" > '2018-05-15'
 ```
