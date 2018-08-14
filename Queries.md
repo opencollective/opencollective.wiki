@@ -978,3 +978,8 @@ AND u.email IS NOT NULL
 AND c."isActive" IS TRUE
 AND c. "deletedAt" IS NULL
 ```
+
+### opt - in newsletter emails 
+```
+SELECT "createdAt", "firstName", "lastName", email FROM "Users" WHERE "newsletterOptIn" IS TRUE AND "createdAt" > '2018-05-15
+```
