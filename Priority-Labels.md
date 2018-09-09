@@ -48,8 +48,10 @@ Team label to classify what bugs we want to look at on Friday.
 ### Good first issue
 Good practice for someone new. 
 
-### Team up for grabs 
+### Up for Grabs + Team 
 Enhancements, improvements, issues that impact the team only 
 To be grabbed by team-members when in between main projects or to do something different every now and then.   
 Expectation of resolving: within a month. 
 
+### Up for Grabs 
+Good contained issue for someone outside of the core team to take a stab at it.
