@@ -40,7 +40,7 @@ Expenses
 Notifications
 Reporting 
 
-Extra Labels:
+## Extra Labels:
 
 ### Bug Fix Friday (BFF)
 Team label to classify what bugs we want to look at on Friday.
