@@ -1,5 +1,10 @@
 ## Correct use of labels for issue triaging
 
+### Main Labels 
+Bug
+Feature
+Enhancement
+
 ### High Priority Issues
 These are issues that block critical flows for example 
 Ledger issues such us (double charging, no charging, wrong charging, wrong assigning of subscriptions)
@@ -12,9 +17,36 @@ Manage subscriptions (cancel, update)
 CSS issues in critical flows or system wide 
 Expectation of resolving: when resuming work, before working on ongoing main projects
 
-### Bug Fix Friday (BFF)
+### Low Priority
 Issues that can wait for a week. 
-Expectation of resolving: within the week. They don't take precedence to ongoing projects. 
+Expectation of resolving: within the week. They don't take precedence over ongoing projects. 
+
+### Complexity Labels
+Understand the amount of energy and time it the issue needs. 
+Simple: 2hs or less
+Medium: a day max 
+Complex: +a day
+
+### Area
+Backend
+Frontend
+Documentation
+Localisation 
+Design 
+Ledger
+Tiers 
+Events 
+Expenses 
+Notifications
+Reporting 
+
+Extra Labels:
+
+### Bug Fix Friday (BFF)
+Team label to classify what bugs we want to look at on Friday.
+
+### Good first issue
+Good practice for someone new. 
 
 ### Team up for grabs 
 Enhancements, improvements, issues that impact the team only 
