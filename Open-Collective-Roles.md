@@ -1,4 +1,4 @@
-Please use these personas when creating issues and proposing [Feature specs](https://github.com/opencollective/opencollective/wiki/Feature-Spec-Template).
+Please use these roles when creating issues and proposing [Feature specs](https://github.com/opencollective/opencollective/wiki/Feature-Spec-Template).
 _(please don't use USER, everyone's a USER :))_
 
 ## Backer 
