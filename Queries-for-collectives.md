@@ -85,16 +85,3 @@ LEFT JOIN "Users" u on e."UserId" = u.id
 WHERE e."CollectiveId" = 302
 
 ```
-
-## Get the list of RSVPs for an event
-
-```sql
-SELECT 
-  r."createdAt", r.quantity, r.status, r.description, 
-  u."firstName", u."lastName", u.email, u."twitterHandle", u.website, u.avatar, u.description 
-FROM 
-  "Responses" r 
-LEFT JOIN "Users" u ON u.id=r."UserId" 
-LEFT JOIN "Events" e ON e.id = r."EventId" 
-WHERE e.slug = 'benelux'
-```
