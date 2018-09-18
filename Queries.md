@@ -857,59 +857,6 @@ ORDER BY t."GroupId"
 
 ## Other
 
-### Get members and hosts of a group
-This is the query to get members and hosts per group 
-```sql
-SELECT 
-        ug."UserId" as id,
-        u."firstName" as "firstName",
-        u."lastName" as "lastName",
-        u.email as email,
-        ug.role as role,
-        g.slug as groupSlug,
-        g.name as groupName,
-        g.id as groupId
-      FROM "UserGroups" ug
-      LEFT JOIN "Users" u ON u.id = ug."UserId"
-      LEFT JOIN "Groups" g on g.id = ug."GroupId"
-      where ug."role" != 'BACKER';
-```
-
-### Get Backers (name, email, totalDonations, lastDonation) of a collective
-
-```sql
-WITH constants AS (
-      SELECT id FROM "Collectives" WHERE slug='chsf'
-    ), total_donations AS (
-      SELECT
-        max("FromCollectiveId") as "FromCollectiveId",
-        SUM(amount) as amount,
-        max("createdAt") as "lastDonationAt"
-      FROM "Transactions" t
-      WHERE t."CollectiveId" IN (SELECT id FROM constants) AND t.amount >= 0
-      GROUP BY "FromCollectiveId"
-    )
-
-    SELECT
-      m."MemberCollectiveId" as id,
-      m."createdAt" as "createdAt",
-      td."lastDonationAt" as "lastDonation",
-      u."firstName" as "firstName",
-      u."lastName" as "lastName",
-      u.email as email,
-      m.role as role,
-      c.website as website,
-      c."twitterHandle" as "twitterHandle",
-      td.amount as "totalDonations"
-    FROM "Members" m
-    LEFT JOIN "Collectives" c ON c.id = m."MemberCollectiveId"
-    LEFT JOIN "Users" u on u."CollectiveId" = c.id
-    LEFT JOIN total_donations td ON td."FromCollectiveId" = m."MemberCollectiveId"
-    WHERE m."CollectiveId" IN (SELECT id FROM constants)
-    AND m."deletedAt" IS NULL
-    ORDER BY "totalDonations" DESC, m."createdAt" ASC
-```
-
 ### Amount we are holding for collectives at any given moment
 
 Change UserId to other hosts to find out for anyone else.
@@ -957,29 +904,4 @@ and s."isActive" = true
 and d."isProcessed" = true
 
 order by currency;
-```
-
-### Fetch all email addresses
-
-```
-SELECT email FROM "Users" where "deletedAt" is null and email is not null
-```
-
-### Fetch email addresses of all admins of collectives on a given host
-
-```
-SELECT c.slug as collective, uc.slug as profile, m.role, u.email
-FROM "Members" m
-LEFT JOIN "Collectives" uc ON uc.id = m."MemberCollectiveId"
-LEFT JOIN "Collectives" c ON c.id = m."CollectiveId"
-LEFT JOIN "Users" u ON u."CollectiveId" = m."MemberCollectiveId"
-WHERE m.role='ADMIN' AND m."CollectiveId" IN (SELECT "CollectiveId" FROM "Members" WHERE role = 'HOST' AND "MemberCollectiveId"=11004)
-AND u.email IS NOT NULL
-AND c."isActive" IS TRUE
-AND c. "deletedAt" IS NULL
-```
-
-### opt - in newsletter emails 
-```
-SELECT "createdAt", "firstName", "lastName", email FROM "Users" WHERE "newsletterOptIn" IS TRUE AND "createdAt" > '2018-05-15'
 ```
