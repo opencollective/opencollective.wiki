@@ -35,15 +35,30 @@ WITH constants AS (
     ORDER BY "totalDonations" DESC, m."createdAt" ASC
 ```
 
+## Get RSVPs to an event
+
+```sql
+SELECT 
+  o."createdAt", o.quantity, (o."totalAmount" / 100) as "totalAmount", o.currency, o."TierId", o.description, 
+  c.name, c.description, u.email, c."twitterHandle", c.website, c.image 
+FROM 
+  "Orders" o
+LEFT JOIN "Collectives" c ON o."FromCollectiveId" = c.id
+LEFT JOIN "Users" u ON u."CollectiveId" = c.id
+LEFT JOIN "Collectives" e ON e.id = o."CollectiveId" 
+WHERE e.slug = 'september-2018'
+ORDER BY "createdAt" DESC
+```
+
 ## Fetch all email addresses
 
-```
+```sql
 SELECT email FROM "Users" where "deletedAt" is null and email is not null
 ```
 
 ## Fetch email addresses of all admins of collectives on a given host
 
-```
+```sql
 SELECT c.slug as collective, uc.slug as profile, m.role, u.email
 FROM "Members" m
 LEFT JOIN "Collectives" uc ON uc.id = m."MemberCollectiveId"
