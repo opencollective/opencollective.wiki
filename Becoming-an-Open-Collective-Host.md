@@ -5,7 +5,7 @@ The host is responsible to do the accounting and to comply with all the tax regu
 
 The host can define a commission for offering that service to the collective. Hosts on Open Collective charge anything from 0 to 30% depending on what services (branding, fiscal sponsorship, workshops, support, etc) they provide to the Collectives that they host.
 
-A host is basically the financial and legal entity behind the scene that makes it possible for Collectives to receive and pay out money without having to every worry about all the overhead of creating and maintaining a legal entity. By sharing a host, Collectives are effectively mutualizing the cost and overhead of having a legal entity. 
+A host is basically the financial and legal entity behind the scene that makes it possible for Collectives to receive and pay out money without having to ever worry about all the overhead of creating and maintaining a legal entity. By sharing a host, Collectives are effectively mutualizing the cost and overhead of having a legal entity. 
 
 There are diverse examples of Open Collective hosts:
 
