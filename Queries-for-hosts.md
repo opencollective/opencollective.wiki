@@ -2,7 +2,7 @@
 
 Revenue per month (host fees)
 
-``sql
+```sql
 SELECT 
   substring(cast(DATE_TRUNC('month', t."createdAt") as text) from 1 for 7) as month,
   -SUM("hostFeeInHostCurrency") / 100 as revenue FROM "Transactions" t
