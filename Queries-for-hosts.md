@@ -1,3 +1,19 @@
+# Revenue
+
+Revenue per month (host fees)
+
+``sql
+SELECT 
+  substring(cast(DATE_TRUNC('month', t."createdAt") as text) from 1 for 7) as month,
+  -SUM("hostFeeInHostCurrency") / 100 as revenue FROM "Transactions" t
+WHERE t."HostCollectiveId"=11004
+  AND t.currency='USD'
+  AND t."deletedAt" is null
+  AND t.type = 'CREDIT'
+GROUP BY month
+ORDER BY month DESC
+```
+
 # Backers
 
 Top backers within a certain time frame.
