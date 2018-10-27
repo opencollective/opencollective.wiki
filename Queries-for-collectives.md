@@ -85,3 +85,27 @@ LEFT JOIN "Users" u on e."UserId" = u.id
 WHERE e."CollectiveId" = 302
 
 ```
+
+# Administration
+
+## Cancel all active subscriptions
+
+Need to update `CollectiveId` (here 967) and `deactivatedAt`
+
+```sql
+BEGIN;
+
+with subscriptions as (
+  SELECT "SubscriptionId" as id
+  FROM "Orders"
+  WHERE "CollectiveId"=967 AND status='ACTIVE'
+)
+UPDATE "Subscriptions"
+SET "isActive" = false, "deactivatedAt" = '2018-10-27'
+WHERE id IN (select id from "subscriptions");
+
+UPDATE "Orders" SET status = 'CANCELLED'
+WHERE status='ACTIVE' AND "CollectiveId" = 967;
+
+COMMIT;
+```
