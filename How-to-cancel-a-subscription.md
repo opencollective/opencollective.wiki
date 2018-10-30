@@ -1,7 +1,7 @@
 There are many reasons why you may decide to cancel a subscription and stop backing a Collective. Here I show one of the reasons some users cancel a subscription to back a collective and how to do it.
 
 **Long story short:**
-You can control your subscriptions on the "[www.opencollective.com/subscriptions](www.opencollective.com/subscriptions)" link.
+You can control your subscriptions on the "[www.opencollective.com/subscriptions](https://www.opencollective.com/subscriptions)" link.
 
 Some users may want to cancel to make the subscription match with the billing period, like in this case below:
 
