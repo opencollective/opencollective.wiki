@@ -784,13 +784,17 @@ ORDER BY "givenMonth"
 
 ### Monthly gross revenue, split by currency
 ```sql
-select 
-	"currency",
-	sum("amount") as "origAmount",
-	date_trunc('month', "createdAt") as "givenMonth"
- from "Transactions"
- where "type" = 'DONATION' and "PaymentMethodId" is NOT NULL
- GROUP BY "currency", "givenMonth"
+SELECT 
+  "hostCurrency",
+  -sum("platformFeeInHostCurrency") / 100 as "revenue",
+  date_trunc('month', "createdAt") as "month"
+FROM "Transactions"
+WHERE "OrderId" IS NOT NULL
+  AND type = 'CREDIT'
+  AND "deletedAt" IS NULL
+  AND "platformFeeInHostCurrency" < 0
+GROUP BY "hostCurrency", "month"
+ORDER BY month DESC
 ```
 
 ### Monthly gross revenue, split by recurring vs one-time
