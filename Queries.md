@@ -418,16 +418,16 @@ ORDER BY month DESC
 
 ### New sponsors created 
 
-```
+```sql
 SELECT slug, coalesce(sum(t.amount), 0)/100 as "amountDonated" from "Collectives" c inner join "Transactions" t on c.id = t."FromCollectiveId" 
 where c."createdAt" >= '2018-05-1' and c."createdAt" < '2018-06-1' 
 and c.type = 'ORGANIZATION' AND t.type = 'CREDIT' group by c.slug 
 having coalesce(sum(t.amount), 0) > 100;
 ```
 
-### Total $ recieved per collective (all  months)
+### Total $ received per collective (all  months)
 
-```
+```sql
 select 
 	to_char(t."createdAt", 'YYYY-mm') as "month",
 	sum(t.amount)/100 as amount,
