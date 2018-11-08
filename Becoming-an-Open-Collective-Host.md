@@ -43,13 +43,11 @@ To be host, you need to have a legal entity and a bank account. You could also d
 
 ## Set Up Your Host
 
-* If you don't have an Open Collective Account yet, go to https://opencollective.com/signin to create one
+* Go to https://opencollective.com/create to create your collective
 
-* Create an organization (https://opencollective.com/organizations/new) to represent the legal entity that will be the host
+* Select 'Use your own host' and select your preferred option (as an individual or an organization from the dropdown menu)
 
-* Connect a Stripe Account to your organization on https://opencollective.com/:collective/edit?service=stripe#connectedAccounts (replace `:collective` by the slug of your organization page)
-
-* Send us an email with the URL of your organization page. Once approved, anyone will be able to apply to create a collective on https://opencollective.com/:collective/apply - you will receive an email with a button to accept their application. Once accepted, their collective will be able to collect money using your Stripe Account.
+* Connect a Stripe Account to your host and you are all set. 
 
 * Any administrator (core contributor) of the Host Organization will be able to pay (or mark as paid) any expense submitted to any collective hosted by that host. 
 
