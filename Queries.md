@@ -473,7 +473,7 @@ GROUP BY "month" ORDER BY "month"
 -- Revenue and transaction splits by month with all currencies
 -- converted to USD.
 --
--- Note: the exchange rates are from March 11, 2016
+-- Note: the exchange rates are from November 8 2018
 
 with conversions as (select
     date_trunc('month', t."createdAt") as "givenMonth",
@@ -481,24 +481,24 @@ with conversions as (select
     /* deal with currency */
     CASE
         WHEN (t.currency = 'USD') THEN t.amount / 1
-        WHEN (t.currency = 'EUR') THEN t.amount / 0.9
-        WHEN (t.currency = 'MXN') THEN t.amount / 17.7
-        WHEN (t.currency = 'AUD') THEN t.amount / 13.2
-        WHEN (t.currency = 'CAD') THEN t.amount / 1.3
-        WHEN (t.currency = 'INR') THEN t.amount / 66.97
-        WHEN (t.currency = 'SEK') THEN t.amount / 8.34
-        WHEN (t.currency = 'GBP') THEN t.amount / 0.71
+        WHEN (t.currency = 'EUR') THEN t.amount / 0.88
+        WHEN (t.currency = 'MXN') THEN t.amount / 20.09
+        WHEN (t.currency = 'AUD') THEN t.amount / 1.39
+        WHEN (t.currency = 'CAD') THEN t.amount / 1.31
+        WHEN (t.currency = 'INR') THEN t.amount / 73.02
+        WHEN (t.currency = 'SEK') THEN t.amount / 9.07
+        WHEN (t.currency = 'GBP') THEN t.amount / 0.77
         ELSE 0
     END AS "amountInUSD",
     CASE
         WHEN (t.currency = 'USD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1
-        WHEN (t.currency = 'EUR') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 0.9
-        WHEN (t.currency = 'MXN') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 17.7
-        WHEN (t.currency = 'AUD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1.32
-        WHEN (t.currency = 'CAD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1.30
-        WHEN (t.currency = 'INR') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 66.97
-        WHEN (t.currency = 'SEK') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 8.34
-        WHEN (t.currency = 'GBP') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 0.71
+        WHEN (t.currency = 'EUR') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 0.88
+        WHEN (t.currency = 'MXN') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 20.09
+        WHEN (t.currency = 'AUD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1.39
+        WHEN (t.currency = 'CAD') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 1.31
+        WHEN (t.currency = 'INR') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 73.02
+        WHEN (t.currency = 'SEK') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 9.07
+        WHEN (t.currency = 'GBP') AND t.amount > 0 THEN t."platformFeeInHostCurrency" / 0.77
         ELSE 0
     END AS "platformFeeInUSD",
 
