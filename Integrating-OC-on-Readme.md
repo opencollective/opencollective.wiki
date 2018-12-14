@@ -1,6 +1,6 @@
 ## Usage
 
-To get help generating an integration like [this](https://github.com/mochajs/mocha#backers) or [this](https://github.com/babel/babel#backers), follow these steps.
+To get help generating an integration like [this](https://github.com/mochajs/mocha#backers) or [this](https://github.com/babel/babel#open-collective-sponsors), follow these steps.
 
 
 1. Install [Macdown](https://macdown.uranusjr.com/) to make it easy to compare PRs in the last step
