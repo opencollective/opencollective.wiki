@@ -6,4 +6,4 @@ However, we can set up Collectives in a limited numbers of currencies:
 * CAD 
 * MXN 
 * GBP 
-* AUS
+* AUD
