@@ -17,7 +17,7 @@ When creating a collective you may want to define the different backer/sponsor a
 **Here we have many configurations for tiers:**
 
 * Type: select if its just a donation or a ticket sale.
-* Name: whats the tittle of your tier? I used _Backer_ and _Backer Plus_ you can create one for "sponsors".
+* Name: whats the title of your tier? I used _Backer_ and _Backer Plus_ you can create one for "sponsors".
 * Description: you can leave this blank or use it to define what makes that tier different.
 * Amount: set the amount of the contribution.
 * Interval: how often do you want them to support you? Once, monthly, or yearly.
