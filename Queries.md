@@ -19,19 +19,36 @@ GROUP BY "month" ORDER BY "month"
 
 ```
 
-per year:
+per year with total donations and platform fees per currency (USD and EUR):
 
 ```sql
 SELECT 
 	to_char(date_trunc('year', t."createdAt"), 'YYYY') as "year", 
 	COUNT(DISTINCT(t."HostCollectiveId")) as "activeHosts", 
 	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives",
-	COUNT(DISTINCT(t."FromCollectiveId")) as "activeBackers"
+	COUNT(DISTINCT(t."FromCollectiveId")) as "activeBackers",
+	SUM(
+	CASE WHEN t."OrderId" IS NOT NULL AND t.type='CREDIT' AND t.currency = 'USD' THEN t.amount / 100
+	END
+	) as "totalDonations (USD)",
+	SUM(
+	CASE WHEN t."OrderId" IS NOT NULL AND t.type='CREDIT' AND t.currency = 'EUR' THEN t.amount / 100
+	END
+	) as "totalDonations (EUR)",
+	SUM(
+	CASE WHEN t."OrderId" IS NOT NULL AND t.type='CREDIT' AND t.currency = 'USD' THEN -t."platformFeeInHostCurrency" / 100
+	END
+	) as "Platform fee (USD)",
+	SUM(
+	CASE WHEN t."OrderId" IS NOT NULL AND t.type='CREDIT' AND t.currency = 'EUR' THEN -t."platformFeeInHostCurrency" / 100
+	END
+	) as "Platform fee (EUR)"
 FROM "Transactions" t
 
 LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIVE')
 
-WHERE t."deletedAt" IS NULL AND ((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
+WHERE t."deletedAt" IS NULL
+AND ((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
 	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT'))
 GROUP BY "year" ORDER BY "year"
 ```
