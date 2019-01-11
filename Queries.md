@@ -1,12 +1,13 @@
 ## Activity
 
-### Active collectives and hosts per month
+### Active hosts, collectives and backers per month
 
 ```sql
 SELECT 
 	to_char(date_trunc('month', t."createdAt"), 'YYYY-mm') as "month", 
 	COUNT(DISTINCT(t."HostCollectiveId")) as "activeHosts", 
-	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives"
+	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives",
+	COUNT(DISTINCT(t."FromCollectiveId")) as "activeBackers"
 FROM "Transactions" t
 
 LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIVE')
@@ -24,7 +25,8 @@ per year:
 SELECT 
 	to_char(date_trunc('year', t."createdAt"), 'YYYY') as "year", 
 	COUNT(DISTINCT(t."HostCollectiveId")) as "activeHosts", 
-	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives"
+	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives",
+	COUNT(DISTINCT(t."FromCollectiveId")) as "activeBackers"
 FROM "Transactions" t
 
 LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIVE')
