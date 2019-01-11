@@ -16,7 +16,22 @@ WHERE t."deletedAt" IS NULL AND ((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDI
 	t."createdAt" BETWEEN '2016/01/01' AND '2019/01/01'
 GROUP BY "month" ORDER BY "month"
 
+```
 
+per year:
+
+```sql
+SELECT 
+	to_char(date_trunc('year', t."createdAt"), 'YYYY') as "year", 
+	COUNT(DISTINCT(t."HostCollectiveId")) as "activeHosts", 
+	COUNT(DISTINCT(t."CollectiveId")) as "activeCollectives"
+FROM "Transactions" t
+
+LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIVE')
+
+WHERE t."deletedAt" IS NULL AND ((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
+	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT'))
+GROUP BY "year" ORDER BY "year"
 ```
 
 ### Active backers per month
