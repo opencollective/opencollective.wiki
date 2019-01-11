@@ -16,15 +16,17 @@ WHERE pm.service='opencollective'
 GROUP by month
 ```
 
-## Total amount donated using gift cards
+## Total amount donated using gift cards by issuer and currency
 
 ```sql
-SELECT sum(amount) / 100 as "totalAmount", t.currency
+SELECT max(spmc.slug) as "gift card issuer", sum(amount) / 100 as "totalAmount", t.currency
 FROM "Transactions" t
 LEFT JOIN "PaymentMethods" pm ON t."PaymentMethodId" = pm.id
+LEFT JOIN "PaymentMethods" spm ON pm."SourcePaymentMethodId" = spm.id
+LEFT JOIN "Collectives" spmc ON spmc.id = spm."CollectiveId"
 WHERE t.type = 'CREDIT'
   AND t."OrderId" IS NOT NULL
   AND pm.service = 'opencollective'
   AND pm.type = 'virtualcard'
-GROUP BY t.currency
+GROUP BY spm."CollectiveId", t.currency
 ```
