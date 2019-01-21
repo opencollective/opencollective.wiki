@@ -14,7 +14,7 @@ GROUP BY t."FromCollectiveId"
 ORDER BY "totalAmount" DESC
 ```
 
-## Breakdown revenue per tier
+## Revenue breakdown per tier
 
 ```sql
 SELECT max(t.name) as ticket, sum(o.quantity) as count,
@@ -25,6 +25,25 @@ WHERE o."CollectiveId"=19965
   AND o.status='PAID'
   AND o."deletedAt" IS NULL
 GROUP BY o."TierId"
+```
+
+## Breakdown of expenses
+
+```sql
+WITH expenses AS (
+  SELECT max(category) as category, max(description) as description,
+    sum(amount) as amount, max(currency) as currency
+  FROM "Expenses"
+  WHERE "CollectiveId"=19965
+  GROUP BY description
+  ORDER BY amount DESC
+)
+SELECT max(category) as category, count(*) as count,
+  sum(amount) / 100 as "totalAmount", max(e.currency) as currency,
+  string_agg(concat(e.description, ' (', e.currency, ' ',e.amount / 100,')'), ', ') as "expenses"
+FROM "expenses" e 
+GROUP BY category
+ORDER BY "totalAmount" DESC
 ```
 
 List of backers with first and last donation
