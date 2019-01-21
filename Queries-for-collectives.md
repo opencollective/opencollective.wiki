@@ -1,5 +1,32 @@
 # Stats
 
+## Top backers
+
+```sql
+SELECT max(c.name) as backer, concat('https://opencollective.com/',max(c.slug)) as "backer profile", 
+  sum(t."amount")/ 100 as "totalAmount", max(t.currency) as currency
+FROM "Transactions" t
+LEFT JOIN "Collectives" c ON c.id = t."FromCollectiveId"
+WHERE t."CollectiveId"=19965
+  AND t.type='CREDIT'
+  AND t."deletedAt" IS NULL
+GROUP BY t."FromCollectiveId"
+ORDER BY "totalAmount" DESC
+```
+
+## Breakdown revenue per tier
+
+```sql
+SELECT max(t.name) as ticket, sum(o.quantity) as count,
+  sum("totalAmount") / 100 as "totalAmount", max(o.currency) as currency
+FROM "Orders" o
+LEFT JOIN "Tiers" t ON t.id = o."TierId"
+WHERE o."CollectiveId"=19965
+  AND o.status='PAID'
+  AND o."deletedAt" IS NULL
+GROUP BY o."TierId"
+```
+
 List of backers with first and last donation
 
 ```sql
@@ -13,6 +40,7 @@ WHERE c.slug='babel' AND t.type='CREDIT'
 GROUP BY o.id
 ORDER BY "totalAmountInCents" DESC
 ```
+
 
 Number of donations and total donations per month per collective
 
