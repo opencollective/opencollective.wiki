@@ -81,25 +81,23 @@ And get all the expenses from those people.
 
 ```sql
 WITH "totalExpenses" AS (
-  SELECT "UserId", (SUM(amount) / 100) as "totalAmount"
+  SELECT "UserId", (SUM(amount) / 100) as "totalAmount", string_agg(DISTINCT c.slug, ', ') as "collectives", e.currency, concat('https://opencollective.com/', max(c.slug), '/expenses/', max(e.id)) as "lastExpenseUrl"
   FROM "Expenses" e
-  WHERE e."createdAt" >= '2016-01-01' AND e."createdAt" < '2017-01-01'
+  LEFT JOIN "Collectives" c ON e."CollectiveId" = c.id
+  WHERE e."createdAt" >= '2018-01-01' AND e."createdAt" < '2019-01-01'
   AND e.currency = 'USD'
   AND e.status = 'PAID'
-  GROUP BY "UserId"
+  AND e."deletedAt" is NULL
+  AND c."HostCollectiveId" = 11004 -- Change this value (11004 Open Soure Collective 501c6, 11049 Open Collective Foundation 501c3, 8674 Open Collective Inc. host)
+  GROUP BY "UserId", e.currency
  )
  
-SELECT g.slug, u.username, u."firstName", u."lastName", u."email", e.title, e.category, (e.amount/100) as amount, e.currency, e.attachment
-FROM "Expenses" e 
-LEFT JOIN "totalExpenses" te ON te."UserId" = e."UserId"
-LEFT JOIN "Users" u ON u.id = e."UserId"
-LEFT JOIN "Groups" g on g.id = e."GroupId"
-WHERE te."totalAmount" >= 600 
-AND g.slug NOT LIKE '%wwcode%'
-AND e."deletedAt" is NULL
-AND e.category IN ('Office', 'Engineering', 'Other')
-AND u.username NOT IN ('xdamman', 'piamancini')
-ORDER BY u.id
+SELECT c.slug as "username", c.name as name, u.email, te."totalAmount" as "total paid out", te.currency, te.collectives, te."lastExpenseUrl"
+FROM "totalExpenses" te
+LEFT JOIN "Users" u ON u.id = te."UserId"
+LEFT JOIN "Collectives" c ON c.id = u."CollectiveId"
+WHERE te."totalAmount" > 600
+ORDER BY "total paid out" DESC
 ```
 
 ## Hosts and collectives with currency mismatch 
