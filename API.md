@@ -39,9 +39,15 @@ E.g. https://opencollective.com/webpack/members/organizations.json
 
 # Get list of collective users and their emails
 
-First, get the token of a user who is an admin (core contributor) of a collective. After logging in, run this in the inspector: `copy(window.localStorage.accessToken)`. This will copy in you clipboard the access token for the current user.
+First, you will need an access token for a user who is an admin (core contributor) for the collective. Log into the account, then open the browser debug console and run the following command:
 
-Then you can run the following query with the token in the header:
+```js
+copy(window.localStorage.accessToken)
+```
+
+This will copy the access token for your account into your clipboard. You can then use this access token for accessing sensitive data (such as backer emails) in your requests.
+
+Next you can run the following query using your access token in the header:
 
 ```
 curl -H "Authorization: Bearer [accessToken]" https://opencollective.com/api/groups/:collective/users
