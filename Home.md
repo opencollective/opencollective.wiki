@@ -1,6 +1,7 @@
 
-## All our documentation and FAQs are now located in https://docs.opencollective.com/help/
-See below specific links: 
+## All our documentation and FAQs are now located in our [Docs](https://docs.opencollective.com/help/).
+See below specific links to them.
+
 
 ## Users
 #### Getting started
