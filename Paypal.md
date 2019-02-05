@@ -1,3 +1,5 @@
+## Please note that this wiki has been deprecated - All our documentation and FAQs are now located in our Open Collective Docs.
+
 ## No longer in use 
 
 First you need to setup a business account in your country. For the US, go to https://www.paypal.com/us/webapps/mpp/account-selection.
