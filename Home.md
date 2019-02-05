@@ -1,11 +1,13 @@
-We will update this wiki with the latest documentation about how to use OpenCollective.
+
+## All our documentation and FAQs are now located in https://docs.opencollective.com/help/
+See below specific links: 
 
 ## Users
 #### Getting started
-- [Creating a Collective](https://github.com/opencollective/opencollective/wiki/Creating-a-Collective)
-- [Quick Start Guide](https://github.com/opencollective/opencollective/wiki/Quick-Start-Guide)
-- [Comparison with other crowdfunding platforms](Crowdfunding-Platforms-Comparison)
-- [Difference between "Backers" and "Contributors"](https://github.com/opencollective/opencollective/wiki/Difference-between-Backers-and-Contributors)
+- [Creating a Collective](https://docs.opencollective.com/help/collectives/create-collective)
+- [Quick Start Guide](https://docs.opencollective.com/help/collectives/quick-start-guide)
+- [Difference between "Backers" and "Contributors"](https://docs.opencollective.com/help/backers-and-sponsors)
+- [What makes Open Collective different](https://docs.opencollective.com/help/product/comparison)
 - [Github permissions](Github-permissions)
 - [List of supported countries and currencies](https://github.com/opencollective/opencollective/wiki/Supported-Countries-&-Currencies)
 - [Login to your Open Collective Account](https://github.com/opencollective/opencollective/wiki/Login-to-your-Open-Collective-account)
