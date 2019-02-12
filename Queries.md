@@ -943,3 +943,28 @@ and d."isProcessed" = true
 
 order by currency;
 ```
+
+### Platform fees
+
+Compute platform fees paid by Stripe and platform fees on manual donations per month and per host
+
+```sql
+with data as (
+  SELECT t."HostCollectiveId", 
+  -SUM("hostFeeInHostCurrency")::float / 100 as "host fees",
+  -SUM(CASE WHEN t."paymentProcessorFeeInHostCurrency" = 0 THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platform fees on manual donations",
+  -SUM(CASE WHEN t."paymentProcessorFeeInHostCurrency" = 0 THEN 0 ELSE t."platformFeeInHostCurrency" END)::float / 100 as "platform fees paid by Stripe",
+  -sum("platformFeeInHostCurrency")::float / 100 as "total platform fees",
+  "hostCurrency", to_char(date_trunc('week', t."createdAt"), 'YYYY-mm') as month
+  FROM "Transactions" t
+  WHERE type='CREDIT'
+    AND t."createdAt" >= '2018-01-01'
+    AND t."deletedAt" IS NULL
+  GROUP BY t."hostCurrency", t."HostCollectiveId", month
+)
+SELECT hc.slug, d.*
+FROM data d
+LEFT JOIN "Collectives" hc ON d."HostCollectiveId" = hc.id
+WHERE d."platform fees on manual donations" > 0
+ORDER BY d."total platform fees" DESC
+```
