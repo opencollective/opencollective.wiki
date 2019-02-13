@@ -953,13 +953,14 @@ with data as (
   SELECT t."HostCollectiveId",
   -SUM("hostFeeInHostCurrency")::float / 100 as "hostFees",
   -SUM(CASE WHEN pm."service" = 'paypal' THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesPaypal",
-  -SUM(CASE WHEN pm."service" = 'stripe' THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesStripe",
-  -SUM(CASE WHEN pm."service" != 'stripe' AND pm."service" != 'paypal' THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesManual",
-  -SUM(CASE WHEN pm."service" != 'stripe' THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesDue",
+  -SUM(CASE WHEN pm."service" = 'stripe' OR spm.service = 'stripe' THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesStripe",
+  -SUM(CASE WHEN pm."service" != 'stripe' AND pm."service" != 'paypal' AND (spm.service IS NULL OR spm.service != 'stripe') THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesManual",
+  -SUM(CASE WHEN pm."service" != 'stripe' AND (spm.service IS NULL OR spm.service != 'stripe') THEN t."platformFeeInHostCurrency" ELSE 0 END)::float / 100 as "platformFeesDue",
   -sum("platformFeeInHostCurrency")::float / 100 as "platformFees",
   "hostCurrency", to_char(date_trunc('week', t."createdAt"), 'YYYY-mm') as month
   FROM "Transactions" t
   LEFT JOIN "PaymentMethods" pm ON pm.id = t."PaymentMethodId"
+  LEFT JOIN "PaymentMethods" spm ON spm.id = pm."SourcePaymentMethodId"
   WHERE t.type='CREDIT'
     AND t."createdAt" >= '2018-01-01' AND t."createdAt" < '2019-02-01'
     AND t."deletedAt" IS NULL
