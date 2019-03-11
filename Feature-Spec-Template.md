@@ -3,7 +3,7 @@ Large features should have a complete template, smaller features/improvements do
  
 ## User story 
 Why does it need to exist? 
-We suggest using the following template: As <persona>, I can <what?> so that <why?>
+We suggest using the following template: As &lt;persona&gt;, I can <what?> so that <why?>
 
 ## Best solution for this problem (ideal)
 What does the ideal solution look like?
