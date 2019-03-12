@@ -1,1 +1,1 @@
-# This wiki has been deprecated. All our documentation and FAQs are now located in our [Open Collective Docs](https://docs.opencollective.com/help/).
+  
