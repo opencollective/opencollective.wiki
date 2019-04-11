@@ -14,7 +14,7 @@ LEFT JOIN "Collectives" c On (t."CollectiveId" = c.id AND c.type LIKE 'COLLECTIV
 
 WHERE t."deletedAt" IS NULL AND ((t."OrderId" IS NOT NULL AND t.type LIKE 'CREDIT') 
 	OR (t."ExpenseId" IS NOT NULL AND t.type LIKE 'DEBIT')) AND
-	t."createdAt" BETWEEN '2016/01/01' AND '2019/01/01'
+	t."createdAt" BETWEEN '2016/01/01' AND '2020/01/01'
 GROUP BY "month" ORDER BY "month"
 
 ```
