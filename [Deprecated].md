@@ -1,0 +1,1 @@
+All help info is now at https://docs.opencollective.com
