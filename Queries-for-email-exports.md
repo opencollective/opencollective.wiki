@@ -109,3 +109,20 @@ SELECT DISTINCT ON (u.email) ac.slug as org, u."firstName", u."lastName", u.emai
 FROM "Users" u LEFT JOIN "orgAdminCollectives" ac ON u."CollectiveId" = ac.id
 WHERE u."deletedAt" IS NULL AND email IS NOT NULL AND ac.id IS NOT NULL
 ```
+
+## All admins of all hosts
+
+```sql
+SELECT c.slug as host, uc.slug as username, m.role, u.email
+FROM "Members" m
+LEFT JOIN "Collectives" uc ON uc.id = m."MemberCollectiveId"
+LEFT JOIN "Collectives" c ON c.id = m."CollectiveId"
+LEFT JOIN "Users" u ON u."CollectiveId" = m."MemberCollectiveId"
+WHERE m.role='ADMIN' AND m."CollectiveId" IN (
+	SELECT DISTINCT "MemberCollectiveId" FROM "Members" WHERE role = 'HOST'AND "deletedAt" IS NULL
+)
+AND u.email IS NOT NULL
+AND c."isActive" IS TRUE
+AND c. "deletedAt" IS NULL
+AND m. "deletedAt" IS NULL
+```
