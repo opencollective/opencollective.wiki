@@ -9,7 +9,7 @@ We suggest using the following template: As &lt;persona&gt;, I can <what?> so th
 What does the ideal solution look like?
 
 ## MVP
-What will be built as an MVP?
+What will be built as an MVP (minimum viable product)?
 MVPs should be contained to a minimum number of users. The goal is to test & get feedback or unblock a power user/org. MVPs can’t be released system wide. They need to incorporate feedback and must be then iterated into v1. MVPs need to be cohesive with design and tested.
 
 ## Metrics 
