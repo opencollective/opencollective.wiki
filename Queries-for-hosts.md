@@ -1,6 +1,15 @@
+# Hosts
+
+id | slug
+-- | ----
+11004 | [/opensource](https://opencollective.com/opensource)
+11049 | [/foundation](https://opencollective.com/foundation)
+9804  | [/brussels](https://opencollective.com/brussels)
+9807  | [/europe](https://opencollective.com/europe)
+
 # Revenue
 
-Revenue per month (host fees)
+## Revenue per month (host fees)
 
 ```sql
 SELECT 
@@ -12,6 +21,23 @@ WHERE t."HostCollectiveId"=11004
   AND t.type = 'CREDIT'
 GROUP BY month
 ORDER BY month DESC
+```
+
+## Revenue per hosted collective for a given time range
+
+```sql
+SELECT concat('https://opencollective.com/', MAX(c.slug)) as collective, 
+  to_char(date_trunc('week', max(c."createdAt")), 'YYYY-mm-dd') as "createdAt",
+  count(distinct t."FromCollectiveId") as "backers",
+  SUM("amount") / 100 as "total donations", SUM("amount") / 100 /12 as "monthly avg donations", 
+  -SUM("hostFeeInHostCurrency") / 100 as "totalHostFees"
+FROM "Transactions" t LEFT JOIN "Collectives" c ON c.id=t."CollectiveId"
+WHERE t.type='CREDIT' 
+  AND c."HostCollectiveId" = 9807 --- 9807 for /europe, 9804 for /brussels, 11049 for /foundation
+  AND t."createdAt" >= '2019-01-01'
+  AND t."createdAt" < '2020-01-01'
+GROUP BY c.slug 
+ORDER by "totalHostFees" DESC
 ```
 
 # Backers
@@ -64,15 +90,6 @@ INNER JOIN collectives c ON c.id=e."CollectiveId"
 LEFT JOIN "Users" u ON u.id=e."UserId"
 LEFT JOIN balances b ON b."CollectiveId" = e."CollectiveId"
 WHERE e.status IN ('PENDING', 'APPROVED') AND e."deletedAt" IS NULL
-```
-
-## Get the breakdown of host fees per collective
-
-```sql
-SELECT MAX(c.slug) as collective, SUM("hostFeeInHostCurrency") as "totalHostFeesInCents"
-FROM "Transactions" t LEFT JOIN "Collectives" c ON c.id=t."CollectiveId"
-WHERE t.type='CREDIT' AND c."HostCollectiveId" = 9802 AND t."createdAt" < '2018-01-01'
-GROUP BY c.slug ORDER by "totalHostFeesInCents" DESC
 ```
 
 ## US taxes: 1099
