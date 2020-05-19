@@ -6,6 +6,7 @@ id | slug
 11049 | [/foundation](https://opencollective.com/foundation)
 9804  | [/brussels](https://opencollective.com/brussels)
 9807  | [/europe](https://opencollective.com/europe)
+73495 | [/allforclimate](https://opencollective.com/allforclimate)
 
 # Revenue
 
@@ -119,7 +120,7 @@ ORDER BY "total paid out" DESC
 
 ## Hosts and collectives with currency mismatch 
 
-```
+```sql
 SELECT
   count(*) as count, max(hc.slug) as "host", max(hc.id) as "HostCollectiveId",
   max(hc.currency) as "host.currency",
@@ -136,4 +137,27 @@ WHERE t."hostCurrency" != hc.currency
   AND t."deletedAt" IS NULL
 GROUP BY t."HostCollectiveId", t."CollectiveId", "stripe.currency"
 ORDER BY count DESC
+```
+
+## Export email addresses of all the core contributors of the collectives you are hosting
+
+```sql
+with hosted_collectives AS (SELECT c.id, c.slug FROM "Members" m LEFT JOIN "Collectives" c ON m."CollectiveId" = c.id 
+WHERE role = 'HOST'
+  AND "MemberCollectiveId" = 73495
+  AND m."deletedAt" IS NULL
+  AND c."isActive" IS TRUE
+)
+
+SELECT string_agg(c.slug, ', ') as collective, max(mc.slug) as "admin", max(u.email) as email, max(u."lastLoginAt") as "last login"
+FROM "Members" m 
+LEFT JOIN "Collectives" c ON c.id = m."CollectiveId"
+LEFT JOIN "Collectives" mc ON mc.id = m."MemberCollectiveId"
+LEFT JOIN "Users" u ON u."CollectiveId" = mc.id
+
+WHERE role = 'ADMIN'
+  AND m."deletedAt" IS NULL
+  AND m."CollectiveId" IN (SELECT id FROM hosted_collectives)
+  AND mc.type = 'USER'
+GROUP BY mc.id
 ```
