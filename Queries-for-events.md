@@ -1,7 +1,6 @@
 ## Get the breakdown of tickets sold
 
 ```sql
-
 SELECT
     max(t.name) AS ticket,
     count(*) AS "total orders",
@@ -17,8 +16,8 @@ FROM
 WHERE
     o. "CollectiveId" = 506612
     AND o.status = 'PAID'
-    AND (tr.type = 'CREDIT' OR tr.type IS NULL)
-    AND tr."CollectiveId" = o."CollectiveId"
+    AND 
+      (tr.type IS NULL OR (tr.type = 'CREDIT' AND tr."CollectiveId" = o."CollectiveId"))
 GROUP BY
     o. "TierId"
 ```
