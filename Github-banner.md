@@ -1,6 +1,6 @@
 With the Github banner, you can automatically add backers and sponsors to the README.md of your Github repository. See an example here: https://github.com/apex/apex#backers.
 
-1. Go to https://opencollective.com/:yourcollective/banner.md
+1. Go to https://opencollective.com/:yourcollective/banner.html
 2. Copy the HTML in your clipboard
 3. Paste the HTML in your `README.md` file.
 4. Add those badges [![OpenCollective/backers](https://opencollective.com/apex/backers/badge.svg)](#backers)
